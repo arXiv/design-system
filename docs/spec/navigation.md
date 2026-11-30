@@ -6,7 +6,7 @@ stylesheet: design-system.css
 components:
   - id: secondary-navigation
     title: "Secondary navigation"
-    summary: "A row of section links directly under the header, for an area that has its own sections, such as the account pages. It wraps onto a second line rather than scrolling sideways, so every section stays visible on a phone and at high zoom. Its links are tabs, in the same style as [tabs](progressive-disclosure.md#tabs) within a page: the current one is a box joined to what follows it, with the accent along its top."
+    summary: "A row of section links directly under the header, for an area that has its own sections, such as the account pages. It wraps onto a second line rather than scrolling sideways, so every section stays visible on a phone and at high zoom. Its links are tabs, in the same style as [tabs](progressive-disclosure.md#tabs) within a page: the current one is a box joined to what follows it, with the accent along its top. To switch views on one page, use [tabs](progressive-disclosure.md#tabs)."
     classes:
       - name: ".ds-subnav"
         does: "A `<nav>` directly after the header, with an `aria-label` that names the area, such as “Account sections”. Plain links; never `role=\"tab\"`, which would promise arrow-key behavior that page links do not have. Hidden in print."
@@ -109,7 +109,7 @@ Load `design-system.css`; internal tools also load `internal-tools.css` and put
 
 ## Secondary navigation
 
-A row of section links directly under the header, for an area that has its own sections, such as the account pages. It wraps onto a second line rather than scrolling sideways, so every section stays visible on a phone and at high zoom. Its links are tabs, in the same style as [tabs](progressive-disclosure.md#tabs) within a page: the current one is a box joined to what follows it, with the accent along its top.
+A row of section links directly under the header, for an area that has its own sections, such as the account pages. It wraps onto a second line rather than scrolling sideways, so every section stays visible on a phone and at high zoom. Its links are tabs, in the same style as [tabs](progressive-disclosure.md#tabs) within a page: the current one is a box joined to what follows it, with the accent along its top. To switch views on one page, use [tabs](progressive-disclosure.md#tabs).
 
 ```html
 <header class="ds-site-header">…</header>

@@ -35,7 +35,7 @@ components:
     summary: "A sortable column's header is a link to the same page sorted by that column, holding the label and a `<span class=\"sort-arrow\">` for the direction. It looks like the plain header, it can be reached and pressed from the keyboard, and it works without JavaScript, as the [sort bar](buttons.md#a-group-of-toggles) does. `aria-sort` goes on the `<th>` of the sorted column, and the arrow follows it."
     classes:
       - name: "<a href=\"?sort=…\">"
-        does: "Inside the `<th>`: a link to this page sorted by the column. On the sorted column it sends the reverse direction; on any other, the column's first direction. Styled to look like the header text; the label darkens on hover. No class."
+        does: "Inside the `<th>`: a link to this page sorted by the column. On the sorted column it sends the reverse direction; on any other, the column's first direction. Styled to look like the header text; the label darkens on hover. No class. The server sorts the rows; this demo sorts them in place with a script, because the page is static."
       - name: ".sort-arrow"
         does: "The direction indicator, a `<span aria-hidden=\"true\">` inside the link. The glyph in the markup is replaced by an icon: two arrows in `--ds-text-muted` when the column is unsorted."
       - name: "aria-sort=\"ascending\", aria-sort=\"descending\""
@@ -43,7 +43,7 @@ components:
       - name: ".ds-table-footer"
         does: "The row count under the table."
     notes:
-      - "The server sorts the rows. In this demo a script sorts them in place instead, because the page is static."
+      - "Sortable headers or a sort bar? A table sorts from its column headers. A list, or rows that are not a table, use a [sort bar](buttons.md#a-group-of-toggles)."
   - id: filters
     title: "Filters"
     summary: "Filters for a table go in the header bar of the card that holds it. For a demo, see [Filters](filters.md)."
@@ -223,12 +223,12 @@ A sortable column's header is a link to the same page sorted by that column, hol
 <div class="ds-table-footer">1–4 of 4</div>
 ```
 
-- `<a href="?sort=…">` — Inside the `<th>`: a link to this page sorted by the column. On the sorted column it sends the reverse direction; on any other, the column's first direction. Styled to look like the header text; the label darkens on hover. No class.
+- `<a href="?sort=…">` — Inside the `<th>`: a link to this page sorted by the column. On the sorted column it sends the reverse direction; on any other, the column's first direction. Styled to look like the header text; the label darkens on hover. No class. The server sorts the rows; this demo sorts them in place with a script, because the page is static.
 - `.sort-arrow` — The direction indicator, a `<span aria-hidden="true">` inside the link. The glyph in the markup is replaced by an icon: two arrows in `--ds-text-muted` when the column is unsorted.
 - `aria-sort="ascending", aria-sort="descending"` — On the `<th>` of the sorted column only. It tells a screen reader which column orders the table and how, and it turns the arrow up or down in `--ds-text`.
 - `.ds-table-footer` — The row count under the table.
 
-> The server sorts the rows. In this demo a script sorts them in place instead, because the page is static.
+> Sortable headers or a sort bar? A table sorts from its column headers. A list, or rows that are not a table, use a [sort bar](buttons.md#a-group-of-toggles).
 
 ## Filters
 
