@@ -140,7 +140,7 @@ components:
       - name: ".ds-tooltip--end"
         does: "For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script."
     notes:
-      - "Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip, which is for the person who stops and wonders."
+      - "Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip."
   - id: field-width
     title: "Field width"
     group: "Modifiers"
@@ -478,7 +478,7 @@ A short explanation attached to a control, on hover and on focus. The lighter ha
 - `.ds-tooltip-body` — The text. Short, and never content that exists nowhere else.
 - `.ds-tooltip--end` — For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script.
 
-> Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip, which is for the person who stops and wonders.
+> Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip.
 
 ## Field width  (Modifiers)
 
