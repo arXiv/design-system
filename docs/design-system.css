@@ -1506,8 +1506,14 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-table th:has(> input[type="checkbox"]) { min-width: 24px; }
 .ds-table input[type="checkbox"] { cursor: pointer; }
 
-/* The bulk bar's count: "2 selected", quieter than the actions beside it. */
-.ds-bulk-count { font-size: 0.75rem; color: var(--ds-text-muted); }
+/* The selection bar: a header bar of its own for the actions on the selected
+   rows or items, under any filters and directly above the set. While anything
+   is selected it takes the selected rows' tint, so the actions read with the
+   rows they act on, not with the filters. */
+.ds-card-bar--selection { background: var(--ds-surface); }
+.ds-card:has(:is(td, li) > input[type="checkbox"]:checked) > .ds-card-bar--selection { background: var(--ds-tint-accent); }
+/* The selection count, "2 selected", opens the selection bar as its label. */
+.ds-bulk-count { font-weight: 600; }
 
 /* A toolbar row directly above a table keeps a gap from it. */
 .ds-btn-group:has(+ .ds-table, + .ds-table-scroll) { margin-bottom: var(--ds-space-3); }
