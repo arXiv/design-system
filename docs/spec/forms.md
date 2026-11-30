@@ -46,6 +46,8 @@ components:
         does: "A message goes directly after the button and shows under the row, so the button stays beside the field. The rest follows [Validation](#validation)."
       - name: ".is-sr-only"
         does: "On each `<label>` when a heading or the button already says what the form does. The label is read out and not shown."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 3.3.2](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) Labels or Instructions (Level A)"
     rules:
       - "**Use it for a form that supports the main content.** A form with long text or detailed help uses the standard fields."
       - "**Every control has a label beside it.** Hide it with `.is-sr-only` only when a heading or the button says what the form does. Never use a placeholder as the label."
@@ -73,6 +75,8 @@ components:
         does: "On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled=\"true\"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. See the accessibility essentials."
       - name: "aria-describedby=\"hb-h hb-m\""
         does: "Names the hint first, then the message, so a screen reader reads them in the order they appear."
+    notes:
+      - "Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)"
   - id: alerts-in-forms
     title: "Alerts in forms"
     summary: "Repeat the problems below the page heading using an alert component. Errors are grouped into alerts by disposition (error, warning, info) and are not mixed. Each alert holds an ordered list of items. See [Alerts](alerts.md) for full documentation. Below is an example of using an alert specifically for validation."
@@ -99,6 +103,8 @@ components:
         does: "The visible text. Its color follows the state; nothing else about it changes."
       - name: "[disabled]"
         does: "On the input. The background and the label gray out together."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)"
   - id: segmented-control
     title: "Segmented control"
     summary: "An exclusive choice rendered as adjacent buttons, for a decision where every option should stay visible. Two to four options; past that it is a `<select>` or a radio group, because a row of six buttons stops being scannable and starts being a wall."
@@ -261,6 +267,8 @@ A normal form is the main content of the page, or an important part of it. A com
 - `.field-error` — A message goes directly after the button and shows under the row, so the button stays beside the field. The rest follows [Validation](#validation).
 - `.is-sr-only` — On each `<label>` when a heading or the button already says what the form does. The label is read out and not shown.
 
+> Meets accessibility guideline [WCAG 2.2 SC 3.3.2](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) Labels or Instructions (Level A)
+
 **Rule.** **Use it for a form that supports the main content.** A form with long text or detailed help uses the standard fields.
 
 **Rule.** **Every control has a label beside it.** Hide it with `.is-sr-only` only when a heading or the button says what the form does. Never use a placeholder as the label.
@@ -323,6 +331,8 @@ Fields can be in three possible states: normal, validated, or disabled. Validati
 ```
 
 - `aria-describedby="hb-h hb-m"` — Names the hint first, then the message, so a screen reader reads them in the order they appear.
+
+> Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)
 
 ## Alerts in forms
 
@@ -391,6 +401,8 @@ A boolean that applies the moment it is flipped. If the change needs a Save step
 - `.ds-switch-track, .ds-switch-thumb` — The drawn background and the thumb that moves across it. Both required, nested as shown, directly after the input. Only the background fill changes with the state: the Border color when off, the accent when on (Open Blue public, Access Lime inside `.ds-internal`). The Strong Border edge and the Repository Brown thumb stay the same in both states and both themes.
 - `.ds-switch-label` — The visible text. Its color follows the state; nothing else about it changes.
 - `[disabled]` — On the input. The background and the label gray out together.
+
+> Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)
 
 ## Segmented control
 

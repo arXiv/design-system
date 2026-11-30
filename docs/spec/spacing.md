@@ -22,6 +22,8 @@ components:
         does: "32px. Larger internal padding."
       - name: "--ds-space-12"
         does: "48px. Breathing space *between* major sections."
+    notes:
+      - "Meets accessibility guidelines [WCAG 2.2 SC 1.4.4](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) Resize Text (Level AA) and [WCAG 2.2 SC 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) Reflow (Level AA)"
   - id: the-proximity-rule
     title: "The proximity rule"
     summary: "The gap *between* sections should be clearly larger than the gap *within* a section. We aim for at least 2× (e.g., 16px between paragraphs, 32px before the next heading, 48px between sections). The same holds across a row: groups of controls side by side sit at least twice as far apart as the controls inside each group. This is what allows grouping to work without adding extra lines, borders or boxes."
@@ -96,6 +98,8 @@ A seven step scale, with each step roughly 1.5x larger than the previous. The wi
 | `--ds-space-6` | 1.5rem (24px) |  |
 | `--ds-space-8` | 2rem (32px) |  |
 | `--ds-space-12` | 3rem (48px) |  |
+
+> Meets accessibility guidelines [WCAG 2.2 SC 1.4.4](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) Resize Text (Level AA) and [WCAG 2.2 SC 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) Reflow (Level AA)
 
 ## The proximity rule
 

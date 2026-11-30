@@ -26,6 +26,7 @@ components:
         does: "A `<th>` in the body is a row header: it names its row, in the cell type at full weight on a tinted ground, and a screen reader reads it with each cell in the row. The tint comes from the element, so no class is needed."
     notes:
       - "The Type column uses rectangular tags at the default level, documented on [Tags](tags.md#rectangular-labels)."
+      - "Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)"
   - id: outside-borders
     title: "Outside borders"
     summary: "A table has a border all the way round, except directly inside a card, where the card is the frame and the table has none."
@@ -54,6 +55,8 @@ components:
         does: "No class: a row whose checkbox is checked takes the accent tint from the stylesheet. The tint helps the reader scan the selection; the checkbox shows the state, so the tint is never the only signal (WCAG 1.4.1)."
       - name: "<input type=\"checkbox\">"
         does: "The first cell of every row. A direct child of the `<td>`, which gives it a 24px target and this surface’s accent. Each one has a `<label class=\"is-sr-only\">` that names its row."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)"
   - id: bulk-actions
     title: "Bulk actions"
     summary: "Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in the header bar of the card that holds a table with [row selection](#row-selection)."
@@ -72,6 +75,8 @@ components:
         does: "A text button after the count, never inside it: rewriting the count would remove a focused control and drop the reader's focus. A reset button for the selection form, so it clears the checkboxes with or without JavaScript. With JavaScript and nothing selected it stays in place with `aria-disabled=\"true\"`, not `disabled`, so after a press focus stays on it. It sits beside the actions, so it is the lesser choice next to a stronger one ([A row of actions among text](buttons.md#a-row-of-actions-among-text))."
       - name: "disabled, set by the script"
         does: "The actions are written enabled, so they work without JavaScript. With JavaScript, the page's script sets `disabled` on every action while nothing is selected, as shown. The buttons stay in place; the filter stays live, because it does not depend on a selection."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA)"
   - id: selecting-items-in-a-list
     title: "Selecting items in a list"
     summary: "The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. The actions on the selection sit in the header bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right."
@@ -175,6 +180,8 @@ One table, `.ds-table`, on public pages and in internal tools. It has row divide
 
 > The Type column uses rectangular tags at the default level, documented on [Tags](tags.md#rectangular-labels).
 
+> Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)
+
 ## Outside borders
 
 A table has a border all the way round, except directly inside a card, where the card is the frame and the table has none.
@@ -271,6 +278,8 @@ Rows a reader can choose, one checkbox per row, so an action can apply to severa
 - `A checked row` — No class: a row whose checkbox is checked takes the accent tint from the stylesheet. The tint helps the reader scan the selection; the checkbox shows the state, so the tint is never the only signal (WCAG 1.4.1).
 - `<input type="checkbox">` — The first cell of every row. A direct child of the `<td>`, which gives it a 24px target and this surface’s accent. Each one has a `<label class="is-sr-only">` that names its row.
 
+> Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)
+
 ## Bulk actions
 
 Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in the header bar of the card that holds a table with [row selection](#row-selection).
@@ -323,6 +332,8 @@ Actions that apply to every selected row at once, as in moderation queues and ow
 ```
 
 - `disabled, set by the script` — The actions are written enabled, so they work without JavaScript. With JavaScript, the page's script sets `disabled` on every action while nothing is selected, as shown. The buttons stay in place; the filter stays live, because it does not depend on a selection.
+
+> Meets accessibility guideline [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA)
 
 ## Selecting items in a list
 

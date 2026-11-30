@@ -34,7 +34,7 @@ rules:
   - "Type sizes are rem so browser font-size overrides propagate (see [DESIGN-POLICIES](../doc.html?src=docs/DESIGN-POLICIES.md), *Magnification*)."
   - "The stylesheet hides the footer in print, so only the content prints, not the chrome."
   - "Adding an image or icon? Be sure it has a max-width or height so that it does not print or flash full size before styles are applied."
-  - "**Use appropriate landmarks.** The unit is a real `<footer>`, and the link row is a `<nav aria-label=\"Site navigation\">`, so a screen reader user can jump to either one from a list of landmarks."
+  - "**Use appropriate landmarks.** The unit is a real `<footer>`, and the link row is a `<nav aria-label=\"Site navigation\">`, so a screen reader user can jump to either one from a list of landmarks, as [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A) requires."
   - "**Hide the separators from assistive technology.** Every dot separator has `aria-hidden=\"true\"`; screen readers otherwise announce “middot” between every link."
   - "**Say when a link opens a new tab.** An external link (Operational Status) uses `target=\"_blank\"`, `rel=\"noopener noreferrer\"`, and a screen-reader-only “(opens in new tab)” notice inside the link text, so the link’s name says what will happen."
   - "**Keep the institution name inside the sentence.** The IP-matched institution is inserted after “member institutions”, with its comma, so the acknowledgement reads as one sentence. Omit the span when there is no match."
@@ -125,7 +125,7 @@ The footer arxiv.org will move to. It differs from the transitional footer in tw
 
 ### Accessibility essentials
 
-- **Use appropriate landmarks.** The unit is a real `<footer>`, and the link row is a `<nav aria-label="Site navigation">`, so a screen reader user can jump to either one from a list of landmarks.
+- **Use appropriate landmarks.** The unit is a real `<footer>`, and the link row is a `<nav aria-label="Site navigation">`, so a screen reader user can jump to either one from a list of landmarks, as [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A) requires.
 - **Hide the separators from assistive technology.** Every dot separator has `aria-hidden="true"`; screen readers otherwise announce “middot” between every link.
 - **Say when a link opens a new tab.** An external link (Operational Status) uses `target="_blank"`, `rel="noopener noreferrer"`, and a screen-reader-only “(opens in new tab)” notice inside the link text, so the link’s name says what will happen.
 - **Keep the institution name inside the sentence.** The IP-matched institution is inserted after “member institutions”, with its comma, so the acknowledgement reads as one sentence. Omit the span when there is no match.
