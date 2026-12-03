@@ -23,7 +23,7 @@ components:
       - name: ".ds-internal"
         does: "Internal tools. Re-points the accent to Access Lime, from tier 1, and composes with the theme: lime holds its light value in dark, the wash goes to a dark olive, and text that sat on the wash turns lime to stay legible. An internal page puts it on `<html>`."
     notes:
-      - "Accents hold in both modes: Open Blue and Access Lime stay themselves, which is why the text on them is a fixed token too."
+      - "Accents hold in both modes: Open Blue and Access Lime stay themselves, which is why the text on them is a fixed token too. Meets accessibility guideline [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) Contrast (Minimum) (Level AA)"
   - id: a-page-locked-to-light
     title: "Locking to light"
     group: "Modifiers"
@@ -103,7 +103,7 @@ The same card on a public page and in an internal tool. Nothing in its markup ch
 
 - `.ds-internal` — Internal tools. Re-points the accent to Access Lime, from tier 1, and composes with the theme: lime holds its light value in dark, the wash goes to a dark olive, and text that sat on the wash turns lime to stay legible. An internal page puts it on `<html>`.
 
-> Accents hold in both modes: Open Blue and Access Lime stay themselves, which is why the text on them is a fixed token too.
+> Accents hold in both modes: Open Blue and Access Lime stay themselves, which is why the text on them is a fixed token too. Meets accessibility guideline [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) Contrast (Minimum) (Level AA)
 
 ## Locking to light  (Modifiers)
 

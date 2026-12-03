@@ -75,6 +75,8 @@ components:
         does: "The shape. Square by `aspect-ratio`, `min-width: 0`, equal padding, no label gap. Always used *with* a tier — `.ds-btn .ds-btn-text .ds-btn-icon`, never `.ds-btn-icon` alone."
       - name: ".is-sr-only"
         does: "**Required.** The icon is `aria-hidden` under the icon policy, so without this span the control announces as “button” and nothing more. Carbon and Primer both make this name a required prop; the systems that leave it optional are the ones with the known gap here. Prefer it to `aria-label`, which does not survive page translation."
+    notes:
+      - "Meets accessibility guidelines [WCAG 2.2 SC 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) Non-text Content (Level A) and [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)"
   - id: on-dark-surfaces
     title: "On dark surfaces"
     group: "Modifiers"
@@ -95,6 +97,8 @@ components:
         does: "Sets smaller padding and a smaller minimum width on the button. It works with every tier and with `.ds-btn-icon`. On a touch screen the button keeps its drawn size and its target reaches, unseen, to 44px."
       - name: "When to use it"
         does: "A small form, or a row of controls that sits inside content, where a full-size button would outweigh what it acts on. The main action of a page or of a full form stays full size."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) Target Size (Minimum) (Level AA)"
   - id: button-groups
     title: "Button groups"
     group: "Modifiers"
@@ -123,6 +127,8 @@ components:
         does: "For a sort, the arrow shows the direction on the button that is on, as in a [sortable column header](tables.md#sortable-column-headers). Pressing it again reverses the direction. An `.is-sr-only` span says the direction in words."
       - name: ".ds-btn-group--split"
         does: "Two groups of controls for one list, on one row: the sort bar at the left edge, the other control at the right edge."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)"
 rules:
   - "**A row of actions set among text, such as under each item in a list, has at least one button with a visible edge,** primary or secondary. A text button belongs beside a stronger one, like Cancel beside Submit; on its own among text, it reads as more text."
   - "**Use the right element.** Use a `<button>` for an action that happens on this page, and an `<a>` for anything that goes to another page or another place on this one. Both take the same classes. Do not put a click handler on a link or an `href` on a button."
@@ -237,6 +243,8 @@ A button whose whole label is an icon. `.ds-btn-icon` modifies the shape of a pr
 - `.ds-btn-icon` — The shape. Square by `aspect-ratio`, `min-width: 0`, equal padding, no label gap. Always used *with* a tier — `.ds-btn .ds-btn-text .ds-btn-icon`, never `.ds-btn-icon` alone.
 - `.is-sr-only` — **Required.** The icon is `aria-hidden` under the icon policy, so without this span the control announces as “button” and nothing more. Carbon and Primer both make this name a required prop; the systems that leave it optional are the ones with the known gap here. Prefer it to `aria-label`, which does not survive page translation.
 
+> Meets accessibility guidelines [WCAG 2.2 SC 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) Non-text Content (Level A) and [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)
+
 ## On dark surfaces  (Modifiers)
 
 The primary button works everywhere. The gradient border and vignette keep the edge legible on cool, warm, and dark backgrounds. The secondary button can be adapted with a modifier class when using it on a tinted background.
@@ -264,6 +272,8 @@ A smaller button for a [compact form](forms.md#compact-form), such as a filter o
 
 - `.ds-btn-compact` — Sets smaller padding and a smaller minimum width on the button. It works with every tier and with `.ds-btn-icon`. On a touch screen the button keeps its drawn size and its target reaches, unseen, to 44px.
 - `When to use it` — A small form, or a row of controls that sits inside content, where a full-size button would outweigh what it acts on. The main action of a page or of a full form stays full size.
+
+> Meets accessibility guideline [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) Target Size (Minimum) (Level AA)
 
 ## Button groups  (Modifiers)
 
@@ -325,6 +335,8 @@ Buttons that each turn on one choice, such as a sort bar: the buttons join into 
 ```
 
 - `.ds-btn-group--split` — Two groups of controls for one list, on one row: the sort bar at the left edge, the other control at the right edge.
+
+> Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)
 
 ## Rules
 

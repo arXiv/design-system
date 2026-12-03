@@ -22,6 +22,7 @@ components:
         does: "The papers in the current request, with a checkbox per row. See [Row selection](tables.md#row-selection)."
     notes:
       - "Only use a pager when the user can focus on just one item at a time without needing context from others in the set."
+      - "Meets accessibility guideline [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA)"
   - id: numbered-pages
     title: "Numbered pages"
     summary: "Numbered pages are for a long list split across pages, such as search results, where each page has its own address."
@@ -46,6 +47,8 @@ components:
         does: "A pager below a list, in a tinted bar. With the bar above, it bookends the list."
       - name: ".ds-pagination-position"
         does: "On its own when the whole list fits on one page: the count still shows, in its bar, and there are no controls and no pager below the list."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)"
     rules:
       - "**Tinted bars bookend the list.** Each bar keeps `--ds-space-8` between itself and the list, the same space as between papers in a list. Inside a bar, the current page takes the page ground."
       - "**Which page numbers to show:** the first page, the last page, and the current page with one page either side. On the first three pages, show pages 1 to 5; on the last three, the last five. An ellipsis stands for two or more pages; a gap of one page shows that page instead."
@@ -116,6 +119,8 @@ This component group is for moving through items one at a time, such as a modera
 - `.ds-table` — The papers in the current request, with a checkbox per row. See [Row selection](tables.md#row-selection).
 
 > Only use a pager when the user can focus on just one item at a time without needing context from others in the set.
+
+> Meets accessibility guideline [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA)
 
 ## Numbered pages
 
@@ -238,6 +243,8 @@ Numbered pages are for a long list split across pages, such as search results, w
 ```
 
 - `.ds-pagination-position` — On its own when the whole list fits on one page: the count still shows, in its bar, and there are no controls and no pager below the list.
+
+> Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)
 
 **Rule.** **Tinted bars bookend the list.** Each bar keeps `--ds-space-8` between itself and the list, the same space as between papers in a list. Inside a bar, the current page takes the page ground.
 

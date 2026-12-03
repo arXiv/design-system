@@ -51,6 +51,8 @@ components:
         does: "The header’s script, which opens the search overlay. Load it once per page; without it the Search link goes to the search page and the overlay never opens. From `docs/` it is `../templates/assets/chrome/header.js`; on arxiv.org it is `chrome/header.js` on the static asset route, as the [transitional header’s](#transitional-header) code shows."
       - name: "header.js"
         does: "`docs/header.js`, which folds the bar when it does not fit on one row. See [On small screens](#on-small-screens)."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) Non-text Content (Level A)"
   - id: signed-in
     title: "Signed in"
     summary: "Signed in, the account area shows a greeting with the reader’s given name and an **Account** menu that holds Log out. A long name is cut to 14 characters."
@@ -85,6 +87,8 @@ components:
         does: "A group heading inside a menu."
       - name: "aria-current=\"page\""
         does: "On the menu link for the page the reader is on. The menu shows it in bold, and a screen reader announces it."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)"
   - id: with-the-announcement-band
     title: "With the announcement band"
     group: "Modifiers"
@@ -286,6 +290,8 @@ Every header has the same regions, in this order: Logo, Search, Nav, Tools, and 
 - `templates/assets/chrome/header.js` — The header’s script, which opens the search overlay. Load it once per page; without it the Search link goes to the search page and the overlay never opens. From `docs/` it is `../templates/assets/chrome/header.js`; on arxiv.org it is `chrome/header.js` on the static asset route, as the [transitional header’s](#transitional-header) code shows.
 - `header.js` — `docs/header.js`, which folds the bar when it does not fit on one row. See [On small screens](#on-small-screens).
 
+> Meets accessibility guideline [WCAG 2.2 SC 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) Non-text Content (Level A)
+
 ## Signed in
 
 Signed in, the account area shows a greeting with the reader’s given name and an **Account** menu that holds Log out. A long name is cut to 14 characters.
@@ -358,6 +364,8 @@ A property whose sections need grouping adds `.ds-site-header-dropdown`, built o
 - `.ds-site-header-menu` — The menu, on the bar’s own background: dark under the dark bar, light under the light one. It hangs from the bar’s bottom edge, which `header.js` measures, and is anchored to its trigger’s right edge, so the last menu in the bar stays on screen. Its rows are 32px with a mouse and 44px on a touch screen, with a hairline between them.
 - `.ds-panel-label` — A group heading inside a menu.
 - `aria-current="page"` — On the menu link for the page the reader is on. The menu shows it in bold, and a screen reader announces it.
+
+> Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)
 
 ## With the announcement band  (Modifiers)
 
