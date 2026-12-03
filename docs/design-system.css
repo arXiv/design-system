@@ -1612,11 +1612,12 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-btn-group > .ds-btn[aria-pressed]:has(+ .ds-btn[aria-pressed]) { border-start-end-radius: 0; border-end-end-radius: 0; }
 
 /* ── Disabled — buttons.html
-   One look for every tier, whether the control has disabled or
-   aria-disabled: a flat wash and the muted label. Never opacity, which dims
-   border and label alike and can make a light fill invisible. It comes after
-   every tier and the toggles, so nothing they set on hover or press shows
-   through. */
+   A disabled button keeps its shape and takes the muted label, whether the
+   control has disabled or aria-disabled. A button with a box takes a flat
+   wash; the text button has no box, so it takes none. Never opacity, which
+   dims border and label alike and can make a light fill invisible. It comes
+   after every tier and the toggles, so nothing they set on hover or press
+   shows through. */
 .ds-btn:is(:disabled, [aria-disabled="true"]),
 .ds-btn:is(:disabled, [aria-disabled="true"]):is(:hover, :active) {
   background: color-mix(in srgb, var(--ds-text) 8%, transparent);   /* a wash, so the flat fill shows on every ground in both themes */
@@ -1626,6 +1627,8 @@ button:not(.is-failed) > svg.ds-copy-failed,
   transform: none;
   cursor: not-allowed;
 }
+.ds-btn-text:is(:disabled, [aria-disabled="true"]),
+.ds-btn-text:is(:disabled, [aria-disabled="true"]):is(:hover, :active) { background: none; }
 
 /* Stacked rather than side by side — same relationship, other axis. */
 .ds-btn-group--stack {
