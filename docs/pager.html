@@ -155,17 +155,19 @@
       </nav>
       <div class="ds-card">
         <div class="ds-card-bar">
-          <div class="ds-btn-group">
-            <button class="ds-btn ds-btn-primary ds-btn-compact" type="button">Approve</button>
-            <button class="ds-btn ds-btn-compact" type="button">Hold</button>
-            <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
-            <span class="ds-bulk-count" role="status">2 selected</span>
-            <button class="ds-btn ds-btn-text ds-btn-compact" type="button">Clear selection</button>
-          </div>
           <form class="ds-form--compact" method="get" action="pager.html" aria-label="Filter papers">
             <label>Show <select class="ds-input" name="show"><option selected>All</option><option>New</option><option>Replaced</option></select></label>
             <button class="ds-btn ds-btn-compact" type="submit">Apply</button>
           </form>
+        </div>
+        <div class="ds-card-bar ds-card-bar--selection">
+          <div class="ds-btn-group">
+            <span class="ds-bulk-count" role="status">2 selected</span>
+            <button class="ds-btn ds-btn-primary ds-btn-compact" type="button">Approve</button>
+            <button class="ds-btn ds-btn-compact" type="button">Hold</button>
+            <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
+            <button class="ds-btn ds-btn-text ds-btn-compact" type="button">Clear selection</button>
+          </div>
         </div>
         <div class="ds-table-scroll" role="region" aria-label="Papers in this request" tabindex="0">
           <table class="ds-table">
@@ -210,17 +212,19 @@
 &lt;div class="ds-card"&gt;
   &lt;form id="selection" method="post" action="…"&gt;&lt;/form&gt;
   &lt;div class="ds-card-bar"&gt;
-    &lt;div class="ds-btn-group"&gt;
-      &lt;button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve"&gt;Approve&lt;/button&gt;
-      &lt;button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold"&gt;Hold&lt;/button&gt;
-      &lt;button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt; Remove selected&lt;/button&gt;
-      &lt;span class="ds-bulk-count" role="status" hidden&gt;2 selected&lt;/span&gt;
-      &lt;button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection"&gt;Clear selection&lt;/button&gt;
-    &lt;/div&gt;
     &lt;form class="ds-form--compact" method="get" action="…" aria-label="Filter papers"&gt;
       &lt;label&gt;Show &lt;select class="ds-input" name="show"&gt;…&lt;/select&gt;&lt;/label&gt;
       &lt;button class="ds-btn ds-btn-compact" type="submit"&gt;Apply&lt;/button&gt;
     &lt;/form&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-card-bar ds-card-bar--selection"&gt;
+    &lt;div class="ds-btn-group"&gt;
+      &lt;span class="ds-bulk-count" role="status" hidden&gt;2 selected&lt;/span&gt;
+      &lt;button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve"&gt;Approve&lt;/button&gt;
+      &lt;button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold"&gt;Hold&lt;/button&gt;
+      &lt;button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt; Remove selected&lt;/button&gt;
+      &lt;button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection"&gt;Clear selection&lt;/button&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="ds-table-scroll" role="region" aria-label="Papers in this request" tabindex="0"&gt;
     &lt;table class="ds-table"&gt;…&lt;/table&gt;
@@ -231,9 +235,10 @@
             <dd>Steps through the requests. It sits above the card, because it changes everything in
             it: the table and its actions change together when the reader moves on.</dd>
             <dt>.ds-card-bar</dt>
-            <dd>The header bar of the current request: the group actions and the selection count at
-            its start, and a filter at its end. See <a href="tables.html#bulk-actions">Bulk
-            actions</a>.</dd>
+            <dd>The header bar of the current request, with the filter.</dd>
+            <dt>.ds-card-bar--selection</dt>
+            <dd>The selection bar under it, with the selection count and the group actions. See
+            <a href="tables.html#bulk-actions">Bulk actions</a>.</dd>
             <dt>.ds-table</dt>
             <dd>The papers in the current request, with a checkbox per row. See
             <a href="tables.html#row-selection">Row selection</a>.</dd>
