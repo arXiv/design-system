@@ -1483,32 +1483,47 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-table--striped tbody tr:has(> td > input[type="checkbox"]:checked) > * { background: var(--ds-tint-accent); }
 
 /* SELECTING ITEMS IN A LIST — tables.html#selecting-items-in-a-list
-   A list item whose first child is a checkbox: the box in a column of its own at
-   the start, lined up with the item's first line, and everything else beside it.
-   Like a table row's, the box has no visible label to lend it a target, so its column is 24px wide. */
-:where(li:has(> input[type="checkbox"]:first-child)) {
+   An item of a .ds-select-list whose first child is a checkbox: the box in a
+   column of its own at the start, lined up with the item's first line, and everything else beside it.
+   Like a table row's, the box has no visible label to lend it a target, so its column is 24px wide.
+   Keyed on the class, so other lists that start with a checkbox, such as a
+   site's navigation, are left alone. */
+:where(.ds-select-list > li:has(> input[type="checkbox"]:first-child)) {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
   column-gap: var(--ds-space-3);
   align-items: start;
 }
-:where(li:has(> input[type="checkbox"]:first-child)) > * { grid-column: 2; }
-:where(li:has(> input[type="checkbox"]:first-child)) > input[type="checkbox"]:first-child {
+:where(.ds-select-list > li:has(> input[type="checkbox"]:first-child)) > * { grid-column: 2; }
+:where(.ds-select-list > li:has(> input[type="checkbox"]:first-child)) > input[type="checkbox"]:first-child {
   grid-column: 1;
   grid-row: 1 / span 12;
   justify-self: center;
   margin-top: 0.25rem;
 }
+/* A checked item takes the accent tint, as a checked table row does. The tint
+   reaches half the gap above and below the item and runs out to the card's
+   edges, without moving anything. The checkbox carries the selection; the
+   tint is never the only signal. */
+:where(.ds-select-list > li:has(> input[type="checkbox"]:first-child:checked)) {
+  border-image: conic-gradient(var(--ds-tint-accent) 0 0) fill 0 / / var(--ds-space-4) 100vmax;
+}
 /* The first thing beside the box keeps no space above it, so the two line up. */
-:where(li:has(> input[type="checkbox"]:first-child)) > input:first-child + label.is-sr-only + * { margin-top: 0; }
+:where(.ds-select-list > li:has(> input[type="checkbox"]:first-child)) > input:first-child + label.is-sr-only + * { margin-top: 0; }
 
 /* A row-selection checkbox has no label to lend it a target, so its cell is at least 24px. */
 .ds-table td:has(> input[type="checkbox"]),
 .ds-table th:has(> input[type="checkbox"]) { min-width: 24px; }
 .ds-table input[type="checkbox"] { cursor: pointer; }
 
-/* The bulk bar's count: "2 selected", quieter than the actions beside it. */
-.ds-bulk-count { font-size: 0.75rem; color: var(--ds-text-muted); }
+/* The selection bar: a header bar of its own for the actions on the selected
+   rows or items, under any filters and directly above the set. While anything
+   is selected it takes the selected rows' tint, so the actions read with the
+   rows they act on, not with the filters. */
+.ds-card-bar--selection { background: var(--ds-surface); }
+.ds-card:has(:is(td, li) > input[type="checkbox"]:checked) > .ds-card-bar--selection { background: var(--ds-tint-accent); }
+/* The selection count, "2 selected", opens the selection bar as its label. */
+.ds-bulk-count { font-weight: 600; }
 
 /* A toolbar row directly above a table keeps a gap from it. */
 .ds-btn-group:has(+ .ds-table, + .ds-table-scroll) { margin-bottom: var(--ds-space-3); }

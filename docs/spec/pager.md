@@ -17,7 +17,9 @@ components:
       - name: ".ds-pagination"
         does: "Steps through the requests. It sits above the card, because it changes everything in it: the table and its actions change together when the reader moves on."
       - name: ".ds-card-bar"
-        does: "The header bar of the current request: the group actions and the selection count at its start, and a filter at its end. See [Bulk actions](tables.md#bulk-actions)."
+        does: "The header bar of the current request, with the filter."
+      - name: ".ds-card-bar--selection"
+        does: "The selection bar under it, with the selection count and the group actions. See [Bulk actions](tables.md#bulk-actions)."
       - name: ".ds-table"
         does: "The papers in the current request, with a checkbox per row. See [Row selection](tables.md#row-selection)."
     notes:
@@ -96,17 +98,19 @@ This component group is for moving through items one at a time, such as a modera
 <div class="ds-card">
   <form id="selection" method="post" action="…"></form>
   <div class="ds-card-bar">
-    <div class="ds-btn-group">
-      <button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve">Approve</button>
-      <button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold">Hold</button>
-      <button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"><svg aria-hidden="true">…</svg> Remove selected</button>
-      <span class="ds-bulk-count" role="status" hidden>2 selected</span>
-      <button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection">Clear selection</button>
-    </div>
     <form class="ds-form--compact" method="get" action="…" aria-label="Filter papers">
       <label>Show <select class="ds-input" name="show">…</select></label>
       <button class="ds-btn ds-btn-compact" type="submit">Apply</button>
     </form>
+  </div>
+  <div class="ds-card-bar ds-card-bar--selection">
+    <div class="ds-btn-group">
+      <span class="ds-bulk-count" role="status" hidden>2 selected</span>
+      <button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve">Approve</button>
+      <button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold">Hold</button>
+      <button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"><svg aria-hidden="true">…</svg> Remove selected</button>
+      <button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection">Clear selection</button>
+    </div>
   </div>
   <div class="ds-table-scroll" role="region" aria-label="Papers in this request" tabindex="0">
     <table class="ds-table">…</table>
@@ -115,7 +119,8 @@ This component group is for moving through items one at a time, such as a modera
 ```
 
 - `.ds-pagination` — Steps through the requests. It sits above the card, because it changes everything in it: the table and its actions change together when the reader moves on.
-- `.ds-card-bar` — The header bar of the current request: the group actions and the selection count at its start, and a filter at its end. See [Bulk actions](tables.md#bulk-actions).
+- `.ds-card-bar` — The header bar of the current request, with the filter.
+- `.ds-card-bar--selection` — The selection bar under it, with the selection count and the group actions. See [Bulk actions](tables.md#bulk-actions).
 - `.ds-table` — The papers in the current request, with a checkbox per row. See [Row selection](tables.md#row-selection).
 
 > Only use a pager when the user can focus on just one item at a time without needing context from others in the set.

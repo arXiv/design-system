@@ -59,32 +59,36 @@ components:
       - "Meets accessibility guideline [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A)"
   - id: bulk-actions
     title: "Bulk actions"
-    summary: "Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in the header bar of the card that holds a table with [row selection](#row-selection)."
+    summary: "Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in a selection bar of their own, under any filters and directly above the rows of a table with [row selection](#row-selection). While rows are selected the bar takes their tint, so the actions read with the rows they act on, not with the filters."
     classes:
       - name: "<form id=\"selection\">"
         does: "One form for the selection, so selecting and acting work without JavaScript. The checkboxes and the actions join it with `form=\"selection\"`, because they sit apart, in the table and in the header bar, and the filter keeps its own form. Each action is a submit button with a `name` and `value`; the server answers a submit with nothing selected with an error message."
       - name: ".ds-card-bar"
-        does: "The header bar of the card that holds the table: the actions and the selection count at its start, and any filter at its end. It wraps on a narrow screen. See [Cards with a header bar](cards.md#cards-with-a-header-bar)."
+        does: "The header bar of the card that holds the table, with the filter. It comes first, because the filter decides which rows are in the set. See [Cards with a header bar](cards.md#cards-with-a-header-bar)."
+      - name: ".ds-card-bar--selection"
+        does: "A second header bar, directly above the table, for the actions on the selection. Its ground is white; while any row is selected it takes the selected rows' tint, set by the stylesheet, so it needs no script. In a card with no filter it is the only bar. It wraps on a narrow screen."
       - name: ".ds-btn-group"
-        does: "The actions and the selection count, kept together."
+        does: "The selection count, the actions and Clear selection, kept together."
       - name: ".ds-btn-primary, .ds-btn, .ds-btn-destructive, with .ds-btn-compact"
         does: "The actions, in the tiers documented on [Buttons](buttons.md), compact like every control in a header bar. The destructive action comes last."
       - name: ".ds-bulk-count"
-        does: "The selection count, beside the actions. Takes `role=\"status\"` so a change in the count is announced, and holds the count only. Only a script can keep it current, so it is written `hidden`, and the page's own script reveals it and updates it as the reader selects. The design system ships no script for it."
+        does: "The selection count, first in the bar, as its label. Takes `role=\"status\"` so a change in the count is announced, and holds the count only. Only a script can keep it current, so it is written `hidden`, and the page's own script reveals it and updates it as the reader selects. The design system ships no script for it."
       - name: "Clear selection"
         does: "A text button after the count, never inside it: rewriting the count would remove a focused control and drop the reader's focus. A reset button for the selection form, so it clears the checkboxes with or without JavaScript. With JavaScript and nothing selected it stays in place with `aria-disabled=\"true\"`, not `disabled`, so after a press focus stays on it. It sits beside the actions, so it is the lesser choice next to a stronger one ([A row of actions among text](buttons.md#a-row-of-actions-among-text))."
       - name: "disabled, set by the script"
-        does: "The actions are written enabled, so they work without JavaScript. With JavaScript, the page's script sets `disabled` on every action while nothing is selected, as shown. The buttons stay in place; the filter stays live, because it does not depend on a selection."
+        does: "The actions are written enabled, so they work without JavaScript. With JavaScript, the page's script sets `disabled` on every action while nothing is selected, as shown. The buttons stay in place; the filter stays live, because it does not depend on a selection. With nothing selected the selection bar keeps its white ground."
     notes:
       - "Meets accessibility guideline [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA)"
   - id: selecting-items-in-a-list
     title: "Selecting items in a list"
-    summary: "The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. The actions on the selection sit in the header bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right."
+    summary: "The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. A selected item takes the same tint as a selected row. The actions on the selection sit in the selection bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right."
     classes:
       - name: "<input type=\"checkbox\">"
         does: "The first child of each item, then its `<label class=\"is-sr-only\">`, which names the item: “Select” and the paper's title. The box is 16px like every checkbox, in a column 24px wide, which is its target, and lines up with the item's first line; everything after it sits beside it. No class."
-      - name: ".ds-card-bar"
-        does: "The header bar above the list, with the actions on the selection and the count, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon."
+      - name: ".ds-select-list"
+        does: "On the `<ol>` or `<ul>`. It sets out the items with their checkboxes and tints a selected item. A list without it is left as it is, even if its items start with a checkbox."
+      - name: ".ds-card-bar.ds-card-bar--selection"
+        does: "The selection bar above the list, with the count and the actions on the selection, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon."
       - name: ".ds-btn-group.ds-btn-group--end"
         does: "The last child of an item: the controls for that item only, on the right, as a form's action bar is. Each control's name includes the item's, in an `.is-sr-only` span, because “Remove” alone does not say which."
   - id: striped-rows
@@ -103,7 +107,7 @@ components:
         does: "On every cell of a numeric column, the header included. Aligns the numbers on the right and uses tabular figures."
 rules:
   - "A sortable header is a link that reloads the page sorted, as the sort bar is a form that does. Pressing the sorted column's header reverses the order; pressing another column's header sorts by it, in its first direction, and the previous column becomes unsorted. Only the sorted column has `aria-sort`."
-  - "Action buttons come first, then their descriptive text (selection count, “Clear selection”), with any filter at the far end of the row, all in the header bar of the card that holds the table. Destructive actions (Remove, Delete) come last among the actions and always require a confirmation step."
+  - "The actions have a selection bar of their own, directly above the table. The selection count comes first, as the bar's label, then the actions, then “Clear selection”. Any filter sits in the header bar above it, so filters and actions never share a row. Destructive actions (Remove, Delete) come last among the actions and always require a confirmation step."
   - "A row's details are a link in the cell that identifies the row, such as its title or identifier, as in [Row selection](#row-selection). The whole row is never the link: a row holds other controls, such as its checkbox, and a reader must be able to tell which part goes where."
   - "**Mark the header cells.** Put `scope=\"col\"` on every `<th>` in the header row, so a screen reader reads the column name with each cell instead of a bare value."
   - "**Give the table a name.** A `<caption>`, or an `aria-label` on the scrolling region around the table, as the examples on this page do. Without one, a screen reader user lands in “table, 4 columns” with no idea which table it is."
@@ -282,7 +286,7 @@ Rows a reader can choose, one checkbox per row, so an action can apply to severa
 
 ## Bulk actions
 
-Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in the header bar of the card that holds a table with [row selection](#row-selection).
+Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in a selection bar of their own, under any filters and directly above the rows of a table with [row selection](#row-selection). While rows are selected the bar takes their tint, so the actions read with the rows they act on, not with the filters.
 
 **Selection active**
 
@@ -290,17 +294,19 @@ Actions that apply to every selected row at once, as in moderation queues and ow
 <div class="ds-card">
   <form id="selection" method="post" action="…"></form>
   <div class="ds-card-bar">
-    <div class="ds-btn-group">
-      <button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve">Approve</button>
-      <button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold">Hold</button>
-      <button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"><svg aria-hidden="true">…</svg> Remove selected</button>
-      <span class="ds-bulk-count" role="status" hidden>2 selected</span>
-      <button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection">Clear selection</button>
-    </div>
     <form class="ds-form--compact" method="get" action="…" aria-label="Filter papers">
       <label>Show <select class="ds-input" name="show">…</select></label>
       <button class="ds-btn ds-btn-compact" type="submit">Apply</button>
     </form>
+  </div>
+  <div class="ds-card-bar ds-card-bar--selection">
+    <div class="ds-btn-group">
+      <span class="ds-bulk-count" role="status" hidden>2 selected</span>
+      <button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve">Approve</button>
+      <button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold">Hold</button>
+      <button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"><svg aria-hidden="true">…</svg> Remove selected</button>
+      <button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection">Clear selection</button>
+    </div>
   </div>
   <div class="ds-table-scroll" role="region" aria-label="Owned papers" tabindex="0">
     <table class="ds-table">…</table>
@@ -309,10 +315,11 @@ Actions that apply to every selected row at once, as in moderation queues and ow
 ```
 
 - `<form id="selection">` — One form for the selection, so selecting and acting work without JavaScript. The checkboxes and the actions join it with `form="selection"`, because they sit apart, in the table and in the header bar, and the filter keeps its own form. Each action is a submit button with a `name` and `value`; the server answers a submit with nothing selected with an error message.
-- `.ds-card-bar` — The header bar of the card that holds the table: the actions and the selection count at its start, and any filter at its end. It wraps on a narrow screen. See [Cards with a header bar](cards.md#cards-with-a-header-bar).
-- `.ds-btn-group` — The actions and the selection count, kept together.
+- `.ds-card-bar` — The header bar of the card that holds the table, with the filter. It comes first, because the filter decides which rows are in the set. See [Cards with a header bar](cards.md#cards-with-a-header-bar).
+- `.ds-card-bar--selection` — A second header bar, directly above the table, for the actions on the selection. Its ground is white; while any row is selected it takes the selected rows' tint, set by the stylesheet, so it needs no script. In a card with no filter it is the only bar. It wraps on a narrow screen.
+- `.ds-btn-group` — The selection count, the actions and Clear selection, kept together.
 - `.ds-btn-primary, .ds-btn, .ds-btn-destructive, with .ds-btn-compact` — The actions, in the tiers documented on [Buttons](buttons.md), compact like every control in a header bar. The destructive action comes last.
-- `.ds-bulk-count` — The selection count, beside the actions. Takes `role="status"` so a change in the count is announced, and holds the count only. Only a script can keep it current, so it is written `hidden`, and the page's own script reveals it and updates it as the reader selects. The design system ships no script for it.
+- `.ds-bulk-count` — The selection count, first in the bar, as its label. Takes `role="status"` so a change in the count is announced, and holds the count only. Only a script can keep it current, so it is written `hidden`, and the page's own script reveals it and updates it as the reader selects. The design system ships no script for it.
 - `Clear selection` — A text button after the count, never inside it: rewriting the count would remove a focused control and drop the reader's focus. A reset button for the selection form, so it clears the checkboxes with or without JavaScript. With JavaScript and nothing selected it stays in place with `aria-disabled="true"`, not `disabled`, so after a press focus stays on it. It sits beside the actions, so it is the lesser choice next to a stronger one ([A row of actions among text](buttons.md#a-row-of-actions-among-text)).
 
 **Nothing selected**
@@ -320,38 +327,40 @@ Actions that apply to every selected row at once, as in moderation queues and ow
 ```html
 <form id="selection" method="post" action="…"></form>
 <div class="ds-card-bar">
+  <form class="ds-form--compact" method="get" action="…" aria-label="Filter papers">…</form>
+</div>
+<div class="ds-card-bar ds-card-bar--selection">
   <div class="ds-btn-group">
+    <span class="ds-bulk-count" role="status" hidden>0 selected</span>
     <button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve">Approve</button>
     <button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold">Hold</button>
     <button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"><svg aria-hidden="true">…</svg> Remove selected</button>
-    <span class="ds-bulk-count" role="status" hidden>0 selected</span>
     <button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection" aria-disabled="true">Clear selection</button>
   </div>
-  <form class="ds-form--compact" method="get" action="…" aria-label="Filter papers">…</form>
 </div>
 ```
 
-- `disabled, set by the script` — The actions are written enabled, so they work without JavaScript. With JavaScript, the page's script sets `disabled` on every action while nothing is selected, as shown. The buttons stay in place; the filter stays live, because it does not depend on a selection.
+- `disabled, set by the script` — The actions are written enabled, so they work without JavaScript. With JavaScript, the page's script sets `disabled` on every action while nothing is selected, as shown. The buttons stay in place; the filter stays live, because it does not depend on a selection. With nothing selected the selection bar keeps its white ground.
 
 > Meets accessibility guideline [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA)
 
 ## Selecting items in a list
 
-The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. The actions on the selection sit in the header bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right.
+The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. A selected item takes the same tint as a selected row. The actions on the selection sit in the selection bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right.
 
 **Two papers selected**
 
 ```html
 <div class="ds-card">
   <form id="selection" method="post" action="…"></form>
-  <div class="ds-card-bar">
+  <div class="ds-card-bar ds-card-bar--selection">
     <div class="ds-btn-group">
-      <button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"><svg aria-hidden="true">…</svg> Remove selected</button>
       <span class="ds-bulk-count" role="status" hidden>2 selected</span>
+      <button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"><svg aria-hidden="true">…</svg> Remove selected</button>
       <button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection">Clear selection</button>
     </div>
   </div>
-  <ol class="ds-paper-list" aria-label="Saved papers">
+  <ol class="ds-paper-list ds-select-list" aria-label="Saved papers">
     <li class="ds-paper">
       <input type="checkbox" form="selection" name="paper" value="…" id="lists-1" checked><label for="lists-1" class="is-sr-only">Select LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging</label>
       <h3><a href="https://arxiv.org/abs/2609.36857">LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging</a></h3>
@@ -366,7 +375,8 @@ The same selection when the set is a list rather than a table, such as a list of
 ```
 
 - `<input type="checkbox">` — The first child of each item, then its `<label class="is-sr-only">`, which names the item: “Select” and the paper's title. The box is 16px like every checkbox, in a column 24px wide, which is its target, and lines up with the item's first line; everything after it sits beside it. No class.
-- `.ds-card-bar` — The header bar above the list, with the actions on the selection and the count, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon.
+- `.ds-select-list` — On the `<ol>` or `<ul>`. It sets out the items with their checkboxes and tints a selected item. A list without it is left as it is, even if its items start with a checkbox.
+- `.ds-card-bar.ds-card-bar--selection` — The selection bar above the list, with the count and the actions on the selection, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon.
 - `.ds-btn-group.ds-btn-group--end` — The last child of an item: the controls for that item only, on the right, as a form's action bar is. Each control's name includes the item's, in an `.is-sr-only` span, because “Remove” alone does not say which.
 
 ## Striped rows  (Modifiers)
@@ -401,7 +411,7 @@ A sortable header is a link that reloads the page sorted, as the sort bar is a f
 
 ### Bulk-action bar layout
 
-Action buttons come first, then their descriptive text (selection count, “Clear selection”), with any filter at the far end of the row, all in the header bar of the card that holds the table. Destructive actions (Remove, Delete) come last among the actions and always require a confirmation step.
+The actions have a selection bar of their own, directly above the table. The selection count comes first, as the bar's label, then the actions, then “Clear selection”. Any filter sits in the header bar above it, so filters and actions never share a row. Destructive actions (Remove, Delete) come last among the actions and always require a confirmation step.
 
 ### A row's details
 

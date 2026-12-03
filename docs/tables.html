@@ -485,7 +485,7 @@
   <!-- ───────── Bulk actions ───────── -->
   <section>
     <h2 id="bulk-actions">Bulk actions</h2>
-    <p class="ds-section-desc">Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in the header bar of the card that holds a table with <a href="#row-selection">row selection</a>.</p>
+    <p class="ds-section-desc">Actions that apply to every selected row at once, as in moderation queues and ownership lists. The actions sit in a selection bar of their own, under any filters and directly above the rows of a table with <a href="#row-selection">row selection</a>. While rows are selected the bar takes their tint, so the actions read with the rows they act on, not with the filters.</p>
 
     <p class="ds-panel-label">Selection active</p>
     <div class="ds-card">
@@ -495,17 +495,19 @@
       </details>
       <div class="ds-card">
         <div class="ds-card-bar">
-          <div class="ds-btn-group">
-            <button class="ds-btn ds-btn-primary ds-btn-compact" type="button">Approve</button>
-            <button class="ds-btn ds-btn-compact" type="button">Hold</button>
-            <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
-            <span class="ds-bulk-count" role="status">2 selected</span>
-            <button class="ds-btn ds-btn-text ds-btn-compact" type="button">Clear selection</button>
-          </div>
           <form class="ds-form--compact" method="get" action="tables.html#bulk-actions" aria-label="Filter papers">
             <label>Show <select class="ds-input" name="show"><option selected>All</option><option>Authored</option><option>Owned</option></select></label>
             <button class="ds-btn ds-btn-compact" type="submit">Apply</button>
           </form>
+        </div>
+        <div class="ds-card-bar ds-card-bar--selection">
+          <div class="ds-btn-group">
+            <span class="ds-bulk-count" role="status">2 selected</span>
+            <button class="ds-btn ds-btn-primary ds-btn-compact" type="button">Approve</button>
+            <button class="ds-btn ds-btn-compact" type="button">Hold</button>
+            <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
+            <button class="ds-btn ds-btn-text ds-btn-compact" type="button">Clear selection</button>
+          </div>
         </div>
         <div class="ds-table-scroll" role="region" aria-label="Owned papers, bulk actions" tabindex="0">
           <table class="ds-table">
@@ -545,17 +547,19 @@
 <pre><code>&lt;div class="ds-card"&gt;
   &lt;form id="selection" method="post" action="…"&gt;&lt;/form&gt;
   &lt;div class="ds-card-bar"&gt;
-    &lt;div class="ds-btn-group"&gt;
-      &lt;button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve"&gt;Approve&lt;/button&gt;
-      &lt;button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold"&gt;Hold&lt;/button&gt;
-      &lt;button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt; Remove selected&lt;/button&gt;
-      &lt;span class="ds-bulk-count" role="status" hidden&gt;2 selected&lt;/span&gt;
-      &lt;button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection"&gt;Clear selection&lt;/button&gt;
-    &lt;/div&gt;
     &lt;form class="ds-form--compact" method="get" action="…" aria-label="Filter papers"&gt;
       &lt;label&gt;Show &lt;select class="ds-input" name="show"&gt;…&lt;/select&gt;&lt;/label&gt;
       &lt;button class="ds-btn ds-btn-compact" type="submit"&gt;Apply&lt;/button&gt;
     &lt;/form&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-card-bar ds-card-bar--selection"&gt;
+    &lt;div class="ds-btn-group"&gt;
+      &lt;span class="ds-bulk-count" role="status" hidden&gt;2 selected&lt;/span&gt;
+      &lt;button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve"&gt;Approve&lt;/button&gt;
+      &lt;button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold"&gt;Hold&lt;/button&gt;
+      &lt;button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt; Remove selected&lt;/button&gt;
+      &lt;button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection"&gt;Clear selection&lt;/button&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="ds-table-scroll" role="region" aria-label="Owned papers" tabindex="0"&gt;
     &lt;table class="ds-table"&gt;…&lt;/table&gt;
@@ -569,16 +573,21 @@
             button with a <code>name</code> and <code>value</code>; the server answers a submit with nothing
             selected with an error message.</dd>
             <dt>.ds-card-bar</dt>
-            <dd>The header bar of the card that holds the table: the actions and the selection count
-            at its start, and any filter at its end. It wraps on a narrow screen. See
+            <dd>The header bar of the card that holds the table, with the filter. It comes first,
+            because the filter decides which rows are in the set. See
             <a href="cards.html#cards-with-a-header-bar">Cards with a header bar</a>.</dd>
+            <dt>.ds-card-bar--selection</dt>
+            <dd>A second header bar, directly above the table, for the actions on the selection. Its
+            ground is white; while any row is selected it takes the selected rows' tint, set by the
+            stylesheet, so it needs no script. In a card with no filter it is the only bar. It wraps on a
+            narrow screen.</dd>
             <dt>.ds-btn-group</dt>
-            <dd>The actions and the selection count, kept together.</dd>
+            <dd>The selection count, the actions and Clear selection, kept together.</dd>
             <dt>.ds-btn-primary, .ds-btn, .ds-btn-destructive, with .ds-btn-compact</dt>
             <dd>The actions, in the tiers documented on <a href="buttons.html">Buttons</a>, compact
             like every control in a header bar. The destructive action comes last.</dd>
             <dt>.ds-bulk-count</dt>
-            <dd>The selection count, beside the actions. Takes <code>role="status"</code> so a change
+            <dd>The selection count, first in the bar, as its label. Takes <code>role="status"</code> so a change
             in the count is announced, and holds the count only. Only a script can keep it current, so
             it is written <code>hidden</code>, and the page's own script reveals it and updates it as the
             reader selects. The design system ships no script for it.</dd>
@@ -599,17 +608,19 @@
     <div class="ds-card">
       <div class="ds-card">
         <div class="ds-card-bar">
-          <div class="ds-btn-group">
-            <button class="ds-btn ds-btn-primary ds-btn-compact" type="button" disabled>Approve</button>
-            <button class="ds-btn ds-btn-compact" type="button" disabled>Hold</button>
-            <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
-            <span class="ds-bulk-count" role="status">0 selected</span>
-            <button class="ds-btn ds-btn-text ds-btn-compact" type="button" aria-disabled="true">Clear selection</button>
-          </div>
           <form class="ds-form--compact" method="get" action="tables.html#bulk-actions" aria-label="Filter papers">
             <label>Show <select class="ds-input" name="show"><option selected>All</option><option>Authored</option><option>Owned</option></select></label>
             <button class="ds-btn ds-btn-compact" type="submit">Apply</button>
           </form>
+        </div>
+        <div class="ds-card-bar ds-card-bar--selection">
+          <div class="ds-btn-group">
+            <span class="ds-bulk-count" role="status">0 selected</span>
+            <button class="ds-btn ds-btn-primary ds-btn-compact" type="button" disabled>Approve</button>
+            <button class="ds-btn ds-btn-compact" type="button" disabled>Hold</button>
+            <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
+            <button class="ds-btn ds-btn-text ds-btn-compact" type="button" aria-disabled="true">Clear selection</button>
+          </div>
         </div>
         <div class="ds-table-scroll" role="region" aria-label="Owned papers, nothing selected" tabindex="0">
           <table class="ds-table">
@@ -648,20 +659,22 @@
         <div class="ds-acc-body">
 <pre><code>&lt;form id="selection" method="post" action="…"&gt;&lt;/form&gt;
 &lt;div class="ds-card-bar"&gt;
+  &lt;form class="ds-form--compact" method="get" action="…" aria-label="Filter papers"&gt;…&lt;/form&gt;
+&lt;/div&gt;
+&lt;div class="ds-card-bar ds-card-bar--selection"&gt;
   &lt;div class="ds-btn-group"&gt;
+    &lt;span class="ds-bulk-count" role="status" hidden&gt;0 selected&lt;/span&gt;
     &lt;button class="ds-btn ds-btn-primary ds-btn-compact" type="submit" form="selection" name="action" value="approve"&gt;Approve&lt;/button&gt;
     &lt;button class="ds-btn ds-btn-compact" type="submit" form="selection" name="action" value="hold"&gt;Hold&lt;/button&gt;
     &lt;button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt; Remove selected&lt;/button&gt;
-    &lt;span class="ds-bulk-count" role="status" hidden&gt;0 selected&lt;/span&gt;
     &lt;button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection" aria-disabled="true"&gt;Clear selection&lt;/button&gt;
   &lt;/div&gt;
-  &lt;form class="ds-form--compact" method="get" action="…" aria-label="Filter papers"&gt;…&lt;/form&gt;
 &lt;/div&gt;</code></pre>
           <dl>
             <dt>disabled, set by the script</dt>
             <dd>The actions are written enabled, so they work without JavaScript. With JavaScript, the
             page's script sets <code>disabled</code> on every action while nothing is selected, as shown. The
-            buttons stay in place; the filter stays live, because it does not depend on a selection.</dd>
+            buttons stay in place; the filter stays live, because it does not depend on a selection. With nothing selected the selection bar keeps its white ground.</dd>
           </dl>
         </div>
       </details>
@@ -671,18 +684,18 @@
   <!-- ───────── Selecting items in a list ───────── -->
   <section>
     <h2 id="selecting-items-in-a-list">Selecting items in a list</h2>
-    <p class="ds-section-desc">The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. The actions on the selection sit in the header bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right.</p>
+    <p class="ds-section-desc">The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. A selected item takes the same tint as a selected row. The actions on the selection sit in the selection bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right.</p>
     <p class="ds-panel-label">Two papers selected</p>
     <div class="ds-card">
       <div class="ds-card">
-      <div class="ds-card-bar">
+      <div class="ds-card-bar ds-card-bar--selection">
         <div class="ds-btn-group">
-          <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
           <span class="ds-bulk-count" role="status">2 selected</span>
-            <button class="ds-btn ds-btn-text ds-btn-compact" type="button">Clear selection</button>
+          <button class="ds-btn ds-btn-destructive ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Remove selected</button>
+          <button class="ds-btn ds-btn-text ds-btn-compact" type="button">Clear selection</button>
         </div>
       </div>
-      <ol class="ds-paper-list" aria-label="Saved papers">
+      <ol class="ds-paper-list ds-select-list" aria-label="Saved papers">
           <li class="ds-paper">
             <input type="checkbox" id="lists-1" checked><label for="lists-1" class="is-sr-only">Select LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging</label>
             <h3><a href="https://arxiv.org/abs/2609.36857">LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging</a></h3>
@@ -713,14 +726,14 @@
         <div class="ds-acc-body">
 <pre><code>&lt;div class="ds-card"&gt;
   &lt;form id="selection" method="post" action="…"&gt;&lt;/form&gt;
-  &lt;div class="ds-card-bar"&gt;
+  &lt;div class="ds-card-bar ds-card-bar--selection"&gt;
     &lt;div class="ds-btn-group"&gt;
-      &lt;button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt; Remove selected&lt;/button&gt;
       &lt;span class="ds-bulk-count" role="status" hidden&gt;2 selected&lt;/span&gt;
+      &lt;button class="ds-btn ds-btn-destructive ds-btn-compact" type="submit" form="selection" name="action" value="remove"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt; Remove selected&lt;/button&gt;
       &lt;button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection"&gt;Clear selection&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;ol class="ds-paper-list" aria-label="Saved papers"&gt;
+  &lt;ol class="ds-paper-list ds-select-list" aria-label="Saved papers"&gt;
     &lt;li class="ds-paper"&gt;
       &lt;input type="checkbox" form="selection" name="paper" value="…" id="lists-1" checked&gt;&lt;label for="lists-1" class="is-sr-only"&gt;Select LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging&lt;/label&gt;
       &lt;h3&gt;&lt;a href="https://arxiv.org/abs/2609.36857"&gt;LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging&lt;/a&gt;&lt;/h3&gt;
@@ -735,8 +748,10 @@
           <dl>
             <dt>&lt;input type="checkbox"&gt;</dt>
             <dd>The first child of each item, then its <code>&lt;label class="is-sr-only"&gt;</code>, which names the item: “Select” and the paper's title. The box is 16px like every checkbox, in a column 24px wide, which is its target, and lines up with the item's first line; everything after it sits beside it. No class.</dd>
-            <dt>.ds-card-bar</dt>
-            <dd>The header bar above the list, with the actions on the selection and the count, as in <a href="#bulk-actions">Bulk actions</a>. An action on the selection says so: “Remove selected”, with the trash icon.</dd>
+            <dt>.ds-select-list</dt>
+            <dd>On the <code>&lt;ol&gt;</code> or <code>&lt;ul&gt;</code>. It sets out the items with their checkboxes and tints a selected item. A list without it is left as it is, even if its items start with a checkbox.</dd>
+            <dt>.ds-card-bar.ds-card-bar--selection</dt>
+            <dd>The selection bar above the list, with the count and the actions on the selection, as in <a href="#bulk-actions">Bulk actions</a>. An action on the selection says so: “Remove selected”, with the trash icon.</dd>
             <dt>.ds-btn-group.ds-btn-group--end</dt>
             <dd>The last child of an item: the controls for that item only, on the right, as a form's action bar is. Each control's name includes the item's, in an <code>.is-sr-only</code> span, because “Remove” alone does not say which.</dd>
           </dl>
@@ -849,10 +864,10 @@
   <!-- ───────── Bulk-action bar layout ───────── -->
   <section>
     <h3 id="bulk-action-bar-layout">Bulk-action bar layout</h3>
-    <p>Action buttons come first, then their descriptive text (selection count, “Clear
-    selection”), with any filter at the far end of the row, all in the header bar of the card that holds
-    the table. Destructive actions (Remove, Delete) come last among the actions and
-    always require a confirmation step.</p>
+    <p>The actions have a selection bar of their own, directly above the table. The selection
+    count comes first, as the bar's label, then the actions, then “Clear selection”. Any filter
+    sits in the header bar above it, so filters and actions never share a row. Destructive actions
+    (Remove, Delete) come last among the actions and always require a confirmation step.</p>
   </section>
 
   <!-- ───────── Row details ───────── -->
