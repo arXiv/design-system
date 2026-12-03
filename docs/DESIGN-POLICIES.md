@@ -84,7 +84,7 @@ arXiv's compliance floor is **WCAG 2.1 Level AA** — the standard the Accessibl
 ## Buttons
 
 - **Three tiers in each context:** primary, secondary and text. An action that destroys or withdraws something uses `.ds-btn-destructive` in place of the primary.
-- **Disabled is a flat neutral gray, never opacity** (see *Colors, Dimming*). `aria-disabled` and `disabled` look identical, on every tier.
+- **Disabled is neutral gray, never opacity** (see *Colors, Dimming*). A button with a box takes a flat gray wash; a text button stays text only, in a gray at least 3:1 from the active blue. `aria-disabled` and `disabled` look identical, on every tier.
 - **A control that navigates is a link.** Text buttons are never underlined.
 - **The values live in `design-system.css`:** radius, padding, shadow, press and timing. `buttons.html` shows them.
 

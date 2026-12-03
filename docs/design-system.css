@@ -144,6 +144,7 @@
   --ds-btn-text-fg:                var(--ds-link);
   --ds-btn-text-fg-hover:          var(--ds-link-hover);
   --ds-btn-text-bg-hover:          var(--ds-accent-surface);
+  --ds-btn-text-fg-disabled:       color-mix(in srgb, var(--ds-text-disabled) 78%, var(--ds-surface));   /* #c0bdb8: 3.07:1 from the blue, so the state is not shown by hue alone */
   --ds-btn-text-bg-active:         var(--ds-accent-wash);
 
 
@@ -1614,7 +1615,10 @@ button:not(.is-failed) > svg.ds-copy-failed,
 /* ── Disabled — buttons.html
    A disabled button keeps its shape and takes the muted label, whether the
    control has disabled or aria-disabled. A button with a box takes a flat
-   wash; the text button has no box, so it takes none. Never opacity, which
+   wash; the text button has no box, so it takes none. Its label is a paler
+   gray instead, at least 3:1 from the active blue, so the state is not shown
+   by hue alone (WCAG 1.4.1). Disabled controls are exempt from the contrast
+   minimum (WCAG 1.4.3). Never opacity, which
    dims border and label alike and can make a light fill invisible. It comes
    after every tier and the toggles, so nothing they set on hover or press
    shows through. */
@@ -1628,7 +1632,7 @@ button:not(.is-failed) > svg.ds-copy-failed,
   cursor: not-allowed;
 }
 .ds-btn-text:is(:disabled, [aria-disabled="true"]),
-.ds-btn-text:is(:disabled, [aria-disabled="true"]):is(:hover, :active) { background: none; }
+.ds-btn-text:is(:disabled, [aria-disabled="true"]):is(:hover, :active) { background: none; color: var(--ds-btn-text-fg-disabled); }
 
 /* Stacked rather than side by side — same relationship, other axis. */
 .ds-btn-group--stack {
@@ -2954,6 +2958,7 @@ html:has(.ds-modal[open]) {
     --ds-btn-text-fg:                var(--ds-link);
     --ds-btn-text-fg-hover:          var(--ds-link-hover);
     --ds-btn-text-bg-hover:          var(--ds-accent-surface);
+    --ds-btn-text-fg-disabled:       var(--ds-text-disabled);   /* 3.33:1 from the blue */
     --ds-btn-text-bg-active:         var(--ds-accent-wash);
     --ds-link:              var(--ds-link-blue-dark);    /* 7.84:1 on the canvas */
     --ds-link-hover:        #90caf9;
@@ -3069,6 +3074,7 @@ html:has(.ds-modal[open]) {
     --ds-btn-text-fg:                var(--ds-link);
     --ds-btn-text-fg-hover:          var(--ds-link-hover);
     --ds-btn-text-bg-hover:          var(--ds-accent-surface);
+    --ds-btn-text-fg-disabled:       var(--ds-text-disabled);   /* 3.33:1 from the blue */
     --ds-btn-text-bg-active:         var(--ds-accent-wash);
     --ds-link:              var(--ds-link-blue-dark);    /* 7.84:1 on the canvas */
     --ds-link-hover:        #90caf9;
