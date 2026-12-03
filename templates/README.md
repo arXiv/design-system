@@ -160,6 +160,10 @@ prod by a manual run, the deliberate gate.
   mirror, which `check-drift.py` keeps identical) and rules on raw elements only (`a`,
   `body`). `check-components.py` fails CI if a `.ds-*` class goes missing or either kind gets
   through.
+- **Pages on the design system.** A page built on it (`body.ds-page`, docs/using.html) also
+  links `design-system-os-dark.css`, the dark block the component stylesheet leaves out
+  (together they are `design-system.css`), and `theme.js` in its head, not deferred; it adds
+  `tooltip.js` or `copy.js` where its components use them. The route publishes all four.
 - **Not used:** a git subtree (used nowhere else in the stack; it saves only the lock-refresh
   PR), category-wide routes or a versioned `static3.arxiv.org` (a later static-platform
   track), and a shared mkdocs adapter (info.arxiv.org is the one mkdocs site; arxiv-docs

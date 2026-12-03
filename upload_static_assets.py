@@ -1,9 +1,10 @@
 """Publish the design system's static assets to the rolling route
 <bucket>/static/design-system/latest/ that every consumer's static_base points at:
-PUBLISHED below, plus the derived design-system-components.css (build_components_css.py)
-and fonts.css. There are no versioned snapshots, so an asset change must keep serving every
-template version (verification/check-template-compat.py). The shared announcements,
-json/announcements.json, are checked before anything is staged (check_announcements).
+PUBLISHED below, plus the derived design-system-components.css and design-system-os-dark.css
+(build_components_css.py) and fonts.css. There are no versioned snapshots, so an asset change
+must keep serving every template version (verification/check-template-compat.py). The shared
+announcements, json/announcements.json, are checked before anything is staged
+(check_announcements).
 
     python3 upload_static_assets.py --bucket gs://arxiv-dev-web-static [--dry-run] [--yes]
 
@@ -37,6 +38,11 @@ PUBLISHED = [
      "funders/simons-foundation-international.png"),
     ("docs/assets/images/logos/other-org-logos/schmidt-sciences.png", "funders/schmidt-sciences.png"),
     ("templates/assets", "."),
+    # A page built on the design system (docs/using.html): theme.js in its head, and the
+    # optional scripts its components need.
+    ("docs/theme.js", "theme.js"),
+    ("docs/tooltip.js", "tooltip.js"),
+    ("docs/copy.js", "copy.js"),
 ]
 # Cache-Control by top-level directory ("" is the rest). `latest` is updated in place, so it
 # must propagate promptly (GCS's default is an hour); an announcement is edited while it runs
@@ -120,9 +126,13 @@ def stage(staging: str) -> None:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             shutil.copyfile(src, dest)
     with open(os.path.join(ROOT, "docs", "design-system.css"), encoding="utf-8") as f:
-        components = build_components_css.generate(f.read())
+        canonical = f.read()
+    components = build_components_css.generate(canonical)
     with open(os.path.join(staging, "design-system-components.css"), "w", encoding="utf-8") as f:
         f.write(components)
+    # The OS-auto dark block the component stylesheet leaves out: page-level state, its own file.
+    with open(os.path.join(staging, "design-system-os-dark.css"), "w", encoding="utf-8") as f:
+        f.write(build_components_css.os_dark(canonical))
     _stage_fonts(staging)
 
 

@@ -6,7 +6,8 @@ page to dark on a dark OS (`@media (prefers-color-scheme: dark)`) and styles the
 (arxiv-browse's arXiv.css), those rules bleed into the host's unstyled elements (dark UA
 defaults, washed-out links). The component stylesheet is the same file without them; dark
 stays available through the host-controlled [data-theme] blocks (docs/dark-mode.html).
-verification/check-components.py enforces the result.
+verification/check-components.py enforces the result. os_dark() is the dropped dark block
+as a stylesheet of its own, which a page built on the design system links after this one.
 
     python3 build_components_css.py [docs/design-system.css [out.css]]
 """
@@ -17,6 +18,12 @@ BANNER = (
     "   Components + tokens; OS-auto dark (@media prefers-color-scheme) and page-level rules\n"
     "   removed. Dark is host-controlled via [data-theme] (design system's theme.js /\n"
     "   .ds-theme-toggle). Safe to drop into a host page; regenerate, never hand-maintain. */\n"
+)
+DARK_BANNER = (
+    "/* GENERATED from design-system.css by build_components_css.py — do not edit.\n"
+    "   The OS-auto dark block that design-system-components.css leaves out, for a page on the\n"
+    "   design system (body.ds-page): link it after the component stylesheet. Page-level\n"
+    "   state, so never for a host that keeps its own page styling. */\n"
 )
 # The at-rules whose rules are filtered like top-level ones.
 GROUPS = ("@media", "@supports", "@container")
@@ -70,6 +77,24 @@ def bare(selector: str) -> bool:
 def generate(css: str) -> str:
     """The component stylesheet: `css` without its OS-auto dark block(s) and page-level rules."""
     return BANNER + _components(css)
+
+
+def os_dark(css: str) -> str:
+    """The OS-auto dark block(s) that ``generate`` drops, as a stylesheet of their own."""
+    return DARK_BANNER + "\n".join(_dark_blocks(css)) + "\n"
+
+
+def _dark_blocks(css: str) -> list[str]:
+    out = []
+    for start, end, prelude in top_level_blocks(css):
+        if prelude.startswith("@media") and "prefers-color-scheme" in prelude:
+            out.append(css[start:end])
+        elif prelude.startswith(GROUPS):
+            body = css.index("{", start) + 1
+            inner = _dark_blocks(css[body:end - 1])
+            if inner:
+                out.append(css[start:body] + "\n" + "\n".join(inner) + "\n}")
+    return out
 
 
 def _components(css: str) -> str:
