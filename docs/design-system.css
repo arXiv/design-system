@@ -1498,6 +1498,13 @@ button:not(.is-failed) > svg.ds-copy-failed,
   justify-self: center;
   margin-top: 0.25rem;
 }
+/* A checked item takes the accent tint, as a checked table row does. The tint
+   reaches half the gap above and below the item and runs out to the card's
+   edges, without moving anything. The checkbox carries the selection; the
+   tint is never the only signal. */
+:where(li:has(> input[type="checkbox"]:first-child:checked)) {
+  border-image: conic-gradient(var(--ds-tint-accent) 0 0) fill 0 / / var(--ds-space-4) 100vmax;
+}
 /* The first thing beside the box keeps no space above it, so the two line up. */
 :where(li:has(> input[type="checkbox"]:first-child)) > input:first-child + label.is-sr-only + * { margin-top: 0; }
 
