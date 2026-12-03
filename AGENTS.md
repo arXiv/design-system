@@ -125,5 +125,5 @@ The policies in `docs/DESIGN-POLICIES.md` are non-negotiable. If any request con
 ## Repo conventions
 
 - Small team: never add anything needing manual upkeep.
-- The repository is public. An example or demo holds no real people (names, email addresses, IP addresses), no real paper or submission ID on a page that judges work (moderation, ownership, overlap; use an ID arXiv cannot reach, such as `2607.31842` or `submit/9104582`), no rules arXiv uses to judge work (thresholds, moderation criteria), and no screenshot of an internal tool with real data. When unsure, ask before committing.
+- The repository is public. An example or demo holds no real people (names, email addresses, IP addresses), no real paper or submission ID on a page that judges work (moderation, ownership, overlap; use an ID arXiv cannot reach, such as `2607.93842` or `submit/9104582`), no rules arXiv uses to judge work (thresholds, moderation criteria), and no screenshot of an internal tool with real data. When unsure, ask before committing.
 - Git: work on a branch named for what it changes; changes reach master only through a pull request, which GitHub enforces. Identity SBBCornell. Published via GitHub Pages.
