@@ -81,10 +81,12 @@ components:
       - "Meets accessibility guideline [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA)"
   - id: selecting-items-in-a-list
     title: "Selecting items in a list"
-    summary: "The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. The actions on the selection sit in the header bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right."
+    summary: "The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. A selected item takes the same tint as a selected row. The actions on the selection sit in the selection bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right."
     classes:
       - name: "<input type=\"checkbox\">"
         does: "The first child of each item, then its `<label class=\"is-sr-only\">`, which names the item: “Select” and the paper's title. The box is 16px like every checkbox, in a column 24px wide, which is its target, and lines up with the item's first line; everything after it sits beside it. No class."
+      - name: ".ds-select-list"
+        does: "On the `<ol>` or `<ul>`. It sets out the items with their checkboxes and tints a selected item. A list without it is left as it is, even if its items start with a checkbox."
       - name: ".ds-card-bar.ds-card-bar--selection"
         does: "The selection bar above the list, with the count and the actions on the selection, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon."
       - name: ".ds-btn-group.ds-btn-group--end"
@@ -344,7 +346,7 @@ Actions that apply to every selected row at once, as in moderation queues and ow
 
 ## Selecting items in a list
 
-The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. The actions on the selection sit in the header bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right.
+The same selection when the set is a list rather than a table, such as a list of papers. Each item starts with its checkbox, lined up with the item's first line. A selected item takes the same tint as a selected row. The actions on the selection sit in the selection bar above the list, as for a table. A control that acts on one item only sits at the end of that item, on the right.
 
 **Two papers selected**
 
@@ -358,7 +360,7 @@ The same selection when the set is a list rather than a table, such as a list of
       <button class="ds-btn ds-btn-text ds-btn-compact" type="reset" form="selection">Clear selection</button>
     </div>
   </div>
-  <ol class="ds-paper-list" aria-label="Saved papers">
+  <ol class="ds-paper-list ds-select-list" aria-label="Saved papers">
     <li class="ds-paper">
       <input type="checkbox" form="selection" name="paper" value="…" id="lists-1" checked><label for="lists-1" class="is-sr-only">Select LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging</label>
       <h3><a href="https://arxiv.org/abs/2609.36857">LUMA: A CNN for Strong Gravitational Lens Searches in Astronomical Imaging</a></h3>
@@ -373,6 +375,7 @@ The same selection when the set is a list rather than a table, such as a list of
 ```
 
 - `<input type="checkbox">` — The first child of each item, then its `<label class="is-sr-only">`, which names the item: “Select” and the paper's title. The box is 16px like every checkbox, in a column 24px wide, which is its target, and lines up with the item's first line; everything after it sits beside it. No class.
+- `.ds-select-list` — On the `<ol>` or `<ul>`. It sets out the items with their checkboxes and tints a selected item. A list without it is left as it is, even if its items start with a checkbox.
 - `.ds-card-bar.ds-card-bar--selection` — The selection bar above the list, with the count and the actions on the selection, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon.
 - `.ds-btn-group.ds-btn-group--end` — The last child of an item: the controls for that item only, on the right, as a form's action bar is. Each control's name includes the item's, in an `.is-sr-only` span, because “Remove” alone does not say which.
 
