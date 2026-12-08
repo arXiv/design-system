@@ -1511,6 +1511,11 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-table td:has(> input[type="checkbox"]),
 .ds-table th:has(> input[type="checkbox"]) { min-width: 24px; }
 .ds-table input[type="checkbox"] { cursor: pointer; }
+/* A compact button in a cell keeps its label on the line of the row's other
+   text. Unchecked, the 32px button pushed its own line down, so its label sat
+   6px below the text beside it; it reaches into the cell's padding instead.
+   6px is half of the button's 32px less the 20px line. */
+.ds-table td > .ds-btn-compact { margin-block: -0.375rem; }
 
 /* The selection bar: a header bar of its own for the actions on the selected
    rows or items, under any filters and directly above the set. While anything
