@@ -19,11 +19,11 @@ components:
       - name: ".ds-input"
         does: "The control. Goes on `input`, `select` and `textarea` alike."
       - name: ".ds-hint"
-        does: "Help text, after the control. Give it an `id` and name it in the control's `aria-describedby`. Say what good input looks like *before* someone gets it wrong."
+        does: "Help text, after the control. Give it an `id` and name it in the control's `aria-describedby`. Say what good input looks like *before* someone gets it wrong. Every hint sits 4px from what it describes."
       - name: "<fieldset>, <legend class=\"ds-label\">"
-        does: "A group of controls that answer one question, such as a radio group: a `<fieldset class=\"ds-field\">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type=\"radio\"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option."
+        does: "A group of controls that answer one question, such as a radio group: a `<fieldset class=\"ds-field\">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type=\"radio\"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`."
       - name: ".ds-check"
-        does: "A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target."
+        does: "A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target. An option's own hint goes right after it and lines up with its text; name it in the input's `aria-describedby`."
     notes:
       - "Field widths are set by the type of control, on the assumption that the element already tells you about how much someone will type. If you need to override a default width, two classes are available (see [Field width](#field-width))."
   - id: compact-form
@@ -218,9 +218,9 @@ A field is a label (for example, Email address), a control (for example, input f
 - `.ds-label` — The label. Always present, always above the control, and always tied to it with `for`.
 - `.label-optional` — On the label of an *optional* field, holding the word `(optional)`. Required fields have no marker; they take `required` and `aria-required="true"` on the control instead.
 - `.ds-input` — The control. Goes on `input`, `select` and `textarea` alike.
-- `.ds-hint` — Help text, after the control. Give it an `id` and name it in the control's `aria-describedby`. Say what good input looks like *before* someone gets it wrong.
-- `<fieldset>, <legend class="ds-label">` — A group of controls that answer one question, such as a radio group: a `<fieldset class="ds-field">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type="radio"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option.
-- `.ds-check` — A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target.
+- `.ds-hint` — Help text, after the control. Give it an `id` and name it in the control's `aria-describedby`. Say what good input looks like *before* someone gets it wrong. Every hint sits 4px from what it describes.
+- `<fieldset>, <legend class="ds-label">` — A group of controls that answer one question, such as a radio group: a `<fieldset class="ds-field">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type="radio"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`.
+- `.ds-check` — A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target. An option's own hint goes right after it and lines up with its text; name it in the input's `aria-describedby`.
 
 > Field widths are set by the type of control, on the assumption that the element already tells you about how much someone will type. If you need to override a default width, two classes are available (see [Field width](#field-width)).
 

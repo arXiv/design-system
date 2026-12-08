@@ -19,6 +19,8 @@ components:
         does: "The sidebar comes after the main content in the markup. When the two no longer fit side by side, the sidebar wraps below the content at full width, 24px below it (`--ds-space-6`), and a screen reader meets the article first."
       - name: ".ds-acc"
         does: "An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class."
+      - name: "<h2>, <h3 class=\"ds-panel-label\">"
+        does: "A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. In the sidebar it is 16px, so it stays on one line. A section inside the sidebar is an `<h3>` with `.ds-panel-label`, set apart by the label's small capitals rather than by size. A sidebar that belongs to one section of the page starts one level below that section's heading."
     notes:
       - "Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)"
     rules:
@@ -69,7 +71,7 @@ components:
     summary: "A dense internal tool can use a wider page: 1080px instead of 850px. Use it for tables and filters that do not fit the standard width, not for prose."
 rules:
   - "**One main landmark.** Put the page's content in a single `<main>`. A page with two, or with none, gives a screen-reader user nothing to jump to."
-  - "**Label every aside.** A sidebar is an `<aside>` with an `aria-label` that says what it holds, so it announces as a complementary landmark with a name, not as part of the article."
+  - "**Label every aside.** A sidebar is an `<aside>` with an `aria-label` that says what it holds, so it announces as a complementary landmark with a name, not as part of the article. When it has a heading, point `aria-labelledby` at the heading instead, so the two always say the same thing."
 ---
 
 # Layouts
@@ -119,6 +121,7 @@ A sidebar sits to the right of the main column and contains supplementary conten
 - `.ds-sidebar` — On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its text is 13px. Nothing in it is sticky.
 - `<aside>` — The sidebar comes after the main content in the markup. When the two no longer fit side by side, the sidebar wraps below the content at full width, 24px below it (`--ds-space-6`), and a screen reader meets the article first.
 - `.ds-acc` — An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class.
+- `<h2>, <h3 class="ds-panel-label">` — A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. In the sidebar it is 16px, so it stays on one line. A section inside the sidebar is an `<h3>` with `.ds-panel-label`, set apart by the label's small capitals rather than by size. A sidebar that belongs to one section of the page starts one level below that section's heading.
 
 > Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)
 
@@ -212,4 +215,4 @@ A dense internal tool can use a wider page: 1080px instead of 850px. Use it for 
 ### Accessibility essentials
 
 - **One main landmark.** Put the page's content in a single `<main>`. A page with two, or with none, gives a screen-reader user nothing to jump to.
-- **Label every aside.** A sidebar is an `<aside>` with an `aria-label` that says what it holds, so it announces as a complementary landmark with a name, not as part of the article.
+- **Label every aside.** A sidebar is an `<aside>` with an `aria-label` that says what it holds, so it announces as a complementary landmark with a name, not as part of the article. When it has a heading, point `aria-labelledby` at the heading instead, so the two always say the same thing.

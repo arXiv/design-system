@@ -362,23 +362,19 @@ html:has(> body.ds-page) { scrollbar-gutter: stable; }
 .ds-container > * > :last-child  { margin-block-end: 0; }
 
 /* ── Page header (.ds-page-header) ────────────────────────────────────────
-   Title, lede, and an accent rule beneath. Carries no outer margin: the
-   container provides the space to whatever follows.
+   Title and lede. Carries no outer margin or padding: the container
+   provides the space to whatever follows.
 
    PROVISIONAL. This originated in the documentation and has not appeared in
    any mockup, so unlike the rest of the components here it has not been
    validated against a real arXiv page. It is codified because it is on eleven
    pages and DESIGN-POLICIES says two is the threshold — not because its
    authority is settled. */
-.ds-page-header {
-  padding-bottom: var(--ds-space-6);
-}
 .ds-page-header h1 { margin-bottom: var(--ds-space-tight); }
-/* In the opening band, the band's own padding is the only space below the page
-   header, the same as the space above the title: the header and its last
-   paragraph add none, so the introduction does not sit high in a deep band. */
+/* Its last paragraph adds no space below the header. In the opening band, the
+   band's own padding is then the only space below the page header, the same as
+   the space above the title, so the introduction does not sit high in a deep band. */
 .ds-page-header > :last-child { margin-bottom: 0; }
-.ds-zone-secondary > .ds-page-header { padding-bottom: 0; }
 
 /* The lede under a page title or a section heading (.ds-section-desc) is body
    text, in body color: it often says the most important thing in the section.
@@ -433,10 +429,13 @@ html:has(> body.ds-page) { scrollbar-gutter: stable; }
    Every bare anchor inside a .ds-page is the inline link; there is no
    class to add. Hover thickens the underline as well as deepening the
    color: the color step alone is under 1.4:1 and easy to miss, and
-   text-decoration is painted, not laid out, so the page does not shift. */
-:where(.ds-page) a               { color: var(--ds-link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
-:where(.ds-page) a:hover         { color: var(--ds-link-hover); text-decoration-thickness: 0.15em; }
-:where(.ds-page) a:visited       { color: var(--ds-link-visited); }
+   text-decoration is painted, not laid out, so the page does not shift.
+   A link styled as a button (.ds-btn) is left out, so it keeps the
+   button's colors when hovered or visited. The :where() keeps each
+   rule's specificity what it was. */
+:where(.ds-page) a:where(:not(.ds-btn))         { color: var(--ds-link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+:where(.ds-page) a:where(:not(.ds-btn)):hover   { color: var(--ds-link-hover); text-decoration-thickness: 0.15em; }
+:where(.ds-page) a:where(:not(.ds-btn)):visited { color: var(--ds-link-visited); }
 /* An icon takes the height of its line unless something sizes it: an svg with
    no width attribute is 1em square. Any component rule overrides this. */
 :where(.ds-page) svg:where(:not([width])) { width: 1em; height: 1em; }
@@ -1515,6 +1514,11 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-table td:has(> input[type="checkbox"]),
 .ds-table th:has(> input[type="checkbox"]) { min-width: 24px; }
 .ds-table input[type="checkbox"] { cursor: pointer; }
+/* A compact button in a cell keeps its label on the line of the row's other
+   text. Unchecked, the 32px button pushed its own line down, so its label sat
+   6px below the text beside it; it reaches into the cell's padding instead.
+   6px is half of the button's 32px less the 20px line. */
+.ds-table td > .ds-btn-compact { margin-block: -0.375rem; }
 
 /* The selection bar: a header bar of its own for the actions on the selected
    rows or items, under any filters and directly above the set. While anything
@@ -1530,6 +1534,9 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* A table wider than its container scrolls inside this wrapper; the page never scrolls sideways. */
 .ds-table-scroll { position: relative; overflow-x: auto; }   /* positioned, so hidden text inside the table cannot widen the page */
+/* A hint that introduces a table, such as what its status column means, sits
+   4px above it, as every hint sits 4px from what it describes. */
+.ds-hint + :is(.ds-table, .ds-table-scroll) { margin-block-start: var(--ds-space-1); }
 
 /* A numeric column: numbers align on the right and their digits line up. */
 .ds-table .ds-num { text-align: end; font-variant-numeric: tabular-nums; }
@@ -1604,6 +1611,12 @@ button:not(.is-failed) > svg.ds-copy-failed,
   gap: var(--ds-space-tight);
 }
 
+/* In the flow of a form or a section, a group is a block like a paragraph and
+   keeps the same space below it. Elsewhere the component that holds the group
+   spaces it. Last in its parent, it adds nothing to the parent's end. With a
+   hint under it, the space goes below the hint instead (.ds-hint, below). */
+:where(form, section) > .ds-btn-group:where(:not(:last-child, :has(+ .ds-hint:not([hidden])))) { margin-block-end: var(--ds-space-block); }
+
 /* A toggle: plain when off, the accent tint when on (aria-pressed). */
 .ds-btn[aria-pressed] { background: var(--ds-surface); border-color: var(--ds-border-strong); color: var(--ds-text-muted); box-shadow: none; }
 .ds-btn[aria-pressed]:hover { color: var(--ds-text); background: var(--ds-surface-hover); }
@@ -1657,10 +1670,23 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* The action area at the end of a form: primary last, hard right. */
 .ds-btn-group--end { justify-content: flex-end; }
+/* On a narrow screen it stacks, each button full width, rather than wrapping
+   ragged. The order is the markup's, so the primary action, last in the row,
+   comes last, and the order on screen is the order Tab moves through. */
+@media (max-width: 40rem) {
+  .ds-btn-group--end { flex-direction: column; align-items: stretch; }
+  .ds-btn-group--end > .ds-tooltip-host > .ds-btn { flex: 1; }
+}
 /* One choice at each end — "Back" against "Continue" in a stepped form.
    Only for a genuine pair going opposite ways; three buttons split like this
    leaves the middle one belonging to neither side. */
 .ds-btn-group--split { justify-content: space-between; }
+/* A form's action row, either kind, stands 24px below the content above it.
+   Not when it is the first thing shown: hidden inputs before it do not count.
+   In a .ds-form the field above keeps its own 16px, which a flex row does not
+   merge with this margin, so the row adds only the rest. */
+:where(form, section) > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: var(--ds-space-6); }
+.ds-form > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }
 
 
 /* ── Icons inside any button ────────────────────────────────────────
@@ -2059,6 +2085,11 @@ html.js .ds-paper-cite-code:not(.is-open) code { display: block; max-height: 3.2
 /* TAG LIST  (.ds-tag-list) — tags.html
    A <ul> of tags that wraps. */
 .ds-tag-list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
+.ds-tag-list > li { margin: 0; }   /* the gap spaces the tags, not the prose list margin */
+/* A tag list and what follows it, such as the field or form that adds a tag,
+   are one group, so they sit 8px apart: the gap between the tags themselves.
+   An empty list adds no space. */
+.ds-tag-list:has(> li):where(:not(:last-child)) { margin-block-end: var(--ds-space-tight); }
 
 /* DATA LIST  (.ds-data-list) — cards.html
    A few short label and value pairs, each label beside its value: a <dl>,
@@ -2221,12 +2252,28 @@ select.ds-input:not([multiple]):not([size]) {
   select.ds-input:not([multiple]):not([size]) { -webkit-appearance: auto; appearance: auto; padding-right: 11px; background-image: none; }
 }
 
+/* Every hint sits 4px from what it describes: the control above it, an
+   option, a button group, a question, or the table below it. */
 .ds-hint {
   margin: var(--ds-space-1) 0 0;
   font-size: 0.75rem;
   line-height: 1.4;
   color: var(--ds-text-muted);
 }
+/* The reason under a button group, such as why an action is unavailable, sits
+   4px under its buttons. The group and its hints are one block, so the space
+   below the block goes after the last hint. Not in a table cell, where the
+   cell's padding is the space. Under an end-aligned group, it sits under the
+   buttons, at the end. */
+:where(:not(td)) > .ds-btn-group + .ds-hint:where(:not(:last-child, :has(+ .ds-hint:not([hidden])))),
+:where(:not(td)) > .ds-btn-group + .ds-hint + .ds-hint:where(:not(:last-child)) { margin-block-end: var(--ds-space-block); }
+.ds-btn-group--end + .ds-hint,
+.ds-btn-group--end + .ds-hint + .ds-hint { text-align: end; }
+/* A group's hint and its error go after its question, before the options:
+   4px under the legend, and the options keep the legend's usual 8px below the
+   last of them. */
+legend.ds-label:has(+ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages)) { margin-block-end: 0; }
+legend ~ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages):has(+ .ds-check) { margin-block-end: var(--ds-space-2); }
 
 /* Rejected state. Specificity, not !important — .ds-input.is-invalid
    already outweighs .ds-input. */
@@ -2310,9 +2357,22 @@ select.ds-input:not([multiple]):not([size]) {
    is the whole <label>, because clicking anywhere in it toggles the input. So
    the floor goes on the label, where WCAG 2.5.8 actually measures it. */
 .ds-check { min-height: 24px; }
+/* The spare height sits evenly above and below the text, so whatever comes
+   under an option is the same distance from its text, one line or two. */
+.ds-check { padding-block: max(0px, (24px - 1lh) / 2); }
 .ds-check input { margin-top: 2px; flex: none; }
 .ds-check input:disabled { cursor: not-allowed; }
 .ds-check input:disabled + span { color: var(--ds-text-disabled); }
+/* An option's own hint, and its messages, go right after the option and line
+   up with its text, not its box: the box is 1rem and the gap beside it 0.5em
+   of the option's 14px. The option's spare height is the 4px above them. The
+   next option sits 12px below the last of them, so they are nearer their own option. */
+.ds-check:has(+ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages)) { margin-block-end: 0; }
+.ds-check + :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages),
+.ds-check + .ds-hint + :is(.field-error, .field-warning, .field-info, .field-messages) { margin-inline-start: calc(1rem + 0.4375rem); }
+.ds-check + :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages) { margin-block-start: 0; }
+:is(.ds-check + :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages),
+    .ds-check + .ds-hint + :is(.field-error, .field-warning, .field-info, .field-messages)):has(+ .ds-check) { margin-block-end: var(--ds-space-3); }
 
 
 /* INLINE ACTIVE STATE  (.ds-inline-active) — progressive-disclosure.html
@@ -2437,7 +2497,7 @@ select.ds-input:not([multiple]):not([size]) {
    Scroll lock is the html:has() rule below, not JavaScript. */
 
 .ds-modal {
-  /* Reset the UA's dialog chrome; auto margins keep it centered. */
+  /* Reset the UA's dialog chrome. */
   padding: 0;
   border: none;
   border-radius: 8px;
@@ -2459,6 +2519,11 @@ select.ds-input:not([multiple]):not([size]) {
   flex-direction: column;
 }
 .ds-modal[open] { display: flex; }
+/* Auto margins center the open dialog in the window. Set here rather than
+   left to the browser: a layout's first- and last-child resets zero one of
+   them, which pinned a dialog placed first or last to the window's edge.
+   The type selector lets this win over those resets wherever they sit. */
+dialog.ds-modal:modal { margin: auto; }
 
 .ds-modal::backdrop {
   background: var(--ds-scrim);
@@ -2543,12 +2608,14 @@ html:has(.ds-modal[open]) {
 
 @media (max-width: 480px) {
   /* On a narrow screen the buttons stack and go full width rather than
-     shrinking below a comfortable target. */
+     shrinking below a comfortable target. They stack in the markup's order, as
+     a page's action row does, so the order on screen is the order Tab moves
+     through, and the main action, last in the row, comes last. */
   .ds-modal { width: 94vw; }
   .ds-modal-header, .ds-modal-body, .ds-modal-footer {
     padding-inline: var(--ds-space-4);
   }
-  .ds-modal-footer { flex-direction: column-reverse; align-items: stretch; }
+  .ds-modal-footer { flex-direction: column; align-items: stretch; }
   .ds-modal-footer > .ds-btn { width: 100%; }
   .ds-modal-footer > .ds-modal-footer-start { margin-right: 0; }
 }
@@ -2725,13 +2792,20 @@ html:has(.ds-modal[open]) {
   flex-shrink: 0;
   width: 1.54em;
   height: 1.54em;
-  margin-top: 1px;
+  margin-top: calc((1lh - 1.54em) / 2);   /* centered on the first line of text */
   stroke: currentColor;
   fill: none;
 }
 .ds-alert-content { margin: 0; min-width: 0; }
-.ds-alert-title { font-weight: 700; margin: 0 0 2px; font-size: inherit; line-height: inherit; color: inherit; }   /* also on a heading, for a notice that changes how the page is read */
-.ds-alert-content p { margin: 0; }
+.ds-alert-title { font-weight: 700; margin: 0; font-size: inherit; line-height: inherit; color: inherit; }   /* also on a heading, for a notice that changes how the page is read */
+.ds-alert-content :where(p) { margin: 0; }
+/* The blocks inside an alert sit 8px apart, as its list items do, and the
+   title sits right on its text. A button group sits 12px below the text it
+   acts on. Their own margins go, so nothing adds space at the alert's edges. */
+.ds-alert-content > * { margin-block: 0; }
+.ds-alert-content > * + * { margin-block-start: var(--ds-space-tight); }
+.ds-alert-content > .ds-alert-title + * { margin-block-start: 0; }
+.ds-alert-content > * + .ds-btn-group { margin-block-start: var(--ds-space-3); }
 .ds-alert a {
   color: inherit;
   font-weight: 600;
@@ -3293,9 +3367,12 @@ html:has(.ds-modal[open]) {
 }
 /* The content takes all the spare width; alone on its row, the sidebar takes it all. */
 :where(:has(> .ds-sidebar)) > :not(.ds-sidebar) { flex: 999 1 24rem; min-width: 0; }
-/* Both columns start on the same line, and the content's last margin does not add to the gap. */
-:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :first-child { margin-block-start: 0; }
-:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :last-child { margin-block-end: 0; }
+/* Both columns start on the same line, and the content's last margin does not add to the gap.
+   Two levels deep, so a column that wraps its content in sections lines up too. */
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :first-child,
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :first-child > :where(:first-child) { margin-block-start: 0; }
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :last-child,
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :last-child > :where(:last-child) { margin-block-end: 0; }
 .ds-sidebar {
   flex: 1 1 17rem;
   min-width: 0;   /* alone on its row, it narrows to the screen at 320px and at large text sizes */
@@ -3311,6 +3388,12 @@ html:has(.ds-modal[open]) {
 .ds-sidebar > * { margin: 0; }
 .ds-sidebar > * + * { padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-border); }
 .ds-sidebar > * > :first-child { margin-block-start: 0; }
+.ds-sidebar > * > :last-child { margin-block-end: 0; }
+/* The sidebar's heading, an h2, at the sidebar's size: the page's own h2, at
+   24px beside 13px text, wraps onto two lines in a column this narrow. A
+   section inside it is an h3 with .ds-panel-label, which sets it apart by
+   its treatment, where a size 4px smaller would be smaller than the text. */
+:where(.ds-sidebar) h2 { font-size: 1rem; }
 
 /* An accordion in the sidebar: the same ruled accordion, a step smaller to
    match the sidebar's text, with single-column internals for the narrow
@@ -3511,6 +3594,13 @@ html.js .ds-show-more-tail:not(.is-open) { display: none; }
 
 /* SITE FOOTER  (.ds-site-footer) — footer.html
    Never hand-build this chrome and never draw the logos from text. */
+
+/* On a page shorter than the window, the footer sits at the window's bottom
+   and the spare height goes to the main content above it, not under the
+   footer, where it made the footer look taller. A page longer than the
+   window is unchanged. */
+body.ds-page:has(> .ds-site-footer) { min-height: 100dvh; display: flex; flex-direction: column; }
+body.ds-page:has(> .ds-site-footer) > main { flex: 1 0 auto; }
 
 .ds-site-footer {
   clear: both;
@@ -4454,6 +4544,7 @@ html:has(.ds-site-header--sticky) { scroll-padding-top: 5rem; }
   padding: 0;
   list-style: none;
 }
+.ds-subnav--steps li { margin: 0; }   /* not the prose list margin, which sat each step above the bar's centre */
 .ds-subnav--steps li > a,
 .ds-subnav--steps li > span {
   gap: var(--ds-space-2);
