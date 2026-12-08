@@ -1667,6 +1667,13 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* The action area at the end of a form: primary last, hard right. */
 .ds-btn-group--end { justify-content: flex-end; }
+/* On a narrow screen it stacks, each button full width, rather than wrapping
+   ragged. The order is the markup's, so the primary action, last in the row,
+   comes last, and the order on screen is the order Tab moves through. */
+@media (max-width: 40rem) {
+  .ds-btn-group--end { flex-direction: column; align-items: stretch; }
+  .ds-btn-group--end > .ds-tooltip-host > .ds-btn { flex: 1; }
+}
 /* One choice at each end — "Back" against "Continue" in a stepped form.
    Only for a genuine pair going opposite ways; three buttons split like this
    leaves the middle one belonging to neither side. */
