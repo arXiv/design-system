@@ -429,10 +429,13 @@ html:has(> body.ds-page) { scrollbar-gutter: stable; }
    Every bare anchor inside a .ds-page is the inline link; there is no
    class to add. Hover thickens the underline as well as deepening the
    color: the color step alone is under 1.4:1 and easy to miss, and
-   text-decoration is painted, not laid out, so the page does not shift. */
-:where(.ds-page) a               { color: var(--ds-link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
-:where(.ds-page) a:hover         { color: var(--ds-link-hover); text-decoration-thickness: 0.15em; }
-:where(.ds-page) a:visited       { color: var(--ds-link-visited); }
+   text-decoration is painted, not laid out, so the page does not shift.
+   A link styled as a button (.ds-btn) is left out, so it keeps the
+   button's colors when hovered or visited. The :where() keeps each
+   rule's specificity what it was. */
+:where(.ds-page) a:where(:not(.ds-btn))         { color: var(--ds-link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+:where(.ds-page) a:where(:not(.ds-btn)):hover   { color: var(--ds-link-hover); text-decoration-thickness: 0.15em; }
+:where(.ds-page) a:where(:not(.ds-btn)):visited { color: var(--ds-link-visited); }
 /* An icon takes the height of its line unless something sizes it: an svg with
    no width attribute is 1em square. Any component rule overrides this. */
 :where(.ds-page) svg:where(:not([width])) { width: 1em; height: 1em; }
