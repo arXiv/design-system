@@ -1067,13 +1067,13 @@ button:not(.is-failed) > svg.ds-copy-failed,
   align-items: center;
   gap: var(--ds-space-2);
   flex-wrap: wrap;
-  container-type: inline-size;
+  container: ds-pagination / inline-size;
 }
 .ds-pagination .ds-btn { min-width: 0; min-height: var(--ds-target); }   /* before the narrow rules, so their 44px wins */
 /* Narrow: one row, the position between Previous and Next. Numbered pages
    hide the page numbers, and the words Previous and Next are read out but not
    shown, so the arrows hold the ends. */
-@container (max-width: 30rem) {
+@container ds-pagination (max-width: 30rem) {
   .ds-pagination > .ds-pagination-position { order: 1; flex: 1 1 0; min-width: 0; margin: 0; text-align: center; white-space: normal; }
   .ds-pagination > .ds-btn:last-child { order: 2; }
   .ds-pagination > .ds-pagination-pages { display: none; }
@@ -1100,6 +1100,8 @@ button:not(.is-failed) > svg.ds-copy-failed,
   flex: 1;
   font-variant-numeric: tabular-nums;
 }
+/* Where the reader is, in the text color: "Step 8" of 9, "Request 1" of 15. */
+.ds-pagination-position b { color: var(--ds-text); font-weight: inherit; }
 /* A pager above or below a list sits in a tinted bar, so the two bars
    bookend the list. Inside a bar the current page, and a page number under
    the pointer, take the page ground: the usual fills are too close to the
@@ -4363,7 +4365,10 @@ html:has(.ds-site-header--sticky) { scroll-padding-top: 5rem; }
   border-bottom: 1px solid var(--ds-border);
   font-family: var(--ds-font-sans);
 }
-.ds-subnav a {
+/* The bar's links. A link styled as a button, such as a pager's Previous and
+   Next, keeps the button's own look. The :where() keeps each rule's
+   specificity what it was. */
+.ds-subnav a:where(:not(.ds-btn)) {
   display: inline-flex;
   align-items: center;
   min-height: 2.5rem;
@@ -4372,14 +4377,14 @@ html:has(.ds-site-header--sticky) { scroll-padding-top: 5rem; }
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
-.ds-subnav a:visited { color: var(--ds-text-muted); }
-.ds-subnav a:hover { color: var(--ds-text); border-bottom-color: var(--ds-border-strong); }
-.ds-subnav a:focus-visible {
+.ds-subnav a:where(:not(.ds-btn)):visited { color: var(--ds-text-muted); }
+.ds-subnav a:where(:not(.ds-btn)):hover { color: var(--ds-text); border-bottom-color: var(--ds-border-strong); }
+.ds-subnav a:where(:not(.ds-btn)):focus-visible {
   outline: 3px solid var(--ds-focus-ring);
   outline-offset: -3px;
   border-radius: 2px;
 }
-.ds-subnav a[aria-current="page"] { color: var(--ds-text); }
+.ds-subnav a:where(:not(.ds-btn))[aria-current="page"] { color: var(--ds-text); }
 @media (max-width: 599px) {
   .ds-subnav { --ds-row-pad: 12px; column-gap: var(--ds-space-4); }
 }
@@ -4535,7 +4540,14 @@ html:has(.ds-site-header--sticky) { scroll-padding-top: 5rem; }
    The steps of one ordered process, on the secondary navigation bar. A
    complete or available step is a link; the current step has
    aria-current="step"; a step not available yet is a <span>. Which steps are
-   available is the application's logic. Wraps, like the bar. */
+   available is the application's logic. A step that is a link looks like one,
+   as in a list of links (links.html): Link Blue, the name underlined on hover,
+   the circle and its check in the same blue. The current step keeps the text
+   color and bold, so it does not rest on color alone.
+   When the steps no longer fit on one row, subnav.js sets .is-steps-compact
+   on the bar: the list hides and a pager built from it shows (pager.html):
+   the position on the left, Previous and Next on the right. Without the
+   script the steps wrap, like the bar. */
 .ds-subnav--steps > ol {
   display: flex;
   flex-wrap: wrap;
@@ -4586,6 +4598,16 @@ html:has(.ds-site-header--sticky) { scroll-padding-top: 5rem; }
   font-weight: 600;
 }
 .ds-subnav--steps a[aria-current="step"] .ds-step-number { border: 3px solid var(--ds-accent); }
+.ds-subnav--steps li > a:not([aria-current]) { color: var(--ds-link); }
+.ds-subnav--steps li > a:not([aria-current]):hover { color: var(--ds-link-hover); }
+.ds-subnav--steps li > a:not([aria-current]):hover .ds-step-label { text-decoration: underline; }
+.ds-subnav--steps li > a:not([aria-current]) .ds-step-number { border-color: currentColor; }
+/* The bar spans the screen, and the pager's one row fits on it down to a
+   320px phone, so it keeps that row at every width: the pager's narrow
+   layout, for a pager in a narrow box, does not apply here. */
+.ds-subnav--steps > .ds-pagination { display: none; flex: 1; container-type: normal; }
+.ds-subnav--steps.is-steps-compact > ol { display: none; }
+.ds-subnav--steps.is-steps-compact > .ds-pagination { display: flex; }
 
 /* TABS  (.ds-tabs) — progressive-disclosure.html
    Views of one page's content. tabs.js builds the tab list from each
