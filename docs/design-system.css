@@ -2267,6 +2267,11 @@ select.ds-input:not([multiple]):not([size]) {
 :where(:not(td)) > .ds-btn-group + .ds-hint + .ds-hint:where(:not(:last-child)) { margin-block-end: var(--ds-space-block); }
 .ds-btn-group--end + .ds-hint,
 .ds-btn-group--end + .ds-hint + .ds-hint { text-align: end; }
+/* A group's hint and its error go after its question, before the options:
+   4px under the legend, and the options keep the legend's usual 8px below the
+   last of them. */
+legend.ds-label:has(+ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages)) { margin-block-end: 0; }
+legend ~ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages):has(+ .ds-check) { margin-block-end: var(--ds-space-2); }
 
 /* Rejected state. Specificity, not !important — .ds-input.is-invalid
    already outweighs .ds-input. */
