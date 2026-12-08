@@ -3586,6 +3586,13 @@ html.js .ds-show-more-tail:not(.is-open) { display: none; }
 /* SITE FOOTER  (.ds-site-footer) — footer.html
    Never hand-build this chrome and never draw the logos from text. */
 
+/* On a page shorter than the window, the footer sits at the window's bottom
+   and the spare height goes to the main content above it, not under the
+   footer, where it made the footer look taller. A page longer than the
+   window is unchanged. */
+body.ds-page:has(> .ds-site-footer) { min-height: 100dvh; display: flex; flex-direction: column; }
+body.ds-page:has(> .ds-site-footer) > main { flex: 1 0 auto; }
+
 .ds-site-footer {
   clear: both;
   border-top: 1px solid var(--ds-border);
