@@ -3294,9 +3294,12 @@ html:has(.ds-modal[open]) {
 }
 /* The content takes all the spare width; alone on its row, the sidebar takes it all. */
 :where(:has(> .ds-sidebar)) > :not(.ds-sidebar) { flex: 999 1 24rem; min-width: 0; }
-/* Both columns start on the same line, and the content's last margin does not add to the gap. */
-:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :first-child { margin-block-start: 0; }
-:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :last-child { margin-block-end: 0; }
+/* Both columns start on the same line, and the content's last margin does not add to the gap.
+   Two levels deep, so a column that wraps its content in sections lines up too. */
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :first-child,
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :first-child > :where(:first-child) { margin-block-start: 0; }
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :last-child,
+:where(:has(> .ds-sidebar)) > :not(.ds-sidebar) > :last-child > :where(:last-child) { margin-block-end: 0; }
 .ds-sidebar {
   flex: 1 1 17rem;
   min-width: 0;   /* alone on its row, it narrows to the screen at 320px and at large text sizes */
