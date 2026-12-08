@@ -1526,6 +1526,9 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* A table wider than its container scrolls inside this wrapper; the page never scrolls sideways. */
 .ds-table-scroll { position: relative; overflow-x: auto; }   /* positioned, so hidden text inside the table cannot widen the page */
+/* A hint that introduces a table, such as what its status column means, sits
+   4px above it, as every hint sits 4px from what it describes. */
+.ds-hint + :is(.ds-table, .ds-table-scroll) { margin-block-start: var(--ds-space-1); }
 
 /* A numeric column: numbers align on the right and their digits line up. */
 .ds-table .ds-num { text-align: end; font-variant-numeric: tabular-nums; }
@@ -2068,6 +2071,10 @@ html.js .ds-paper-cite-code:not(.is-open) code { display: block; max-height: 3.2
    A <ul> of tags that wraps. */
 .ds-tag-list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
 .ds-tag-list > li { margin: 0; }   /* the gap spaces the tags, not the prose list margin */
+/* A tag list and what follows it, such as the field or form that adds a tag,
+   are one group, so they sit 8px apart: the gap between the tags themselves.
+   An empty list adds no space. */
+.ds-tag-list:has(> li):where(:not(:last-child)) { margin-block-end: var(--ds-space-tight); }
 
 /* DATA LIST  (.ds-data-list) — cards.html
    A few short label and value pairs, each label beside its value: a <dl>,
