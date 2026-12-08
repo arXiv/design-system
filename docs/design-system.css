@@ -2490,7 +2490,7 @@ select.ds-input:not([multiple]):not([size]) {
    Scroll lock is the html:has() rule below, not JavaScript. */
 
 .ds-modal {
-  /* Reset the UA's dialog chrome; auto margins keep it centered. */
+  /* Reset the UA's dialog chrome. */
   padding: 0;
   border: none;
   border-radius: 8px;
@@ -2512,6 +2512,11 @@ select.ds-input:not([multiple]):not([size]) {
   flex-direction: column;
 }
 .ds-modal[open] { display: flex; }
+/* Auto margins center the open dialog in the window. Set here rather than
+   left to the browser: a layout's first- and last-child resets zero one of
+   them, which pinned a dialog placed first or last to the window's edge.
+   The type selector lets this win over those resets wherever they sit. */
+dialog.ds-modal:modal { margin: auto; }
 
 .ds-modal::backdrop {
   background: var(--ds-scrim);
