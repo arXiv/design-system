@@ -2347,9 +2347,22 @@ select.ds-input:not([multiple]):not([size]) {
    is the whole <label>, because clicking anywhere in it toggles the input. So
    the floor goes on the label, where WCAG 2.5.8 actually measures it. */
 .ds-check { min-height: 24px; }
+/* The spare height sits evenly above and below the text, so whatever comes
+   under an option is the same distance from its text, one line or two. */
+.ds-check { padding-block: max(0px, (24px - 1lh) / 2); }
 .ds-check input { margin-top: 2px; flex: none; }
 .ds-check input:disabled { cursor: not-allowed; }
 .ds-check input:disabled + span { color: var(--ds-text-disabled); }
+/* An option's own hint, and its messages, go right after the option and line
+   up with its text, not its box: the box is 1rem and the gap beside it 0.5em
+   of the option's 14px. The option's spare height is the 4px above them. The
+   next option sits 12px below the last of them, so they are nearer their own option. */
+.ds-check:has(+ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages)) { margin-block-end: 0; }
+.ds-check + :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages),
+.ds-check + .ds-hint + :is(.field-error, .field-warning, .field-info, .field-messages) { margin-inline-start: calc(1rem + 0.4375rem); }
+.ds-check + :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages) { margin-block-start: 0; }
+:is(.ds-check + :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages),
+    .ds-check + .ds-hint + :is(.field-error, .field-warning, .field-info, .field-messages)):has(+ .ds-check) { margin-block-end: var(--ds-space-3); }
 
 
 /* INLINE ACTIVE STATE  (.ds-inline-active) — progressive-disclosure.html
