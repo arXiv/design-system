@@ -109,7 +109,7 @@ components:
       - name: ".ds-btn-group--stack"
         does: "The same relationship on the other axis. Items align to the start rather than stretching."
       - name: ".ds-btn-group--end"
-        does: "Pushes the group to the trailing edge. This is the action area at the end of a form, where the primary action comes last."
+        does: "Pushes the group to the trailing edge. This is the action area at the end of a form, where the primary action comes last. It sits 24px below the form's content."
       - name: ".ds-btn-group--split"
         does: "One choice at each end, for a pair that goes opposite ways — Back against Continue in a stepped form."
   - id: a-group-of-toggles
@@ -289,7 +289,7 @@ A set of related buttons with a parent container class that spaces them appropri
 
 **A form’s action area — .ds-btn-group--end**
 
-- `.ds-btn-group--end` — Pushes the group to the trailing edge. This is the action area at the end of a form, where the primary action comes last.
+- `.ds-btn-group--end` — Pushes the group to the trailing edge. This is the action area at the end of a form, where the primary action comes last. It sits 24px below the form's content.
 
 **One choice at each end — .ds-btn-group--split**
 

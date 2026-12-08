@@ -1600,6 +1600,11 @@ button:not(.is-failed) > svg.ds-copy-failed,
   gap: var(--ds-space-tight);
 }
 
+/* In the flow of a form or a section, a group is a block like a paragraph and
+   keeps the same space below it. Elsewhere the component that holds the group
+   spaces it. Last in its parent, it adds nothing to the parent's end. */
+:where(form, section) > .ds-btn-group:where(:not(:last-child)) { margin-block-end: var(--ds-space-block); }
+
 /* A toggle: plain when off, the accent tint when on (aria-pressed). */
 .ds-btn[aria-pressed] { background: var(--ds-surface); border-color: var(--ds-border-strong); color: var(--ds-text-muted); box-shadow: none; }
 .ds-btn[aria-pressed]:hover { color: var(--ds-text); background: var(--ds-surface-hover); }
@@ -1657,6 +1662,12 @@ button:not(.is-failed) > svg.ds-copy-failed,
    Only for a genuine pair going opposite ways; three buttons split like this
    leaves the middle one belonging to neither side. */
 .ds-btn-group--split { justify-content: space-between; }
+/* A form's action row, either kind, stands 24px below the content above it.
+   Not when it is the first thing shown: hidden inputs before it do not count.
+   In a .ds-form the field above keeps its own 16px, which a flex row does not
+   merge with this margin, so the row adds only the rest. */
+:where(form, section) > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: var(--ds-space-6); }
+.ds-form > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }
 
 
 /* ── Icons inside any button ────────────────────────────────────────
