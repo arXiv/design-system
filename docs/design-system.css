@@ -2608,12 +2608,14 @@ html:has(.ds-modal[open]) {
 
 @media (max-width: 480px) {
   /* On a narrow screen the buttons stack and go full width rather than
-     shrinking below a comfortable target. */
+     shrinking below a comfortable target. They stack in the markup's order, as
+     a page's action row does, so the order on screen is the order Tab moves
+     through, and the main action, last in the row, comes last. */
   .ds-modal { width: 94vw; }
   .ds-modal-header, .ds-modal-body, .ds-modal-footer {
     padding-inline: var(--ds-space-4);
   }
-  .ds-modal-footer { flex-direction: column-reverse; align-items: stretch; }
+  .ds-modal-footer { flex-direction: column; align-items: stretch; }
   .ds-modal-footer > .ds-btn { width: 100%; }
   .ds-modal-footer > .ds-modal-footer-start { margin-right: 0; }
 }
