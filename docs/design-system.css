@@ -1602,8 +1602,9 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* In the flow of a form or a section, a group is a block like a paragraph and
    keeps the same space below it. Elsewhere the component that holds the group
-   spaces it. Last in its parent, it adds nothing to the parent's end. */
-:where(form, section) > .ds-btn-group:where(:not(:last-child)) { margin-block-end: var(--ds-space-block); }
+   spaces it. Last in its parent, it adds nothing to the parent's end. With a
+   hint under it, the space goes below the hint instead (.ds-hint, below). */
+:where(form, section) > .ds-btn-group:where(:not(:last-child, :has(+ .ds-hint:not([hidden])))) { margin-block-end: var(--ds-space-block); }
 
 /* A toggle: plain when off, the accent tint when on (aria-pressed). */
 .ds-btn[aria-pressed] { background: var(--ds-surface); border-color: var(--ds-border-strong); color: var(--ds-text-muted); box-shadow: none; }
@@ -2235,6 +2236,15 @@ select.ds-input:not([multiple]):not([size]) {
   line-height: 1.4;
   color: var(--ds-text-muted);
 }
+/* The reason under a button group, such as why an action is unavailable, sits
+   4px under its buttons. The group and its hints are one block, so the space
+   below the block goes after the last hint. Not in a table cell, where the
+   cell's padding is the space. Under an end-aligned group, it sits under the
+   buttons, at the end. */
+:where(:not(td)) > .ds-btn-group + .ds-hint:where(:not(:last-child, :has(+ .ds-hint:not([hidden])))),
+:where(:not(td)) > .ds-btn-group + .ds-hint + .ds-hint:where(:not(:last-child)) { margin-block-end: var(--ds-space-block); }
+.ds-btn-group--end + .ds-hint,
+.ds-btn-group--end + .ds-hint + .ds-hint { text-align: end; }
 
 /* Rejected state. Specificity, not !important — .ds-input.is-invalid
    already outweighs .ds-input. */
