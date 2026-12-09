@@ -11,7 +11,7 @@ components:
       - name: ".ds-pagination"
         does: "A `<nav>` with an `aria-label` saying which set it steps through. Holds the position, Previous and Next, in that order."
       - name: ".ds-pagination-position"
-        does: "The counter. Takes `aria-live=\"polite\"`: without it a reader who cannot see the counter has no way to know that the Next they just pressed did anything. The wording is the host's to choose; the counter takes the slack before the buttons, so the buttons stay put as the number grows."
+        does: "The counter. Takes `aria-live=\"polite\"`: without it a reader who cannot see the counter has no way to know that the Next they just pressed did anything. The wording is the host's to choose; the counter takes the slack before the buttons, so the buttons stay put as the number grows. To set the reader's own place apart, put it in a `<b>`, as in `<b>Request 1</b> of 15`: it takes the text color, and the rest stays muted."
       - name: ".ds-btn.ds-btn-text"
         does: "The two buttons, text-only, so they read as navigation rather than as actions. At either end of the set the button is `disabled`, not removed: a control that vanishes changes the shape of the toolbar under the reader, and a disabled one says “there is nothing before this”, which is the actual information."
       - name: ".ds-pagination"
@@ -86,7 +86,7 @@ This component group is for moving through items one at a time, such as a modera
 ```
 
 - `.ds-pagination` — A `<nav>` with an `aria-label` saying which set it steps through. Holds the position, Previous and Next, in that order.
-- `.ds-pagination-position` — The counter. Takes `aria-live="polite"`: without it a reader who cannot see the counter has no way to know that the Next they just pressed did anything. The wording is the host's to choose; the counter takes the slack before the buttons, so the buttons stay put as the number grows.
+- `.ds-pagination-position` — The counter. Takes `aria-live="polite"`: without it a reader who cannot see the counter has no way to know that the Next they just pressed did anything. The wording is the host's to choose; the counter takes the slack before the buttons, so the buttons stay put as the number grows. To set the reader's own place apart, put it in a `<b>`, as in `<b>Request 1</b> of 15`: it takes the text color, and the rest stays muted.
 - `.ds-btn.ds-btn-text` — The two buttons, text-only, so they read as navigation rather than as actions. At either end of the set the button is `disabled`, not removed: a control that vanishes changes the shape of the toolbar under the reader, and a disabled one says “there is nothing before this”, which is the actual information.
 
 ```html

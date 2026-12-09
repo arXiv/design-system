@@ -38,13 +38,15 @@ components:
     summary: "The steps of one ordered process, such as a submission, and which one the reader is on. Steps is a variant of the secondary navigation bar. To move through a queue one item at a time, use the [pager](pager.md). Which steps are available is the application's logic: submission, for example, lets the reader go back to a complete step but not jump ahead."
     classes:
       - name: ".ds-subnav--steps"
-        does: "On the secondary navigation bar. It holds an `<ol role=\"list\">`, one `<li>` per step. It wraps onto more lines on a narrow screen, so every step stays visible."
+        does: "On the secondary navigation bar. It holds an `<ol role=\"list\">`, one `<li>` per step. A step that is a link looks like one, as in a [list of links](links.md): Link Blue, with its name underlined on hover."
+      - name: "<script src=\"subnav.js\" defer>, .is-steps-compact"
+        does: "The script, once per page. When the steps no longer fit on one row, it sets `.is-steps-compact` on the bar, which hides the list and shows a [pager](pager.md) in its place, on one row at every width: the position (“Step 5 of 7”) on the left, Previous and Next on the right. Previous and Next are links only when the list links to that step, so the pager never leads ahead to a step not available yet; otherwise they are disabled. Each tells a screen reader where it goes, such as “Previous: Process”. Without the script the steps wrap onto more lines, and every step stays visible."
       - name: ".ds-step-number"
         does: "The step number in a circle, hidden from screen readers because the list gives the position. A complete step shows a check mark instead of its number."
       - name: "<a> for a complete step"
         does: "A link, with the check mark and `.is-sr-only` text “, completed”."
       - name: "aria-current=\"step\""
-        does: "On the link for the current step. Its name is bold, and its circle has a heavier border in the accent color."
+        does: "On the link for the current step. Its name is bold and in the text color, and its circle has a heavier border in the accent color."
       - name: ".ds-step-label"
         does: "The step's name, with the same name in `data-label`. Every step keeps the width of its name in bold, so the row does not move when the current step changes."
       - name: "<a> for an available step"
@@ -175,12 +177,14 @@ The steps of one ordered process, such as a submission, and which one the reader
     <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Preview">Preview</span><span class="is-sr-only">, not available yet</span></span></li>
   </ol>
 </nav>
+<script src="subnav.js" defer></script>
 ```
 
-- `.ds-subnav--steps` — On the secondary navigation bar. It holds an `<ol role="list">`, one `<li>` per step. It wraps onto more lines on a narrow screen, so every step stays visible.
+- `.ds-subnav--steps` — On the secondary navigation bar. It holds an `<ol role="list">`, one `<li>` per step. A step that is a link looks like one, as in a [list of links](links.md): Link Blue, with its name underlined on hover.
+- `<script src="subnav.js" defer>, .is-steps-compact` — The script, once per page. When the steps no longer fit on one row, it sets `.is-steps-compact` on the bar, which hides the list and shows a [pager](pager.md) in its place, on one row at every width: the position (“Step 5 of 7”) on the left, Previous and Next on the right. Previous and Next are links only when the list links to that step, so the pager never leads ahead to a step not available yet; otherwise they are disabled. Each tells a screen reader where it goes, such as “Previous: Process”. Without the script the steps wrap onto more lines, and every step stays visible.
 - `.ds-step-number` — The step number in a circle, hidden from screen readers because the list gives the position. A complete step shows a check mark instead of its number.
 - `<a> for a complete step` — A link, with the check mark and `.is-sr-only` text “, completed”.
-- `aria-current="step"` — On the link for the current step. Its name is bold, and its circle has a heavier border in the accent color.
+- `aria-current="step"` — On the link for the current step. Its name is bold and in the text color, and its circle has a heavier border in the accent color.
 - `.ds-step-label` — The step's name, with the same name in `data-label`. Every step keeps the width of its name in bold, so the row does not move when the current step changes.
 - `<a> for an available step` — A link with its number.
 - `<span> for a step not available yet` — A `<span>`, not a link, so it is not a tab stop. A dashed circle and `.is-sr-only` text “, not available yet”.

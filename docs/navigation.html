@@ -293,6 +293,7 @@
         <summary><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="is-sr-only">Note</span></summary>
         <p class="ds-marginalia-body ds-annotation">Meets accessibility guidelines <a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html">WCAG 2.2 SC 1.3.1</a> Info and Relationships (Level A) and <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">WCAG 2.2 SC 1.4.1</a> Use of Color (Level A)</p>
       </details>
+        <p class="ds-panel-label">Full width</p>
       <nav class="ds-subnav ds-subnav--steps" aria-label="Submission steps">
         <ol role="list">
             <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Start">Start</span><span class="is-sr-only">, completed</span></a></li>
@@ -304,6 +305,20 @@
             <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Preview">Preview</span><span class="is-sr-only">, not available yet</span></span></li>
         </ol>
       </nav>
+        <p class="ds-panel-label">Phone width</p>
+        <div class="demo-width-narrow">
+        <nav class="ds-subnav ds-subnav--steps" aria-label="Submission steps, phone width">
+          <ol role="list">
+              <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Start">Start</span><span class="is-sr-only">, completed</span></a></li>
+              <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+              <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Files">Files</span><span class="is-sr-only">, completed</span></a></li>
+              <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process">Process</span><span class="is-sr-only">, completed</span></a></li>
+              <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Metadata">Metadata</span></a></li>
+              <li><a href="#"><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Categories">Categories</span></a></li>
+              <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Preview">Preview</span><span class="is-sr-only">, not available yet</span></span></li>
+          </ol>
+        </nav>
+        </div>
       <details class="ds-acc"><summary>Relevant code</summary>
         <div class="ds-acc-body">
 <pre><code>&lt;nav class="ds-subnav ds-subnav--steps" aria-label="Submission steps"&gt;
@@ -313,20 +328,30 @@
     &lt;li&gt;&lt;a href="#"&gt;&lt;span class="ds-step-number" aria-hidden="true"&gt;6&lt;/span&gt;&lt;span class="ds-step-label" data-label="Categories"&gt;Categories&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
     &lt;li&gt;&lt;span&gt;&lt;span class="ds-step-number" aria-hidden="true"&gt;7&lt;/span&gt;&lt;span class="ds-step-label" data-label="Preview"&gt;Preview&lt;/span&gt;&lt;span class="is-sr-only"&gt;, not available yet&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
   &lt;/ol&gt;
-&lt;/nav&gt;</code></pre>
+&lt;/nav&gt;
+&lt;script src="subnav.js" defer&gt;&lt;/script&gt;</code></pre>
           <dl>
             <dt>.ds-subnav--steps</dt>
             <dd>On the secondary navigation bar. It holds an <code>&lt;ol role="list"&gt;</code>, one
-            <code>&lt;li&gt;</code> per step. It wraps onto more lines on a narrow screen, so every step
-            stays visible.</dd>
+            <code>&lt;li&gt;</code> per step. A step that is a link looks like one, as in a
+            <a href="links.html">list of links</a>: Link Blue, with its name underlined on hover.</dd>
+            <dt>&lt;script src="subnav.js" defer&gt;, .is-steps-compact</dt>
+            <dd>The script, once per page. When the steps no longer fit on one row, it sets
+            <code>.is-steps-compact</code> on the bar, which hides the list and shows a
+            <a href="pager.html">pager</a> in its place, on one row at every width: the position
+            (“Step 5 of 7”) on the left, Previous and Next on the right. Previous and Next are
+            links only when the list links to that step, so the pager never leads ahead to a step
+            not available yet; otherwise they are disabled. Each tells a screen reader where it
+            goes, such as “Previous: Process”. Without the script the steps wrap onto more lines,
+            and every step stays visible.</dd>
             <dt>.ds-step-number</dt>
             <dd>The step number in a circle, hidden from screen readers because the list gives the
             position. A complete step shows a check mark instead of its number.</dd>
             <dt>&lt;a&gt; for a complete step</dt>
             <dd>A link, with the check mark and <code>.is-sr-only</code> text “, completed”.</dd>
             <dt>aria-current="step"</dt>
-            <dd>On the link for the current step. Its name is bold, and its circle has a heavier
-            border in the accent color.</dd>
+            <dd>On the link for the current step. Its name is bold and in the text color, and its
+            circle has a heavier border in the accent color.</dd>
             <dt>.ds-step-label</dt>
             <dd>The step's name, with the same name in <code>data-label</code>. Every step keeps the
             width of its name in bold, so the row does not move when the current step changes.</dd>
