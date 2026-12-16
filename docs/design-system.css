@@ -1345,8 +1345,10 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-card > :last-child  { margin-block-end: 0; }
 /* A card set in running text keeps a paragraph's space below it. The card has
    no outer margin, so the prose after it takes the gap; :where() lets any
-   component's own margin win. */
-:where(.ds-card + p, .ds-card + ul, .ds-card + ol, .ds-card + dl) { margin-top: var(--ds-space-4); }
+   component's own margin win. An option (.ds-check) after a card takes the
+   same gap: a checkbox that confirms what the card shows has no top margin
+   of its own. */
+:where(.ds-card + p, .ds-card + ul, .ds-card + ol, .ds-card + dl, .ds-card + .ds-check) { margin-top: var(--ds-space-4); }
 
 /* A card whose first row is a header bar (.ds-card-bar): the bar holds the
    controls for the set of data in the card, on one line while they fit. A
