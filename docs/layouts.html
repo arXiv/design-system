@@ -95,10 +95,12 @@
             <li><a href="#the-page-container">The page container</a></li>
             <li><a href="#sidebar">Sidebar</a></li>
             <li><a href="#marginalia">Marginalia and gutter space</a></li>
+            <li><a href="#scrolling-box">Scrolling box</a></li>
             <li><a href="#modifiers">Modifiers</a></li>
             <li><a href="#full-width-bands">Full-width bands</a></li>
             <li><a href="#secondary-zones">Secondary zones</a></li>
             <li><a href="#wide-page">Wide page</a></li>
+            <li><a href="#monospace-scrolling-box">Monospace scrolling box</a></li>
           </ol>
         </nav>
       </details>
@@ -268,6 +270,67 @@
     </ul>
   </section>
 
+  <!-- ───────── Scrolling box ───────── -->
+  <section>
+    <h2 id="scrolling-box">Scrolling box</h2>
+    <p class="ds-section-desc">Long text that scrolls inside its own container. A tinted ground, a border and smaller text set it apart from the page’s own text. A <a href="#monospace-scrolling-box">monospace font variant</a> is available.</p>
+
+    <div class="ds-card">
+      <div class="ds-card">
+        <div class="ds-card-bar">
+          <p id="sb-terms"><strong>Terms for the example service</strong></p>
+          <a href="layouts.html#scrolling-box" target="_blank" rel="noopener">Open the full text <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+        </div>
+        <div class="ds-scroll-box" role="region" aria-labelledby="sb-terms" tabindex="0">
+          <p>This text stands in for a long document that a reader has to see before going on, such as an agreement. The box holds it at a fixed height, and the reader scrolls inside the box to read the rest.</p>
+          <p>A soft shadow shows at the bottom edge while more text is hidden below it, and at the top edge once the reader has scrolled down. At either end of the text the shadow on that side goes away.</p>
+          <p>The box can take focus, so a reader who uses the keyboard can scroll it with the arrow keys. It has a name, so a screen reader says what the box holds when focus reaches it.</p>
+          <p>Headings, paragraphs and lists inside the box keep their own spacing. The text is one step smaller than the page’s text.</p>
+          <p>Whatever acts on the text, such as a checkbox that accepts it, comes right after the box.</p>
+          <h3>What the box is not for</h3>
+          <p>A short text does not need a box: it runs on the page. Neither does a text the reader came to the page to read, because a box inside a page is harder to read and to search than the page itself.</p>
+          <ul>
+            <li>A table that is too wide scrolls sideways in its own frame.</li>
+            <li>Code that a reader copies is a code block.</li>
+          </ul>
+          <p>This is the end of the example text.</p>
+        </div>
+      </div>
+      <details class="ds-acc"><summary>Relevant code</summary>
+        <div class="ds-acc-body">
+<pre><code>&lt;div class="ds-card"&gt;
+  &lt;div class="ds-card-bar"&gt;
+    &lt;p id="terms-title"&gt;&lt;strong&gt;Terms for the example service&lt;/strong&gt;&lt;/p&gt;
+    &lt;a href="…" target="_blank" rel="noopener"&gt;Open the full text &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;&lt;span class="is-sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-scroll-box" role="region" aria-labelledby="terms-title" tabindex="0"&gt;
+    &lt;p&gt;…&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <dl>
+            <dt>.ds-scroll-box</dt>
+            <dd>The box. It grows with its text up to 20rem, then scrolls. Use it only when what
+            follows has to stay near the text; otherwise let the text run on the page.</dd>
+            <dt>role="region", aria-labelledby, tabindex="0"</dt>
+            <dd>Required. The tab stop lets a keyboard user scroll the box, and the name says what it
+            holds. Point <code>aria-labelledby</code> at the title in the header bar; with no title,
+            use <code>aria-label</code>.</dd>
+            <dt>.ds-card-bar</dt>
+            <dd>A <a href="cards.html#cards-with-a-header-bar">header bar</a> names the box and stays
+            in view while the text scrolls. The card is then the frame, and the box has no border of
+            its own. A box with no bar keeps its own border.</dd>
+            <dt>&lt;a target="_blank"&gt;</dt>
+            <dd>The link to the full text, at the end of the bar. It opens the same text on a page of its own, because a box
+            inside a page is hard for some readers to scroll. It opens in a new tab, so the reader
+            keeps their place in the form, and follows the rule for
+            <a href="links.html#rules">links that open a new tab</a>. Leave it out only when the text
+            exists nowhere else.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <div class="ds-note ds-note--essential">
     <h3 class="ds-note-label">Accessibility essentials</h3>
     <ul class="notes">
@@ -278,6 +341,11 @@
       <code>aria-label</code> that says what it holds, so it announces as a complementary landmark
       with a name, not as part of the article. When it has a heading, point
       <code>aria-labelledby</code> at the heading instead, so the two always say the same thing.</li>
+      <li><strong>A scrolling box can be reached by keyboard, has a name, and links to its full
+      text.</strong> It has <code>tabindex="0"</code>, <code>role="region"</code> and a name. Without
+      the tab stop, a keyboard user cannot scroll a box that holds no links or buttons in every
+      browser. The link in its header bar opens the same text on a page of its own, as a fallback
+      for a reader who cannot scroll the box or finds it hard to read there.</li>
     </ul>
   </div>
 
@@ -361,6 +429,63 @@
     <p class="ds-section-desc">A dense internal tool can use a wider page: 1080px instead of 850px. Use it for tables and filters that do not fit the standard width, not for prose.</p>
 <pre><code>&lt;main class="ds-container ds-container--wide"&gt;…&lt;/main&gt;</code></pre>
     <p><code>.ds-container--wide</code> sets the reading column to <code>--ds-width-wide</code> (1080px). Full-width bands follow it.</p>
+  </section>
+
+  <!-- ───────── Monospace scrolling box ───────── -->
+  <section>
+    <h3 id="monospace-scrolling-box">Monospace scrolling box</h3>
+    <p class="ds-section-desc"><code>.ds-scroll-box--mono</code> sets a <a href="#scrolling-box">scrolling box</a> in IBM Plex Mono. Use it for machine text, such as a log, and for a fixed document shown for reference, such as an agreement. This one sits under a header bar.</p>
+    <div class="ds-card">
+      <div class="ds-card">
+        <div class="ds-card-bar">
+          <p id="sb-log"><strong>Compiler log</strong></p>
+          <a href="layouts.html#monospace-scrolling-box" target="_blank" rel="noopener">View raw log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+        </div>
+        <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="sb-log" tabindex="0">
+<pre data-no-copy>This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025)
+entering extended mode
+**main.tex
+(./main.tex
+LaTeX2e &lt;2025-06-01&gt; patch level 1
+L3 programming layer &lt;2025-07-20&gt;
+(./article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(./size10.clo))
+(./graphicx.sty
+(./keyval.sty)
+(./graphics.sty))
+(./main.aux)
+LaTeX Warning: Citation `example2024' on page 3 undefined on input line 212.
+Overfull \hbox (4.2pt too wide) in paragraph at lines 301--305
+[1] [2] [3] [4] [5] [6] [7] [8]
+LaTeX Warning: There were undefined references.
+Output written on main.pdf (8 pages, 1104312 bytes).
+Transcript written on main.log.</pre>
+        </div>
+      </div>
+      <details class="ds-acc"><summary>Relevant code</summary>
+        <div class="ds-acc-body">
+<pre><code>&lt;div class="ds-card"&gt;
+  &lt;div class="ds-card-bar"&gt;
+    &lt;p id="log-title"&gt;&lt;strong&gt;Compiler log&lt;/strong&gt;&lt;/p&gt;
+    &lt;a href="…" target="_blank" rel="noopener"&gt;View raw log &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;&lt;span class="is-sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="log-title" tabindex="0"&gt;
+    &lt;pre data-no-copy&gt;…&lt;/pre&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <dl>
+            <dt>.ds-scroll-box--mono</dt>
+            <dd>Sets the text in IBM Plex Mono. For machine text, such as a log, and for a fixed
+            document shown for reference, such as an agreement.</dd>
+            <dt>&lt;pre data-no-copy&gt;</dt>
+            <dd>For text whose line breaks matter. Inside the box a <code>&lt;pre&gt;</code> takes the
+            box’s ground and wraps its long lines, so nothing scrolls sideways.
+            <code>data-no-copy</code> leaves out the copy button a code block gets.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
   </section>
 
   </div>

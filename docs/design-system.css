@@ -1354,9 +1354,48 @@ button:not(.is-failed) > svg.ds-copy-failed,
    controls for the set of data in the card, on one line while they fit. A
    table directly inside the card has no border of its own. */
 .ds-card:has(> .ds-card-bar) { padding: 0; overflow: hidden; }
-.ds-card:has(> .ds-card-bar) > :not(.ds-card-bar, .ds-table-scroll, .ds-table) { margin: var(--ds-card-padding); }
+.ds-card:has(> .ds-card-bar) > :not(.ds-card-bar, .ds-table-scroll, .ds-table, .ds-scroll-box) { margin: var(--ds-card-padding); }
 .ds-card:has(> .ds-card-bar) > .ds-table,
 .ds-card:has(> .ds-card-bar) > .ds-table-scroll > .ds-table { margin-bottom: 0; }
+
+/* SCROLLING BOX  (.ds-scroll-box) — layouts.html
+   Long text that scrolls inside the page, so what comes after it stays near:
+   an agreement above the checkbox that accepts it, a log under its result.
+   A tinted ground and a border set it apart from the page's own text, and
+   its text is one step smaller. A soft shadow shows at the top or bottom
+   edge only while text is hidden past that edge: the two cover layers move
+   with the text and hide the shadow at each end. The ground is mixed onto
+   the surface, not left see-through, because the covers have to be solid.
+   The box needs role="region", a name and tabindex="0" in the markup. */
+.ds-scroll-box {
+  --ds-scroll-box-bg: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface));
+  max-block-size: 20rem;
+  overflow-y: auto;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background:
+    linear-gradient(var(--ds-scroll-box-bg) 40%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--ds-scroll-box-bg) 60%) bottom / 100% 2rem no-repeat local,
+    linear-gradient(rgba(0, 0, 0, 0.16), transparent) top / 100% 0.625rem no-repeat scroll,
+    linear-gradient(transparent, rgba(0, 0, 0, 0.16)) bottom / 100% 0.625rem no-repeat scroll,
+    var(--ds-scroll-box-bg);
+  margin: 0 0 var(--ds-space-4);
+}
+.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: 2px; }
+.ds-scroll-box > :first-child { margin-block-start: 0; }
+.ds-scroll-box > :last-child { margin-block-end: 0; }
+.ds-scroll-box :is(h2, h3, h4) { font-size: 1rem; }
+/* The monospace variant, for machine text such as a log, or for a fixed
+   document shown for reference. Headings set their own face, so they are
+   named. A <pre> inside takes the box's ground and wraps: nothing in the box
+   scrolls sideways. */
+.ds-scroll-box--mono,
+.ds-scroll-box--mono :is(h2, h3, h4) { font-family: var(--ds-font-mono); }
+.ds-scroll-box pre { margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+/* Under a header bar the card is the frame, so the box has none of its own. */
+.ds-card:has(> .ds-card-bar) > .ds-scroll-box { margin: 0; border: 0; border-radius: 0; }
 .ds-card-bar {
   display: flex;
   flex-wrap: wrap;

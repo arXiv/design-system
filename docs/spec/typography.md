@@ -15,7 +15,7 @@ components:
       - name: ".ds-panel-label"
         does: "The ready-made label in this face; see [Panel label](#panel-label) below."
       - name: "--ds-font-mono"
-        does: "Identifiers and code. Weights 400 / 500; 600 and 700 for a note's label and a version mark. Inline `<code>` and `<pre>` already use it; see [Code blocks](#code-blocks-and-the-copy-button) below."
+        does: "Identifiers, code, and the text of a monospace [scrolling box](layouts.md#monospace-scrolling-box). Weights 400 / 500; 600 and 700 for a note's label and a version mark. Inline `<code>` and `<pre>` already use it; see [Code blocks](#code-blocks-and-the-copy-button) below."
       - name: ".ds-annotation"
         does: "The annotation voice: `--ds-font-serif`, italic, 400, 0.8125rem, `--ds-text-muted`. It is a voice, not a layout role; where it sits is the consumer's decision."
       - name: "--ds-font-serif"
@@ -102,7 +102,7 @@ rules:
   - "One family, three contexts. Internal tools and public pages share the working set; [outreach properties](../outreach.html) add the upright serif and the heaviest sans. A face without a mark is not used in that context."
   - "**700 is the ceiling.** IBM Plex ships no heavier weight, so a CSS `800` either falls back or gets faux-bolded, differently per browser. Ask for the weight that exists."
   - "**Two serif jobs, kept apart.** Upright serif is the editorial voice — headlines, quotes, drop caps. Italic serif stays the annotation voice everywhere. A heading that must not read as \"another article\" uses the heavy *sans* instead, which is why 700 exists in this context at all."
-  - "**Mono as display type** is an outreach liberty: the typewriter register echoes the main site's identifiers. On public pages, mono still means \"this is an identifier or code.\""
+  - "**Mono as display type** is an outreach liberty: the typewriter register echoes the main site's identifiers. On public pages, mono still means \"this is an identifier or code\", or the text of a monospace [scrolling box](layouts.md#monospace-scrolling-box)."
   - "Space is given as spacing tokens, not pixels, because that is what `design-system.css` implements — `--ds-space-8` is 2rem, `--ds-space-6` is 1.5rem, and so on down the scale."
   - "**On a laptop, the ratio is 1.25** — a major third — rounded to quarter-rem steps: 1, 1.25, 1.5, 2rem. A strict geometric run would put h2 at 1.5625rem; a quarter of a rem is the number a person can hold in their head and type without checking. The rounding is what makes h1 land on exactly double the body size."
   - "**Among headings, 700 is the h1's alone.** IBM Plex ships nothing heavier, so 700 is the ceiling, and among headings it is spent on the one that names the page. Every heading below it is 600. Always state the weight: a rule that sets only `font-size` inherits the browser default bold, which is how several pages ended up with an h3 heavier than the h2 above it."
@@ -165,7 +165,7 @@ font-family: var(--ds-font-condensed);
 font-family: var(--ds-font-mono);
 ```
 
-- `--ds-font-mono` — Identifiers and code. Weights 400 / 500; 600 and 700 for a note's label and a version mark. Inline `<code>` and `<pre>` already use it; see [Code blocks](#code-blocks-and-the-copy-button) below.
+- `--ds-font-mono` — Identifiers, code, and the text of a monospace [scrolling box](layouts.md#monospace-scrolling-box). Weights 400 / 500; 600 and 700 for a note's label and a version mark. Inline `<code>` and `<pre>` already use it; see [Code blocks](#code-blocks-and-the-copy-button) below.
 
 ```html
 <p class="ds-annotation">Figure 2: the scalaron potential.</p>
@@ -310,7 +310,7 @@ One family, three contexts. Internal tools and public pages share the working se
 
 - **700 is the ceiling.** IBM Plex ships no heavier weight, so a CSS `800` either falls back or gets faux-bolded, differently per browser. Ask for the weight that exists.
 - **Two serif jobs, kept apart.** Upright serif is the editorial voice — headlines, quotes, drop caps. Italic serif stays the annotation voice everywhere. A heading that must not read as "another article" uses the heavy *sans* instead, which is why 700 exists in this context at all.
-- **Mono as display type** is an outreach liberty: the typewriter register echoes the main site's identifiers. On public pages, mono still means "this is an identifier or code."
+- **Mono as display type** is an outreach liberty: the typewriter register echoes the main site's identifiers. On public pages, mono still means "this is an identifier or code", or the text of a monospace [scrolling box](layouts.md#monospace-scrolling-box).
 
 ### Headings
 
