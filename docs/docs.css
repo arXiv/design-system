@@ -201,8 +201,10 @@
 /* The popover, dropped into the page flow so it can be read here rather than
    floating over it. */
 .popover-demo .ds-popover { position: relative; display: block; --ds-popover-width: 20rem; max-width: 100%; max-height: none; }
-/* The TOC bar shown inside a card stays in place; the page's own bar is the sticky one. */
-.toc-demo .ds-toc-bar { position: static; padding-inline: var(--ds-space-6); }
+/* The TOC bar shown inside a card stays in place; the page's own bar is the sticky one.
+   Relative, not static, so the bar keeps its z-index and its open menu sits
+   over the content that follows the card. */
+.toc-demo .ds-toc-bar { position: relative; padding-inline: var(--ds-space-6); }
 
 
 /* ─── Site chrome inside a card (header.html, footer.html) ──
@@ -210,8 +212,12 @@
    so the card gives it none. The accordion foot drops its negative margins
    to match, and takes back the card's side padding: its line runs to the
    card's edges, and its label, code and terms sit inside them. Not for a
-   card that holds a margin note. */
-.chrome-demo { padding: 0; overflow: hidden; }
+   card that holds a margin note.
+   The card does not clip, because a menu in the chrome opens past the card's
+   edge. The chrome's top corners are rounded to fit inside the card's
+   instead: 7px, the card's 8px less its 1px border. */
+.chrome-demo { padding: 0; }
+.chrome-demo > :first-child { border-radius: 7px 7px 0 0; }
 .chrome-demo > .ds-acc:last-child { margin: 0; padding-inline: var(--ds-space-6); }
 
 
