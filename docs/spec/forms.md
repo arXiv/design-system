@@ -133,14 +133,16 @@ components:
         does: "Puts a label and its tooltip trigger on one line, in place of the label's own spacing. The icon trigger inside it is compact and still clears the 24px target."
       - name: "aria-describedby=\"tip-doi\""
         does: "On the trigger, naming the tooltip's `id`. The tooltip describes the control and is never its accessible name: a name that only appears on hover is a name most people never get, so an icon trigger has an `.is-sr-only` label of its own, as above."
-      - name: "aria-disabled=\"true\""
-        does: "On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Where there is room, it can sit under the actions as `.ds-hint` text instead, named in the button's `aria-describedby`. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set."
       - name: ".ds-tooltip"
         does: "The bubble, with `role=\"tooltip\"` and the `id`. It opens downward and toward the inline end, on hover and on focus, with no JavaScript. Escape must close it without moving focus, which CSS cannot do: a listener sets `hidden` on it, and clears it when the pointer or focus arrives again. `tooltip.js` does this, once per page. Without JavaScript, the tooltip still closes when the pointer or focus moves away, and Escape does not close it."
       - name: ".ds-tooltip-body"
         does: "The text. Short, and never content that exists nowhere else."
+      - name: "aria-disabled=\"true\""
+        does: "On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set."
       - name: ".ds-tooltip--end"
         does: "For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script."
+      - name: ".ds-hint"
+        does: "Where there is room, the reason sits under the actions as help text instead of in a tooltip. Give it an `id` and name it in the button's `aria-describedby`. It lines up with the end of the row, under the primary action."
     notes:
       - "Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip."
   - id: field-width
@@ -434,7 +436,6 @@ An exclusive choice rendered as adjacent buttons, for a decision where every opt
 A short explanation attached to a control, on hover and on focus. The lighter half of the popover family: no title, no close button, and never content that exists nowhere else.
 
 ```html
-<!-- Label with a tooltip -->
 <div class="ds-field">
   <div class="ds-label-row">
     <label class="ds-label" for="f-doi">DOI</label>
@@ -454,8 +455,15 @@ A short explanation attached to a control, on hover and on focus. The lighter ha
   </div>
   <input class="ds-input" id="f-doi" type="text" placeholder="10.1000/example">
 </div>
+```
 
-<!-- Disabled action, reason in a tooltip -->
+- `.ds-tooltip-host` — Wraps the trigger and the bubble, and positions the bubble. It sits beside the `<label>`, never inside it: a label forwards clicks to the control it names, so a button nested in one is a button whose clicks land somewhere else.
+- `.ds-label-row` — Puts a label and its tooltip trigger on one line, in place of the label's own spacing. The icon trigger inside it is compact and still clears the 24px target.
+- `aria-describedby="tip-doi"` — On the trigger, naming the tooltip's `id`. The tooltip describes the control and is never its accessible name: a name that only appears on hover is a name most people never get, so an icon trigger has an `.is-sr-only` label of its own, as above.
+- `.ds-tooltip` — The bubble, with `role="tooltip"` and the `id`. It opens downward and toward the inline end, on hover and on focus, with no JavaScript. Escape must close it without moving focus, which CSS cannot do: a listener sets `hidden` on it, and clears it when the pointer or focus arrives again. `tooltip.js` does this, once per page. Without JavaScript, the tooltip still closes when the pointer or focus moves away, and Escape does not close it.
+- `.ds-tooltip-body` — The text. Short, and never content that exists nowhere else.
+
+```html
 <div class="ds-btn-group ds-btn-group--end">
   <button type="button" class="ds-btn ds-btn-text">Cancel</button>
   <span class="ds-tooltip-host">
@@ -465,8 +473,12 @@ A short explanation attached to a control, on hover and on focus. The lighter ha
     </span>
   </span>
 </div>
+```
 
-<!-- Disabled action, reason as help text -->
+- `aria-disabled="true"` — On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set.
+- `.ds-tooltip--end` — For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script.
+
+```html
 <div class="ds-btn-group ds-btn-group--end">
   <button type="button" class="ds-btn ds-btn-text">Cancel</button>
   <button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -474,13 +486,7 @@ A short explanation attached to a control, on hover and on focus. The lighter ha
 <p class="ds-hint" id="continue-why">Correct the 2 blocking errors to continue.</p>
 ```
 
-- `.ds-tooltip-host` — Wraps the trigger and the bubble, and positions the bubble. It sits beside the `<label>`, never inside it: a label forwards clicks to the control it names, so a button nested in one is a button whose clicks land somewhere else.
-- `.ds-label-row` — Puts a label and its tooltip trigger on one line, in place of the label's own spacing. The icon trigger inside it is compact and still clears the 24px target.
-- `aria-describedby="tip-doi"` — On the trigger, naming the tooltip's `id`. The tooltip describes the control and is never its accessible name: a name that only appears on hover is a name most people never get, so an icon trigger has an `.is-sr-only` label of its own, as above.
-- `aria-disabled="true"` — On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Where there is room, it can sit under the actions as `.ds-hint` text instead, named in the button's `aria-describedby`. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set.
-- `.ds-tooltip` — The bubble, with `role="tooltip"` and the `id`. It opens downward and toward the inline end, on hover and on focus, with no JavaScript. Escape must close it without moving focus, which CSS cannot do: a listener sets `hidden` on it, and clears it when the pointer or focus arrives again. `tooltip.js` does this, once per page. Without JavaScript, the tooltip still closes when the pointer or focus moves away, and Escape does not close it.
-- `.ds-tooltip-body` — The text. Short, and never content that exists nowhere else.
-- `.ds-tooltip--end` — For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script.
+- `.ds-hint` — Where there is room, the reason sits under the actions as help text instead of in a tooltip. Give it an `id` and name it in the button's `aria-describedby`. It lines up with the end of the row, under the primary action.
 
 > Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip.
 

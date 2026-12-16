@@ -808,49 +808,24 @@
         <summary><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="is-sr-only">Note</span></summary>
         <p class="ds-marginalia-body ds-annotation">Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip.</p>
       </details>
-      <div class="form-states">
-        <div class="form-state">
-          <span class="state-label">Label with a tooltip</span>
-          <div class="ds-field ds-field--full">
-            <div class="ds-label-row">
-              <label class="ds-label" for="f-doi">DOI</label>
-              <span class="ds-tooltip-host">
-                <button type="button" class="ds-btn ds-btn-text ds-btn-icon" aria-describedby="tip-doi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="is-sr-only">What is a DOI?</span></button>
-                <span class="ds-tooltip" id="tip-doi" role="tooltip">
-                  <span class="ds-tooltip-body">If the paper has been published, the publisher's DOI.
-                  Leave it empty otherwise; arXiv mints its own.</span>
-                </span>
-              </span>
-            </div>
-            <input class="ds-input" id="f-doi" type="text" placeholder="10.1000/example">
-          </div>
-        </div>
-        <div class="form-state">
-          <span class="state-label">Disabled action, reason in a tooltip</span>
-          <div class="ds-btn-group ds-btn-group--end">
-            <button type="button" class="ds-btn ds-btn-text">Cancel</button>
-            <span class="ds-tooltip-host">
-              <button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="tip-continue">Continue</button>
-              <span class="ds-tooltip ds-tooltip--end" id="tip-continue" role="tooltip">
-                <span class="ds-tooltip-body">Correct the 2 blocking errors to continue.</span>
-              </span>
+      <p class="ds-panel-label">A label with a tooltip</p>
+      <p>Hover over or tab to the question mark.</p>
+      <div class="ds-field ds-field--full">
+        <div class="ds-label-row">
+          <label class="ds-label" for="f-doi">DOI</label>
+          <span class="ds-tooltip-host">
+            <button type="button" class="ds-btn ds-btn-text ds-btn-icon" aria-describedby="tip-doi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="is-sr-only">What is a DOI?</span></button>
+            <span class="ds-tooltip" id="tip-doi" role="tooltip">
+              <span class="ds-tooltip-body">If the paper has been published, the publisher's DOI.
+              Leave it empty otherwise; arXiv mints its own.</span>
             </span>
-          </div>
+          </span>
         </div>
-        <div class="form-state">
-          <span class="state-label">Disabled action, reason as help text</span>
-          <div class="ds-btn-group ds-btn-group--end">
-            <button type="button" class="ds-btn ds-btn-text">Cancel</button>
-            <button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="continue-why">Continue</button>
-          </div>
-          <p class="ds-hint" id="continue-why">Correct the 2 blocking errors to continue.</p>
-        </div>
+        <input class="ds-input" id="f-doi" type="text" placeholder="10.1000/example">
       </div>
-      <p>Hover over or tab to the question mark or the first Continue button.</p>
       <details class="ds-acc"><summary>Relevant code</summary>
         <div class="ds-acc-body">
-<pre><code>&lt;!-- Label with a tooltip --&gt;
-&lt;div class="ds-field"&gt;
+<pre><code>&lt;div class="ds-field"&gt;
   &lt;div class="ds-label-row"&gt;
     &lt;label class="ds-label" for="f-doi"&gt;DOI&lt;/label&gt;
     &lt;span class="ds-tooltip-host"&gt;
@@ -868,25 +843,7 @@
     &lt;/span&gt;
   &lt;/div&gt;
   &lt;input class="ds-input" id="f-doi" type="text" placeholder="10.1000/example"&gt;
-&lt;/div&gt;
-
-&lt;!-- Disabled action, reason in a tooltip --&gt;
-&lt;div class="ds-btn-group ds-btn-group--end"&gt;
-  &lt;button type="button" class="ds-btn ds-btn-text"&gt;Cancel&lt;/button&gt;
-  &lt;span class="ds-tooltip-host"&gt;
-    &lt;button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="tip-continue"&gt;Continue&lt;/button&gt;
-    &lt;span class="ds-tooltip ds-tooltip--end" id="tip-continue" role="tooltip"&gt;
-      &lt;span class="ds-tooltip-body"&gt;Correct the 2 blocking errors to continue.&lt;/span&gt;
-    &lt;/span&gt;
-  &lt;/span&gt;
-&lt;/div&gt;
-
-&lt;!-- Disabled action, reason as help text --&gt;
-&lt;div class="ds-btn-group ds-btn-group--end"&gt;
-  &lt;button type="button" class="ds-btn ds-btn-text"&gt;Cancel&lt;/button&gt;
-  &lt;button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="continue-why"&gt;Continue&lt;/button&gt;
-&lt;/div&gt;
-&lt;p class="ds-hint" id="continue-why"&gt;Correct the 2 blocking errors to continue.&lt;/p&gt;</code></pre>
+&lt;/div&gt;</code></pre>
           <dl>
             <dt>.ds-tooltip-host</dt>
             <dd>Wraps the trigger and the bubble, and positions the bubble. It sits beside the
@@ -900,13 +857,6 @@
             control and is never its accessible name: a name that only appears on hover is a name
             most people never get, so an icon trigger has an <code>.is-sr-only</code> label of its
             own, as above.</dd>
-            <dt>aria-disabled="true"</dt>
-            <dd>On an unavailable action that explains itself. The reason goes in a tooltip by
-            default, because it takes no room and does not move the layout. Where there is room, it
-            can sit under the actions as <code>.ds-hint</code> text instead, named in the button's
-            <code>aria-describedby</code>. Use <code>aria-disabled</code>, not
-            <code>disabled</code>: a disabled button cannot take focus, so a keyboard user would never
-            reach the reason. The script must ignore clicks while it is set.</dd>
             <dt>.ds-tooltip</dt>
             <dd>The bubble, with <code>role="tooltip"</code> and the <code>id</code>. It opens
             downward and toward the inline end, on hover and on focus, with no JavaScript. Escape
@@ -916,12 +866,72 @@
             closes when the pointer or focus moves away, and Escape does not close it.</dd>
             <dt>.ds-tooltip-body</dt>
             <dd>The text. Short, and never content that exists nowhere else.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+
+    <div class="ds-card">
+      <p class="ds-panel-label">An unavailable action, with the reason in a tooltip</p>
+      <p>Hover over or tab to Continue.</p>
+      <div class="ds-btn-group ds-btn-group--end">
+        <button type="button" class="ds-btn ds-btn-text">Cancel</button>
+        <span class="ds-tooltip-host">
+          <button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="tip-continue">Continue</button>
+          <span class="ds-tooltip ds-tooltip--end" id="tip-continue" role="tooltip">
+            <span class="ds-tooltip-body">Correct the 2 blocking errors to continue.</span>
+          </span>
+        </span>
+      </div>
+      <details class="ds-acc"><summary>Relevant code</summary>
+        <div class="ds-acc-body">
+<pre><code>&lt;div class="ds-btn-group ds-btn-group--end"&gt;
+  &lt;button type="button" class="ds-btn ds-btn-text"&gt;Cancel&lt;/button&gt;
+  &lt;span class="ds-tooltip-host"&gt;
+    &lt;button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="tip-continue"&gt;Continue&lt;/button&gt;
+    &lt;span class="ds-tooltip ds-tooltip--end" id="tip-continue" role="tooltip"&gt;
+      &lt;span class="ds-tooltip-body"&gt;Correct the 2 blocking errors to continue.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          <dl>
+            <dt>aria-disabled="true"</dt>
+            <dd>On an unavailable action that explains itself. The reason goes in a tooltip by
+            default, because it takes no room and does not move the layout. Use
+            <code>aria-disabled</code>, not <code>disabled</code>: a disabled button cannot take
+            focus, so a keyboard user would never reach the reason. The script must ignore clicks
+            while it is set.</dd>
             <dt>.ds-tooltip--end</dt>
             <dd>For a host that always sits at the trailing edge of its container, like the Continue
             button above: the bubble opens back toward the start. Anywhere else, including a tag in a
             row that wraps, <code>tooltip.js</code> slides the bubble back onto the screen when it
             would cross an edge. Both directions use logical properties, so both are correct in a
             right-to-left script.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+
+    <div class="ds-card">
+      <p class="ds-panel-label">An unavailable action, with the reason as help text</p>
+      <div class="ds-btn-group ds-btn-group--end">
+        <button type="button" class="ds-btn ds-btn-text">Cancel</button>
+        <button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Correct the 2 blocking errors to continue.</p>
+      <details class="ds-acc"><summary>Relevant code</summary>
+        <div class="ds-acc-body">
+<pre><code>&lt;div class="ds-btn-group ds-btn-group--end"&gt;
+  &lt;button type="button" class="ds-btn ds-btn-text"&gt;Cancel&lt;/button&gt;
+  &lt;button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="continue-why"&gt;Continue&lt;/button&gt;
+&lt;/div&gt;
+&lt;p class="ds-hint" id="continue-why"&gt;Correct the 2 blocking errors to continue.&lt;/p&gt;</code></pre>
+          <dl>
+            <dt>.ds-hint</dt>
+            <dd>Where there is room, the reason sits under the actions as help text instead of in a
+            tooltip. Give it an <code>id</code> and name it in the button's
+            <code>aria-describedby</code>. It lines up with the end of the row, under the primary
+            action.</dd>
           </dl>
         </div>
       </details>
