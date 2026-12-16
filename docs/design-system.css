@@ -949,8 +949,6 @@ button:not(.is-failed) > svg.ds-copy-failed,
   flex-shrink: 0;
 }
 .ds-btn-icon svg {
-  width: 1.15em;
-  height: 1.15em;
   stroke: currentColor;
   fill: none;
   pointer-events: none;  /* clicks land on the button, never on a path */
@@ -1794,6 +1792,12 @@ hr + .ds-btn-group:is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-s
   flex: none;
   stroke-width: 2.5;   /* at text size a 2 stroke draws about 1px */
 }
+/* An icon that is the whole button is larger: 1.15em, 16px, as the close
+   button's is. Its margin takes the difference back, so the button is exactly
+   the size it is around a 1em icon, at every padding. It comes after the rule
+   above, which has the same weight, so that this size is the one that
+   applies. */
+.ds-btn-icon svg { width: 1.15em; height: 1.15em; margin: -0.075em; }
 
 
 /* TAGS  (.ds-tag) — tags.html
