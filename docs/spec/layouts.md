@@ -120,23 +120,23 @@ A sidebar sits to the right of the main column and contains supplementary conten
 ```html
 <div>
 <article>…</article>
-<aside class="ds-sidebar" aria-label="Paper details">
+<aside class="ds-sidebar" aria-label="Supporting information">
   <div>
-    <h3>About this version</h3>
+    <h3>About this sidebar</h3>
     <p>…</p>
   </div>
   <div class="ds-acc-stack">
     <details class="ds-acc" open>
-      <summary>Versions</summary>
+      <summary>Details</summary>
       <div class="ds-acc-body">
         <dl>
-          <dt>v3 · current</dt><dd>24 Apr 2026</dd>
-          <dt>v2</dt><dd><a href="#">2 Mar 2026</a></dd>
+          <dt>Last updated</dt><dd>24 Apr 2026</dd>
+          <dt>Questions</dt><dd><a href="#">Contact support</a></dd>
         </dl>
       </div>
     </details>
     <details class="ds-acc">
-      <summary>Paper information</summary>
+      <summary>More information</summary>
       <div class="ds-acc-body">…</div>
     </details>
   </div>
