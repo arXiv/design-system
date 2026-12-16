@@ -14,6 +14,7 @@ components:
       - "**`toc.js`, optional.** Add it when the page has a TOC bar. The bar itself is tier 1; the script closes the menu after a choice and names the section the reader is in. See [TOC bar](navigation.md#toc-bar)."
       - "**`copy.js`, optional.** Add it when the page shows code a reader might take away, or has any other copy button. It needs no markup for code: it finds every `<pre>` on the page and puts a copy button on each one. Other copy buttons are on [Show that something was copied](action-feedback.md)."
       - "**`show-more.js`, optional.** Add it when the page has a Show more, such as the authors after the first eight. The button and the tail are tier 1; the script hides the tail, shows the button and opens and closes the tail. See [Show more](progressive-disclosure.md#show-more)."
+      - "**`reorder-list.js`, optional.** Add it when the page has a list whose items and order the reader sets. The rows and their buttons are tier 1; the script moves, removes and adds rows, moves focus and announces each change. See [Reorderable list](forms.md#reorderable-list)."
       - "**`cite.js`, optional.** Add it, with `copy.js`, when the page has a paper's Cite. The script shows the format chosen in the select and opens the full citation. See [Displaying paper actions and full metadata](papers.md#the-sidebar)."
   - id: basic-page-markup
     title: "Basic page markup"
@@ -79,6 +80,8 @@ Every core file you need to include in your repo, and in what order.
 **Rule.** **`copy.js`, optional.** Add it when the page shows code a reader might take away, or has any other copy button. It needs no markup for code: it finds every `<pre>` on the page and puts a copy button on each one. Other copy buttons are on [Show that something was copied](action-feedback.md).
 
 **Rule.** **`show-more.js`, optional.** Add it when the page has a Show more, such as the authors after the first eight. The button and the tail are tier 1; the script hides the tail, shows the button and opens and closes the tail. See [Show more](progressive-disclosure.md#show-more).
+
+**Rule.** **`reorder-list.js`, optional.** Add it when the page has a list whose items and order the reader sets. The rows and their buttons are tier 1; the script moves, removes and adds rows, moves focus and announces each change. See [Reorderable list](forms.md#reorderable-list).
 
 **Rule.** **`cite.js`, optional.** Add it, with `copy.js`, when the page has a paper's Cite. The script shows the format chosen in the select and opens the full citation. See [Displaying paper actions and full metadata](papers.md#the-sidebar).
 

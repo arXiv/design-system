@@ -3013,6 +3013,30 @@ html:has(.ds-modal[open]) {
   --ds-note-mark: var(--ds-note-mark-internal);
 }
 
+/* REORDERABLE LIST  (.ds-reorder-list) — forms.html
+   A short list whose items and order the reader sets. One row per item: the
+   control, then Move up, Move down and Remove as text-only icon buttons, with
+   nothing set on the buttons here. They are 8px apart, as buttons are in a
+   group, which leaves room for a focus ring between them.
+   Buttons and not dragging, so the order can be set with a keyboard or with
+   one finger (WCAG 2.2 SC 2.5.7). A button that cannot act stays in place,
+   unavailable. Rows are 8px apart, and the button that adds a row is 8px
+   under the list. reorder-list.js makes the changes in the page.
+   Where the list is under 320px wide, the control takes the whole row and
+   its buttons sit under it, at the end, so the control keeps a readable
+   width in a narrow column or on a small phone. The row is a wrapping flex
+   row, and the control's basis does the switching: (20rem - 100%) * 999 is
+   far below zero in a row wider than 20rem, where it counts as no basis and
+   the control fills the space beside the buttons, and far above the row's
+   width in a narrower one, where the control takes a line of its own. The
+   same sum gives stacked rows 16px between them, so each row's buttons stay
+   with its control. Not a container query: in Chrome the buttons inside a
+   query container are drawn unstyled for a moment as the page loads. */
+.ds-reorder-list { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-2) 0; padding: 0; list-style: none; }
+.ds-reorder-list > li { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: var(--ds-space-tight); margin: 0; }
+.ds-reorder-list > li:not(:last-child) { margin-block-end: clamp(0px, (20rem - 100%) * 999, var(--ds-space-2)); }
+.ds-reorder-list > li > :not(.ds-btn, .is-sr-only) { flex: 1 1 calc((20rem - 100%) * 999); min-width: 0; }
+
 /* SEGMENTED CONTROL  (.ds-seg) — forms.html
    An exclusive choice rendered as adjacent buttons, for a decision where
    every option should stay visible. Two to four options; past that it is a

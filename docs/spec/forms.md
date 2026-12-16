@@ -123,6 +123,32 @@ components:
         does: "On the selected option's radio. The stylesheet draws the selected option from it, so no class and no script are needed, and a screen reader says which one is selected. Undecided is no radio checked."
     notes:
       - "Nothing is selected until something is selected: the undecided example is the resting state of a decision nobody has made yet, and it is a real state, not a bug to hide by pre-selecting the middle option."
+  - id: reorderable-list
+    title: "Reorderable list"
+    summary: "A short list whose items and order the reader sets, such as the files to compile, in order. Each row has its control, then Move up, Move down and Remove. A button under the list adds a row."
+    classes:
+      - name: ".ds-reorder-list"
+        does: "An `<ol>`, because the order means something. One `<li>` for each item: the control, then the three buttons. Rows are 8px apart, and the button that adds a row is 8px under the list. Where the list is under 320px wide, the buttons sit under their control, at the end. Add `reorder-list.js` once per page: it moves, removes and adds rows, keeps the labels and button names true, and moves focus and announces each change."
+      - name: "role=\"list\""
+        does: "On the `<ol>`. The list has no numbers on screen, and Safari stops announcing a list without markers as a list unless the role is stated."
+      - name: "<fieldset>, <legend>"
+        does: "Around the list and its button. The legend is the question the list answers, and the group's name. The hint goes after the legend and is named in the fieldset's `aria-describedby`."
+      - name: "[data-position]"
+        does: "An empty `<span>` where the row's number goes, so each control has a label of its own: Top-level file 1, Top-level file 2. The script fills it in and keeps it right as rows move."
+      - name: "data-move=\"up\", data-move=\"down\", [data-remove]"
+        does: "The three buttons, as text-only icon buttons. Each has an `.is-sr-only` name that says which item it acts on. Remove is an x, as on a tag: it takes the item off the list and deletes nothing."
+      - name: "[data-item]"
+        does: "A `<span>` inside a button's name where the item goes. The script fills it with what the row's control holds, and changes it when the reader chooses something else. While the control is empty, it holds the control's label."
+      - name: "aria-disabled=\"true\""
+        does: "On a button that cannot act: Move up on the first row, Move down on the last, and Remove while one row is left. The button stays in place, so the buttons in every row line up and focus is not lost when a row reaches the top. The script sets it; write it in the HTML too, so that it is right before the script runs."
+      - name: "type=\"submit\""
+        does: "On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script cancels the submit and makes the change in the page."
+      - name: "<template>"
+        does: "The row a new item starts from, as the first child of the list. The script copies it and gives each `id` in the copy a number of its own. Without a template, the Add button submits the form."
+      - name: "[data-add], aria-controls"
+        does: "On the button that adds a row, naming the list's `id`. It is a compact button with a plus icon and a label that says what is added. Focus moves to the new row's control."
+    notes:
+      - "Buttons and not dragging, so the order can be set with a keyboard or with one finger. Meets accessibility guideline [WCAG 2.2 SC 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) Dragging Movements (Level AA)"
   - id: tooltip
     title: "Tooltip"
     summary: "A short explanation attached to a control, on hover and on focus. The lighter half of the popover family: no title, no close button, and never content that exists nowhere else."
@@ -168,6 +194,7 @@ rules:
   - "**Validate on submit, then move focus.** Do not tell someone they are wrong while they are still typing. Once a field is invalid, re-check it on every `input` event so the error clears the moment it is fixed. When submission fails, move focus to the summary, so a screen reader reads the count and the list before anything else, or to the first invalid field when the form has no summary, such as a compact form."
   - "**Name the failure in the page title, and give the summary no role.** When the server sends the page back with errors, the page's `<title>` starts with “Error:”, the first thing a screen reader announces on the new page. Focus already makes the summary heard, and a role on an alert that is in the page as it loads is not reliably announced (see [Alerts](alerts.md))."
   - "**Prefer `aria-disabled` to `disabled` for a control that could explain itself.** `disabled` leaves the tab order entirely, so a user who cannot proceed finds nothing there and no reason why. The two must look identical."
+  - "**A list the reader reorders keeps focus and says what happened.** After Move up or Move down, focus stays on the button that was pressed, and a status message gives the item's new position. After Remove, focus moves to Remove on the row that took its place. Each button's name says which item it acts on. `reorder-list.js` does all of this; a page that makes the change on the server puts focus back the same way when it returns."
 ---
 
 # Forms & validation
@@ -431,6 +458,69 @@ An exclusive choice rendered as adjacent buttons, for a decision where every opt
 
 > Nothing is selected until something is selected: the undecided example is the resting state of a decision nobody has made yet, and it is a real state, not a bug to hide by pre-selecting the middle option.
 
+## Reorderable list
+
+A short list whose items and order the reader sets, such as the files to compile, in order. Each row has its control, then Move up, Move down and Remove. A button under the list adds a row.
+
+```html
+<fieldset class="ds-field" aria-describedby="files-hint">
+  <legend class="ds-label">Top-level TeX files</legend>
+  <p class="ds-hint" id="files-hint">The files are compiled in the order listed.</p>
+  <ol class="ds-reorder-list" id="files" role="list">
+    <template>
+      <li>
+        <label class="is-sr-only" for="file-new">Top-level file <span data-position></span></label>
+        <select class="ds-input" id="file-new" name="top-level">
+          <option value="">Choose a file</option>
+          <option>main.tex</option>
+          <option>appendix.tex</option>
+        </select>
+        <!-- the same three buttons as a row below, with nothing in data-item -->
+      </li>
+    </template>
+    <li>
+      <label class="is-sr-only" for="file-1">Top-level file <span data-position>1</span></label>
+      <select class="ds-input" id="file-1" name="top-level">
+        <option selected>main.tex</option>
+        <option>appendix.tex</option>
+      </select>
+      <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="1" data-move="up" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <span class="is-sr-only">Move <span data-item>main.tex</span> up</span>
+      </button>
+      <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="1" data-move="down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        <span class="is-sr-only">Move <span data-item>main.tex</span> down</span>
+      </button>
+      <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="1" data-remove>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span class="is-sr-only">Remove <span data-item>main.tex</span> from the list</span>
+      </button>
+    </li>
+    <!-- one <li> for each item -->
+  </ol>
+  <button class="ds-btn ds-btn-compact" type="submit" name="add" value="1" data-add aria-controls="files">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+    Add a file
+  </button>
+</fieldset>
+
+<script src="reorder-list.js" defer></script>
+```
+
+- `.ds-reorder-list` — An `<ol>`, because the order means something. One `<li>` for each item: the control, then the three buttons. Rows are 8px apart, and the button that adds a row is 8px under the list. Where the list is under 320px wide, the buttons sit under their control, at the end. Add `reorder-list.js` once per page: it moves, removes and adds rows, keeps the labels and button names true, and moves focus and announces each change.
+- `role="list"` — On the `<ol>`. The list has no numbers on screen, and Safari stops announcing a list without markers as a list unless the role is stated.
+- `<fieldset>, <legend>` — Around the list and its button. The legend is the question the list answers, and the group's name. The hint goes after the legend and is named in the fieldset's `aria-describedby`.
+- `[data-position]` — An empty `<span>` where the row's number goes, so each control has a label of its own: Top-level file 1, Top-level file 2. The script fills it in and keeps it right as rows move.
+- `data-move="up", data-move="down", [data-remove]` — The three buttons, as text-only icon buttons. Each has an `.is-sr-only` name that says which item it acts on. Remove is an x, as on a tag: it takes the item off the list and deletes nothing.
+- `[data-item]` — A `<span>` inside a button's name where the item goes. The script fills it with what the row's control holds, and changes it when the reader chooses something else. While the control is empty, it holds the control's label.
+- `aria-disabled="true"` — On a button that cannot act: Move up on the first row, Move down on the last, and Remove while one row is left. The button stays in place, so the buttons in every row line up and focus is not lost when a row reaches the top. The script sets it; write it in the HTML too, so that it is right before the script runs.
+- `type="submit"` — On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script cancels the submit and makes the change in the page.
+- `<template>` — The row a new item starts from, as the first child of the list. The script copies it and gives each `id` in the copy a number of its own. Without a template, the Add button submits the form.
+- `[data-add], aria-controls` — On the button that adds a row, naming the list's `id`. It is a compact button with a plus icon and a label that says what is added. Focus moves to the new row's control.
+
+> Buttons and not dragging, so the order can be set with a keyboard or with one finger. Meets accessibility guideline [WCAG 2.2 SC 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) Dragging Movements (Level AA)
+
 ## Tooltip
 
 A short explanation attached to a control, on hover and on focus. The lighter half of the popover family: no title, no close button, and never content that exists nowhere else.
@@ -543,3 +633,4 @@ What each tier means for the person filling the form in.
 - **Validate on submit, then move focus.** Do not tell someone they are wrong while they are still typing. Once a field is invalid, re-check it on every `input` event so the error clears the moment it is fixed. When submission fails, move focus to the summary, so a screen reader reads the count and the list before anything else, or to the first invalid field when the form has no summary, such as a compact form.
 - **Name the failure in the page title, and give the summary no role.** When the server sends the page back with errors, the page's `<title>` starts with “Error:”, the first thing a screen reader announces on the new page. Focus already makes the summary heard, and a role on an alert that is in the page as it loads is not reliably announced (see [Alerts](alerts.md)).
 - **Prefer `aria-disabled` to `disabled` for a control that could explain itself.** `disabled` leaves the tab order entirely, so a user who cannot proceed finds nothing there and no reason why. The two must look identical.
+- **A list the reader reorders keeps focus and says what happened.** After Move up or Move down, focus stays on the button that was pressed, and a status message gives the item's new position. After Remove, focus moves to Remove on the row that took its place. Each button's name says which item it acts on. `reorder-list.js` does all of this; a page that makes the change on the server puts focus back the same way when it returns.
