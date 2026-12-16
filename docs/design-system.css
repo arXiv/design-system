@@ -444,6 +444,41 @@ html:has(> body.ds-page) { scrollbar-gutter: stable; }
 /* One size for every checkbox and radio. Where it has no visible label to lend
    it a target, such as in a table row, its cell or column gives it 24px. */
 :where(.ds-page) input:is([type="checkbox"], [type="radio"]) { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ds-link); }
+/* An unavailable checkbox or radio. A browser grays the box only for disabled,
+   each in its own way, and leaves aria-disabled looking ready to tick. So the
+   design system draws this one state itself: disabled and aria-disabled look
+   the same, as on a button. The box takes the disabled button's wash and a
+   gray edge, and a ticked one keeps its mark in gray. Explicit colors, never
+   opacity. aria-disabled does not stop a click: the page's script has to.
+   A switch draws its own track. forms.html */
+:where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):not([role="switch"]) {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  border: 1px solid var(--ds-text-disabled);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ds-text) 8%, transparent);
+  cursor: not-allowed;
+}
+:where(.ds-page) input[type="radio"]:is(:disabled, [aria-disabled="true"]):not([role="switch"]) { border-radius: 50%; }
+:where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate):not([role="switch"]) { background: var(--ds-text-disabled); }
+:where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate):not([role="switch"])::before { content: ""; }
+:where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):checked::before {
+  width: 0.25rem;
+  height: 0.5rem;
+  margin-top: -0.125rem;
+  border: solid var(--ds-surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+:where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):indeterminate::before { width: 0.5rem; height: 2px; background: var(--ds-surface); }
+:where(.ds-page) input[type="radio"]:is(:disabled, [aria-disabled="true"]):checked::before { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ds-text-disabled); }
+@media (forced-colors: active) {
+  :where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):not([role="switch"]),
+  :where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"])::before { border-color: GrayText; }
+  :where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):indeterminate::before,
+  :where(.ds-page) input[type="radio"]:is(:disabled, [aria-disabled="true"]):checked::before { background: GrayText; }
+}
 /* A list in which every item is a link: no underline at rest, since no ordinary text sits beside it. */
 .ds-link-list a { text-decoration: none; }
 .ds-link-list a:hover { text-decoration: underline; }
@@ -2365,8 +2400,8 @@ legend ~ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-message
    under an option is the same distance from its text, one line or two. */
 .ds-check { padding-block: max(0px, (24px - 1lh) / 2); }
 .ds-check input { margin-top: 2px; flex: none; }
-.ds-check input:disabled { cursor: not-allowed; }
-.ds-check input:disabled + span { color: var(--ds-text-disabled); }
+.ds-check:has(input:is(:disabled, [aria-disabled="true"])) { cursor: not-allowed; }
+.ds-check input:is(:disabled, [aria-disabled="true"]) + span { color: var(--ds-text-disabled); }
 /* An option's own hint, and its messages, go right after the option and line
    up with its text, not its box: the box is 1rem and the gap beside it 0.5em
    of the option's 14px. The option's spare height is the 4px above them. The

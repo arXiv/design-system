@@ -72,7 +72,7 @@ components:
       - name: ".field-messages"
         does: "An `<ol>` when one field has several problems. Each `<li>` takes its own tier class, and the list takes the `id` the control points at. The control takes the class of the worst tier in the list."
       - name: "[disabled]"
-        does: "On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled=\"true\"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. See the accessibility essentials."
+        does: "On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled=\"true\"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. A checkbox or radio has no `readonly`: the page's script cancels the click while the control is locked. Its box and its label gray out the same way with either attribute, and a ticked one keeps its mark. See the accessibility essentials."
       - name: "aria-describedby=\"hb-h hb-m\""
         does: "Names the hint first, then the message, so a screen reader reads them in the order they appear."
     notes:
@@ -319,7 +319,7 @@ Fields can be in three possible states: normal, validated, or disabled. Validati
 - `.is-info` — On the control, for the info tier: arXiv changed the value and is telling the author. No `aria-invalid`.
 - `.field-error, .field-warning, .field-info` — The message, **after** the control and after the hint when there is one, one class per tier. Needs an `id` that the control's `aria-describedby` names. Write the message, and add its `id` to `aria-describedby`, only while it applies: a screen reader reads a described message even when it is hidden.
 - `.field-messages` — An `<ol>` when one field has several problems. Each `<li>` takes its own tier class, and the list takes the `id` the control points at. The control takes the class of the worst tier in the list.
-- `[disabled]` — On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled="true"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. See the accessibility essentials.
+- `[disabled]` — On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled="true"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. A checkbox or radio has no `readonly`: the page's script cancels the click while the control is locked. Its box and its label gray out the same way with either attribute, and a ticked one keeps its mark. See the accessibility essentials.
 
 ```html
 <div class="ds-field ds-field--full">
