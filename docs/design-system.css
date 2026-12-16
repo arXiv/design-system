@@ -594,8 +594,10 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* ── Panel label (.ds-panel-label) — typography.html
    Condensed caps. Never set it on something interactive: at this size and
-   letter spacing it reads as a heading, not a control. */
-.ds-panel-label {
+   letter spacing it reads as a heading, not a control. A heading in a
+   sidebar takes the same treatment with no class (layouts.html). */
+.ds-panel-label,
+:where(.ds-sidebar) :is(h2, h3) {
   font-family: var(--ds-font-condensed);
   font-size: 0.75rem;
   font-weight: 600;
@@ -3385,22 +3387,34 @@ html:has(.ds-modal[open]) {
   padding: var(--ds-space-2);
   border: 1px solid var(--ds-border);
   border-radius: 8px;
+  /* The sidebar supports the page, so its text reads a step quieter than the
+     main content in three ways: smaller, in the Condensed face, and in the
+     muted color. A link or a component inside it keeps its own color. */
+  font-family: var(--ds-font-condensed);
   font-size: 0.8125rem;
+  color: var(--ds-text-muted);
 }
 .ds-sidebar > * { margin: 0; }
 .ds-sidebar > * + * { padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-border); }
 .ds-sidebar > * > :first-child { margin-block-start: 0; }
 .ds-sidebar > * > :last-child { margin-block-end: 0; }
-/* The sidebar's heading, an h2, at the sidebar's size: the page's own h2, at
-   24px beside 13px text, wraps onto two lines in a column this narrow. A
-   section inside it is an h3 with .ds-panel-label, which sets it apart by
-   its treatment, where a size 4px smaller would be smaller than the text. */
-:where(.ds-sidebar) h2 { font-size: 1rem; }
+/* Text in the sidebar is smaller than the page's, so the space between its
+   paragraphs, lists and list items is smaller too: 8px where the page has
+   16px, and 4px between list items where the page has 8px. */
+:where(.ds-sidebar) :where(p, ul, ol, dl) { margin-bottom: var(--ds-space-2); }
+:where(.ds-sidebar li:not(:last-child)) { margin-bottom: var(--ds-space-1); }
+/* The sidebar's headings, h2 and h3, are panel labels: the rule is with
+   .ds-panel-label. The page's own h2, at 24px beside 13px text, wraps onto
+   two lines in a column this narrow, and the label sets a heading apart by
+   its treatment, where a smaller size would be smaller than the text. */
 
 /* An accordion in the sidebar: the same ruled accordion, a step smaller to
    match the sidebar's text, with single-column internals for the narrow
    measure. The sidebar's frame closes the first and the last one. */
 .ds-sidebar .ds-acc { margin: 0; }
+/* After another block, the accordion's own top rule is the line between the
+   two, so the sidebar's divider is left out: one line, not two. */
+.ds-sidebar > * + :is(.ds-acc, .ds-acc-stack) { padding-top: 0; border-top: 0; }
 .ds-sidebar > .ds-acc:first-child,
 .ds-sidebar > .ds-acc-stack:first-child > .ds-acc:first-child { border-top: 0; }
 .ds-sidebar .ds-acc:last-child { border-bottom: 0; }

@@ -11,7 +11,7 @@ components:
       - name: "--ds-font-sans"
         does: "The default: where no other face applies, this is the answer. Weights 400 / 500 / 600 / 700, and 400 italic for emphasis."
       - name: "--ds-font-condensed"
-        does: "Labels, table headers and metadata, usually small and uppercase. Weights 500 / 600."
+        does: "Labels, table headers and metadata, usually small and uppercase. Weights 500 / 600. A [sidebar](layouts.md#sidebar)'s text is in this face at 400."
       - name: ".ds-panel-label"
         does: "The ready-made label in this face; see [Panel label](#panel-label) below."
       - name: "--ds-font-mono"
@@ -108,7 +108,7 @@ rules:
   - "**Among headings, 700 is the h1's alone.** IBM Plex ships nothing heavier, so 700 is the ceiling, and among headings it is spent on the one that names the page. Every heading below it is 600. Always state the weight: a rule that sets only `font-size` inherits the browser default bold, which is how several pages ended up with an h3 heavier than the h2 above it."
   - "**Space above is at least twice the space below.** A heading belongs to the text it introduces, not the text it follows, and the gap has to say so. The values sit on the 4px rhythm in [Spacing](spacing.md)."
   - "**The page heading scales with the screen, and the steps shrink with it.** A step can shrink but never disappear: each level is at least a quarter of a rem (4px) larger than the one below. Most of its size is in rem and the largest is less than 2.5 times the smallest, so browser zoom scales it fully (WCAG 1.4.4); text-only zoom scales only the rem part, so there it grows a little less than body text."
-  - "**The uppercase Condensed label is not a heading level.** Set in `--ds-font-condensed` and `--ds-text-muted`, it marks a panel or a column and stays out of the document outline. If a reader needs to navigate to it, it is an h3 or an h4 at the size above, not a label."
+  - "**The uppercase Condensed label is not a heading level.** Set in `--ds-font-condensed` and `--ds-text-muted`, it marks a panel or a column and stays out of the document outline. If a reader needs to navigate to it, it is an h3 or an h4 at the size above, not a label. A heading in a [sidebar](layouts.md#sidebar) is the one heading that looks like the label."
   - "**There is no markup for the button**, and that is the design. `copy.js` finds every `<pre>` on the page, wraps it in `.ds-code` and inserts the control, which is `.ds-code-copy`. A block added next year is covered without anyone remembering, which a per-block wrapper would not be. Every page under `docs/` already loads the script."
   - "**The button sits over the top corner of the code, on a solid ground.** The block keeps even padding, and a long line that scrolls under the button is hidden behind it rather than showing through."
   - "**It is an icon, and it still says “Copy”.** The two overlapping sheets are the glyph people already know, so the control needs no label taking up room over the code. Both SVGs are `aria-hidden` and the button has `aria-label=\"Copy code\"`, which is what a screen reader announces. A block inside a `<figure>` is named by its `<figcaption>` instead: “Copy BibTeX” for a paper's citation. The `title` is the pointer affordance only — assistive technology takes the `aria-label` and ignores it."
@@ -140,7 +140,7 @@ The type family is IBM Plex, plus STIX Two Math for notation. Each face has a jo
 
 Body text — paragraphs, author names, abstracts, UI.
 
-Labels — metadata labels, table headers, uppercase section labels.
+Labels — metadata labels, table headers, uppercase section labels — and the text of a sidebar.
 
 Code & identifiers — arXiv IDs, DOIs, BibTeX, code blocks.
 
@@ -158,7 +158,7 @@ font-family: var(--ds-font-sans);
 font-family: var(--ds-font-condensed);
 ```
 
-- `--ds-font-condensed` — Labels, table headers and metadata, usually small and uppercase. Weights 500 / 600.
+- `--ds-font-condensed` — Labels, table headers and metadata, usually small and uppercase. Weights 500 / 600. A [sidebar](layouts.md#sidebar)'s text is in this face at 400.
 - `.ds-panel-label` — The ready-made label in this face; see [Panel label](#panel-label) below.
 
 ```html
@@ -302,7 +302,7 @@ One family, three contexts. Internal tools and public pages share the working se
 |---|---|---|---|
 | IBM Plex Sans · 400 / 500 / 600, 400 *italic* | ✓ all text | ✓ all text | ✓ all text |
 | IBM Plex Sans · 700 | ✓ h1, alert titles, a pressed toggle | ✓ h1, alert titles, a pressed toggle | ✓ the one heading that must not read as an article |
-| IBM Plex Sans Condensed · 500 / 600 | ✓ labels, table headers | ✓ labels | ✓ labels |
+| IBM Plex Sans Condensed · 400, 500 / 600 | ✓ labels, table headers; 400 for sidebar text | ✓ labels; 400 for sidebar text | ✓ labels; 400 for sidebar text |
 | IBM Plex Mono · 400 / 500, 600 / 700 | ✓ IDs, code; 600 and 700 for note labels | ✓ arXiv IDs, code; 600 and 700 for note labels and version marks | ✓ code, plus a display register (wordmark, standfirst) |
 | IBM Plex Serif · 400 *italic* | annotation voice only (`.ds-annotation`) | annotation voice only (`.ds-annotation`) | ✓ emphasis, bylines, prev/next |
 | IBM Plex Serif · 400 / 600 upright | — | — | ✓ headlines to display size, pull quotes, drop caps |
@@ -320,7 +320,7 @@ Space is given as spacing tokens, not pixels, because that is what `design-syste
 - **Among headings, 700 is the h1's alone.** IBM Plex ships nothing heavier, so 700 is the ceiling, and among headings it is spent on the one that names the page. Every heading below it is 600. Always state the weight: a rule that sets only `font-size` inherits the browser default bold, which is how several pages ended up with an h3 heavier than the h2 above it.
 - **Space above is at least twice the space below.** A heading belongs to the text it introduces, not the text it follows, and the gap has to say so. The values sit on the 4px rhythm in [Spacing](spacing.md).
 - **The page heading scales with the screen, and the steps shrink with it.** A step can shrink but never disappear: each level is at least a quarter of a rem (4px) larger than the one below. Most of its size is in rem and the largest is less than 2.5 times the smallest, so browser zoom scales it fully (WCAG 1.4.4); text-only zoom scales only the rem part, so there it grows a little less than body text.
-- **The uppercase Condensed label is not a heading level.** Set in `--ds-font-condensed` and `--ds-text-muted`, it marks a panel or a column and stays out of the document outline. If a reader needs to navigate to it, it is an h3 or an h4 at the size above, not a label.
+- **The uppercase Condensed label is not a heading level.** Set in `--ds-font-condensed` and `--ds-text-muted`, it marks a panel or a column and stays out of the document outline. If a reader needs to navigate to it, it is an h3 or an h4 at the size above, not a label. A heading in a [sidebar](layouts.md#sidebar) is the one heading that looks like the label.
 
 ### The copy button
 
@@ -450,6 +450,7 @@ The sizes the stylesheet sets, in rem, with the pixel size at the browser's defa
 | Inline code, identifiers | 0.9em of the text around it | 400 | Plex Mono |
 | Annotation (margin footnote, alt text) | 0.8125rem · 13px, italic | 400 | Plex Serif |
 | Header links | 0.8125rem · 13px | 500 | Plex Sans |
+| Sidebar text | 0.8125rem · 13px | 400 | Plex Sans Condensed |
 | Panel labels, table headers | 0.75rem · 12px, uppercase | 600 | Plex Sans Condensed |
 | Popover title, switch label | 0.6875rem · 11px, uppercase | 600 | Plex Sans Condensed |
 | Tags | 0.6875rem · 11px, uppercase | 500 | Plex Mono |

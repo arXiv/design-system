@@ -14,13 +14,13 @@ components:
     summary: "A sidebar sits to the right of the main column and contains supplementary content. If the content is secondary, distinct from the main content, and it is important that it not be pushed far down the page, then a sidebar is appropriate."
     classes:
       - name: ".ds-sidebar"
-        does: "On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its text is 13px. Nothing in it is sticky."
+        does: "On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its own text is 13px, in IBM Plex Sans Condensed and the muted color, so it reads a step quieter than the main content. A link or a component inside it keeps its own color. Nothing in it is sticky."
       - name: "<aside>"
         does: "The sidebar comes after the main content in the markup. When the two no longer fit side by side, the sidebar wraps below the content at full width, 24px below it (`--ds-space-6`), and a screen reader meets the article first."
       - name: ".ds-acc"
         does: "An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class."
-      - name: "<h2>, <h3 class=\"ds-panel-label\">"
-        does: "A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. In the sidebar it is 16px, so it stays on one line. A section inside the sidebar is an `<h3>` with `.ds-panel-label`, set apart by the label's small capitals rather than by size. A sidebar that belongs to one section of the page starts one level below that section's heading."
+      - name: "<h2>, <h3>"
+        does: "A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class: a heading at the page's size would wrap in a column this narrow. A sidebar that belongs to one section of the page starts one level below that section's heading."
     notes:
       - "Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)"
     rules:
@@ -99,6 +99,10 @@ A sidebar sits to the right of the main column and contains supplementary conten
 <div>
 <article>…</article>
 <aside class="ds-sidebar" aria-label="Paper details">
+  <div>
+    <h3>About this version</h3>
+    <p>…</p>
+  </div>
   <div class="ds-acc-stack">
     <details class="ds-acc" open>
       <summary>Versions</summary>
@@ -118,10 +122,10 @@ A sidebar sits to the right of the main column and contains supplementary conten
 </div>
 ```
 
-- `.ds-sidebar` — On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its text is 13px. Nothing in it is sticky.
+- `.ds-sidebar` — On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its own text is 13px, in IBM Plex Sans Condensed and the muted color, so it reads a step quieter than the main content. A link or a component inside it keeps its own color. Nothing in it is sticky.
 - `<aside>` — The sidebar comes after the main content in the markup. When the two no longer fit side by side, the sidebar wraps below the content at full width, 24px below it (`--ds-space-6`), and a screen reader meets the article first.
 - `.ds-acc` — An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class.
-- `<h2>, <h3 class="ds-panel-label">` — A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. In the sidebar it is 16px, so it stays on one line. A section inside the sidebar is an `<h3>` with `.ds-panel-label`, set apart by the label's small capitals rather than by size. A sidebar that belongs to one section of the page starts one level below that section's heading.
+- `<h2>, <h3>` — A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class: a heading at the page's size would wrap in a column this narrow. A sidebar that belongs to one section of the page starts one level below that section's heading.
 
 > Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)
 

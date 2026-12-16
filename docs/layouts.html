@@ -138,6 +138,10 @@
           heavy-tailed, and show that the step size must shrink with the tail index.</p>
         </div>
         <aside class="ds-sidebar" aria-label="Paper details">
+          <div>
+            <h3>About this version</h3>
+            <p>The sidebar’s own text is smaller and quieter than the main column. <a href="#">A link</a> keeps the link color.</p>
+          </div>
           <div class="ds-acc-stack">
             <details class="ds-acc" open>
               <summary>Versions</summary>
@@ -164,6 +168,10 @@
 <pre><code>&lt;div&gt;
 &lt;article&gt;…&lt;/article&gt;
 &lt;aside class="ds-sidebar" aria-label="Paper details"&gt;
+  &lt;div&gt;
+    &lt;h3&gt;About this version&lt;/h3&gt;
+    &lt;p&gt;…&lt;/p&gt;
+  &lt;/div&gt;
   &lt;div class="ds-acc-stack"&gt;
     &lt;details class="ds-acc" open&gt;
       &lt;summary&gt;Versions&lt;/summary&gt;
@@ -187,8 +195,9 @@
             essentials). Its parent becomes the two-column layout, with the main content
             taking the spare width, the sidebar 17rem wide, and <code>--ds-space-section</code> between
             them. A border frames it, with 8px inside (<code>--ds-space-2</code>), and a line separates its
-            blocks, 16px apart (<code>--ds-space-4</code>). Its text is 13px. Nothing in it is
-            sticky.</dd>
+            blocks, 16px apart (<code>--ds-space-4</code>). Its own text is 13px, in IBM Plex Sans
+            Condensed and the muted color, so it reads a step quieter than the main content. A link or
+            a component inside it keeps its own color. Nothing in it is sticky.</dd>
             <dt>&lt;aside&gt;</dt>
             <dd>The sidebar comes after the main content in the markup. When the two no longer fit side by
             side, the sidebar wraps below the content at full width, 24px below it (<code>--ds-space-6</code>),
@@ -197,12 +206,13 @@
             <dd>An accordion inside the sidebar is the same ruled accordion as anywhere else, a step
             smaller to match the sidebar's text, and single-column for the narrow measure. Several in a
             row go in a <code>.ds-acc-stack</code>. No extra class.</dd>
-            <dt>&lt;h2&gt;, &lt;h3 class="ds-panel-label"&gt;</dt>
+            <dt>&lt;h2&gt;, &lt;h3&gt;</dt>
             <dd>A sidebar's heading is an <code>&lt;h2&gt;</code>: the sidebar sits beside the main
-            content, not inside one of its sections. In the sidebar it is 16px, so it stays on one line.
-            A section inside the sidebar is an <code>&lt;h3&gt;</code> with <code>.ds-panel-label</code>,
-            set apart by the label's small capitals rather than by size. A sidebar that belongs to one
-            section of the page starts one level below that section's heading.</dd>
+            content, not inside one of its sections. A section inside the sidebar is an
+            <code>&lt;h3&gt;</code>. Both look like a <a href="typography.html#panel-label">panel
+            label</a>, with no class: a heading at the page's size would wrap in a column this narrow.
+            A sidebar that belongs to one section of the page starts one level below that section's
+            heading.</dd>
           </dl>
         </div>
       </details>
