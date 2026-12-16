@@ -2904,7 +2904,9 @@ html:has(.ds-modal[open]) {
 .ds-alert-content > * + * { margin-block-start: var(--ds-space-tight); }
 .ds-alert-content > .ds-alert-title + * { margin-block-start: 0; }
 .ds-alert-content > * + .ds-btn-group { margin-block-start: var(--ds-space-3); }
-.ds-alert a {
+/* A link in an alert's text takes the alert's color. A link that is a button
+   keeps the button's own look: :where() leaves it out without adding weight. */
+.ds-alert a:where(:not(.ds-btn)) {
   color: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -3393,7 +3395,7 @@ html:has(.ds-modal[open]) {
    and icons follow system text color; pin links to LinkText. Never set
    forced-color-adjust:none. */
 @media (forced-colors: active) {
-  .ds-alert a { color: LinkText; }
+  .ds-alert a:where(:not(.ds-btn)) { color: LinkText; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
