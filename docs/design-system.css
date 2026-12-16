@@ -1765,6 +1765,17 @@ button:not(.is-failed) > svg.ds-copy-failed,
    merge with this margin, so the row adds only the rest. */
 :where(form, section) > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: var(--ds-space-6); }
 .ds-form > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }
+/* A rule above the action row, a bare <hr>, sets the form's own action apart
+   from the fields and from any buttons inside the form. The rule takes the
+   row's 24px above it, and the buttons sit 16px below the rule: nearer the
+   rule than the content is, so the row reads as the end of the form. */
+:where(.ds-page) hr:has(+ :is(.ds-btn-group--end, .ds-btn-group--split)) { margin-block: var(--ds-space-6) var(--ds-space-4); }
+.ds-form > hr:has(+ :is(.ds-btn-group--end, .ds-btn-group--split)) { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }
+hr + .ds-btn-group:is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: 0; }
+/* An option is 8px from the next one, where a field keeps 16px. As the last
+   thing before the action row or its rule, it keeps a field's 16px, so the
+   row is the same 24px below an option as below a field. */
+.ds-form > .ds-check:has(+ hr, + .ds-btn-group--end, + .ds-btn-group--split) { margin-block-end: var(--ds-space-block); }
 
 
 /* ── Icons inside any button ────────────────────────────────────────
@@ -2341,12 +2352,12 @@ select.ds-input:not([multiple]):not([size]) {
 /* The reason under a button group, such as why an action is unavailable, sits
    4px under its buttons. The group and its hints are one block, so the space
    below the block goes after the last hint. Not in a table cell, where the
-   cell's padding is the space. Under an end-aligned group, it sits under the
-   buttons, at the end. */
+   cell's padding is the space. Under a form's action row, either kind, it
+   sits at the end, under the primary action. */
 :where(:not(td)) > .ds-btn-group + .ds-hint:where(:not(:last-child, :has(+ .ds-hint:not([hidden])))),
 :where(:not(td)) > .ds-btn-group + .ds-hint + .ds-hint:where(:not(:last-child)) { margin-block-end: var(--ds-space-block); }
-.ds-btn-group--end + .ds-hint,
-.ds-btn-group--end + .ds-hint + .ds-hint { text-align: end; }
+:is(.ds-btn-group--end, .ds-btn-group--split) + .ds-hint,
+:is(.ds-btn-group--end, .ds-btn-group--split) + .ds-hint + .ds-hint { text-align: end; }
 /* A group's hint and its error go after its question, before the options:
    4px under the legend, and the options keep the legend's usual 8px below the
    last of them. */
