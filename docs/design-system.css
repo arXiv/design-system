@@ -2382,6 +2382,22 @@ select.ds-input:not([multiple]):not([size]) {
 legend.ds-label:has(+ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages)) { margin-block-end: 0; }
 legend ~ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-messages):has(+ .ds-check) { margin-block-end: var(--ds-space-2); }
 
+/* A group with a message of its own: a line down the side of the whole
+   group in the color of the message's tier, as .is-invalid, .is-warning and
+   .is-info put an edge on one field. The three tiers differ in color only.
+   No option is marked, because none of them is the problem, and a line that
+   appears is a cue that does not rely on color (WCAG 1.4.1). With several
+   messages the line takes the worst tier: the warning and error rules come
+   after the first rule, in that order, and each one outranks the one before.
+   The group's own message comes before its options; an option's own message
+   comes after that option and does not mark the group. */
+fieldset.ds-field:has(> :is(.field-error, .field-warning, .field-info, .field-messages):not(.ds-check ~ *)) {
+  border-inline-start: 3px solid var(--ds-info-border);
+  padding-inline-start: var(--ds-space-3);
+}
+fieldset.ds-field:has(> .field-warning:not(.ds-check ~ *), > .field-messages:not(.ds-check ~ *) > .field-warning) { border-inline-start-color: var(--ds-warning-fg); }
+fieldset.ds-field:has(> .field-error:not(.ds-check ~ *), > .field-messages:not(.ds-check ~ *) > .field-error) { border-inline-start-color: var(--ds-error-border); }
+
 /* Rejected state. Specificity, not !important — .ds-input.is-invalid
    already outweighs .ds-input. */
 .ds-input.is-invalid {
