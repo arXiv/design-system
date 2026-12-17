@@ -21,7 +21,7 @@ components:
       - name: "dl > div"
         does: "One pair per `<div>`, `<dt>` label then `<dd>` value. Pairs sit side by side when the card is wide enough for two and stack in one column when it is not; a hairline separates them in both directions."
       - name: "dt, dd"
-        does: "The label is small, condensed and uppercased by CSS: type it in sentence case. The value is in IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors."
+        does: "The label is 12px, condensed and uppercased by CSS, like a panel label: type it in sentence case. The value is 14px IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors."
       - name: ".ds-internal"
         does: "The top edge takes Access Lime. The markup is the public one."
     notes:
@@ -147,7 +147,7 @@ Intended for organizing metadata and other reference information: the facts abou
 
 - `.ds-card.ds-card--data` — On a `<section>` with an `aria-label`, which makes it a named region. A tinted ground (`--ds-tint-warm`) and a 4px top edge in the accent, so it reads as reference rather than content. No padding of its own: the pairs have it.
 - `dl > div` — One pair per `<div>`, `<dt>` label then `<dd>` value. Pairs sit side by side when the card is wide enough for two and stack in one column when it is not; a hairline separates them in both directions.
-- `dt, dd` — The label is small, condensed and uppercased by CSS: type it in sentence case. The value is in IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors.
+- `dt, dd` — The label is 12px, condensed and uppercased by CSS, like a panel label: type it in sentence case. The value is 14px IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors.
 
 **Internal**
 
