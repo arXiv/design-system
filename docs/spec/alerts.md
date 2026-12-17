@@ -38,6 +38,24 @@ components:
         does: "Required inside the control. The icon is `aria-hidden`, so without this span the button announces as “button” and nothing more."
     notes:
       - "Meets accessibility guidelines [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A) and [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) Target Size (Minimum) (Level AA)"
+  - id: work-in-progress
+    title: "Work in progress"
+    group: "Modifiers"
+    summary: "When the reader has to wait for work that takes more than a moment, such as files being processed, an info alert says so, and a spinner takes the icon's place. The words say what is happening and what happens next. The spinner only shows that the work is still going on. When the work ends, the result takes the alert's place: a success or an error."
+    classes:
+      - name: ".ds-spinner"
+        does: "On the inline SVG, which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening."
+      - name: "aria-hidden=\"true\""
+        does: "On the SVG. A screen reader hears the words, never the spinner, so a spinner never stands alone: it always has words beside it."
+      - name: "role=\"status\""
+        does: "On a container that is in the page as it loads. The script puts the alert, or the line of text, into it when the work starts, so a screen reader says it without moving focus, and puts the result into it when the work ends. A page that reloads to show progress needs no role."
+    notes:
+      - "Meets accessibility guidelines [WCAG 2.2 SC 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) Pause, Stop, Hide (Level A) and [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA). A spinner may keep turning only while real work is in progress. Nothing is in progress on this page, so each example stops after five seconds."
+    rules:
+      - "**Only for a wait the reader notices.** Work that ends within about a second shows no spinner: an alert that appears and goes at once is a distraction."
+      - "**Say what happens next.** “This page updates when processing has finished” tells the reader whether to wait, reload or come back later."
+      - "**The spinner goes when the work ends.** The result takes its place: a success alert, or an error alert that says what to do. A spinner that keeps turning after the work has ended, or failed, tells the reader to keep waiting."
+      - "**An alert for the page's main work, a line of text for a small action.** Processing files is what the page is for, so it gets the alert. Saving one setting gets a line of text beside the control."
 rules:
   - "The default position is at the top of the main content area, below the page title."
   - "When possible, place alerts close to the content they refer to. This reduces cognitive load on our users."
@@ -140,6 +158,46 @@ The dismiss control, fully documented on [Buttons](buttons.md#the-close-control)
 - `.is-sr-only` — Required inside the control. The icon is `aria-hidden`, so without this span the button announces as “button” and nothing more.
 
 > Meets accessibility guidelines [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A) and [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) Target Size (Minimum) (Level AA)
+
+## Work in progress  (Modifiers)
+
+When the reader has to wait for work that takes more than a moment, such as files being processed, an info alert says so, and a spinner takes the icon's place. The words say what is happening and what happens next. The spinner only shows that the work is still going on. When the work ends, the result takes the alert's place: a success or an error.
+
+```html
+<div role="status">   <!-- in the page from the start; the script puts the alert into it -->
+  <div class="ds-alert">
+    <svg class="ds-alert-icon ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+    </svg>
+    <div class="ds-alert-content">
+      <p class="ds-alert-title">Processing your files</p>
+      <p>This can take a minute. This page updates when processing has finished.</p>
+    </div>
+  </div>
+</div>
+
+<!-- for a small action, a line of text beside the control that started it -->
+<p role="status">
+  <svg class="ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+  </svg>
+  Saving your changes
+</p>
+```
+
+- `.ds-spinner` — On the inline SVG, which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening.
+- `aria-hidden="true"` — On the SVG. A screen reader hears the words, never the spinner, so a spinner never stands alone: it always has words beside it.
+- `role="status"` — On a container that is in the page as it loads. The script puts the alert, or the line of text, into it when the work starts, so a screen reader says it without moving focus, and puts the result into it when the work ends. A page that reloads to show progress needs no role.
+
+> Meets accessibility guidelines [WCAG 2.2 SC 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) Pause, Stop, Hide (Level A) and [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA). A spinner may keep turning only while real work is in progress. Nothing is in progress on this page, so each example stops after five seconds.
+
+**Rule.** **Only for a wait the reader notices.** Work that ends within about a second shows no spinner: an alert that appears and goes at once is a distraction.
+
+**Rule.** **Say what happens next.** “This page updates when processing has finished” tells the reader whether to wait, reload or come back later.
+
+**Rule.** **The spinner goes when the work ends.** The result takes its place: a success alert, or an error alert that says what to do. A spinner that keeps turning after the work has ended, or failed, tells the reader to keep waiting.
+
+**Rule.** **An alert for the page's main work, a line of text for a small action.** Processing files is what the page is for, so it gets the alert. Saving one setting gets a line of text beside the control.
 
 ## Rules
 

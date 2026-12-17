@@ -2932,6 +2932,18 @@ html:has(.ds-modal[open]) {
 .ds-alert--warning { background: var(--ds-warning-bg); border-color: var(--ds-warning-border); color: var(--ds-warning-fg); }
 .ds-alert--error   { background: var(--ds-error-bg);   border-color: var(--ds-error-border);   color: var(--ds-error-fg); }
 
+/* SPINNER  (.ds-spinner) — alerts.html
+   On an inline SVG: three quarters of a ring, turning once a second while
+   work is in progress. It only shows that the work is still going on. The
+   words beside it say what the work is, and they are what a screen reader
+   hears, so the SVG is aria-hidden. It is on the page only while the work
+   runs (WCAG 2.2.2). With reduced motion the rule near the top of this file
+   stops it and the ring stands still. In an alert it takes the icon's place
+   and the icon's size; in a line of text it is the height of a letter. */
+:where(.ds-spinner) { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; fill: none; stroke: currentColor; }
+.ds-spinner { animation: ds-spin 1s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
 /* HOST Defense — one rule, and the reason it exists
    The HTML paper page is arXiv's own page and a first-class consumer of this
    stylesheet, but it is served inside ar5iv's, which sets `svg { z-index: -1 }`
