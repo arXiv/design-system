@@ -421,8 +421,10 @@ html:has(> body.ds-page) { scrollbar-gutter: stable; }
 
 /* A fieldset groups the controls that answer one question, such as a radio group,
    and its legend asks it. The browser's box goes (GOV.UK's reset); the legend
-   takes .ds-label, like any field's label. */
-:where(.ds-page) fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+   takes .ds-label, like any field's label. Only the side margins are reset: the
+   browser gives a fieldset none above or below, and naming them here would
+   outrank the spacing rules written with :where(), such as the gap after a card. */
+:where(.ds-page) fieldset { min-width: 0; margin-inline: 0; padding: 0; border: 0; }
 :where(.ds-page) legend { padding: 0; }
 
 /* ── Links ───────────────────────────────────────────────────────────
@@ -1345,10 +1347,10 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-card > :last-child  { margin-block-end: 0; }
 /* A card set in running text keeps a paragraph's space below it. The card has
    no outer margin, so the prose after it takes the gap; :where() lets any
-   component's own margin win. An option (.ds-check) after a card takes the
-   same gap: a checkbox that confirms what the card shows has no top margin
-   of its own. */
-:where(.ds-card + p, .ds-card + ul, .ds-card + ol, .ds-card + dl, .ds-card + .ds-check) { margin-top: var(--ds-space-4); }
+   component's own margin win. An option (.ds-check) or a field (.ds-field)
+   after a card takes the same gap: neither has a top margin of its own, so
+   a checkbox that confirms what the card shows touched the card. */
+:where(.ds-card + p, .ds-card + ul, .ds-card + ol, .ds-card + dl, .ds-card + .ds-check, .ds-card + .ds-field) { margin-top: var(--ds-space-4); }
 
 /* A card whose first row is a header bar (.ds-card-bar): the bar holds the
    controls for the set of data in the card, on one line while they fit. A
