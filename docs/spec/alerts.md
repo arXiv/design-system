@@ -68,6 +68,9 @@ rules:
   - "**Focus on action:** Stay focused on what the user needs to do, do not explain what went wrong internally. “Enter a complete email address” is better than “Validation failed”."
   - "**arXiv’s voice:** Plain, jargon-free, contraction-free, and we never blame the user. “The file failed to render” is better than “You uploaded a bad file”."
   - "**One row when possible:** Shorter is better. Alerts should not crowd out the content they are supporting."
+  - "Both can hold a passage that is not a result, a warning or an error. What the reader has to do with it decides which one."
+  - "**Info alert:** One thing worth knowing here, which needs no action. Reading is optional. It is short and has no label. For example: “Looking for the arXiv license? It is part of the Submission Agreement and does not need to be explicitly chosen.”"
+  - "**Note:** Guidance or a requirement for the task, to read before acting. It has a label that says what it is, and it can be longer. See [Notes](messages.md#notes)."
   - "**Choose the role by state.** Put `role=\"status\"` on a success or info alert: it is polite, and a screen reader announces it when idle. Put `role=\"alert\"` on a warning or error alert: it is assertive, and a screen reader announces it immediately. Do not use `role=\"alert\"` for anything that can wait."
   - "**Put the role on a container that is already in the page.** A screen reader announces a change inside a region it already knows; a new element that arrives with its role and its text together is often not announced. Write an empty container with the role where the alert will appear, and put the alert into it when the action is done."
   - "**No role on an alert that is in the page as it loads, or that focus moves to.** A role announces a change, and a screen reader does not reliably announce an alert that was there from the start, such as the warning on an older version of a paper. Put that alert where the reader meets it early, straight after the page heading. An alert that focus moves to, such as a [form's error summary](forms.md#alerts-in-forms), needs no role either: focus already makes it heard."
@@ -221,6 +224,13 @@ We cannot expect a user to scroll up or down to catch a timely message. It eithe
 - **Focus on action:** Stay focused on what the user needs to do, do not explain what went wrong internally. “Enter a complete email address” is better than “Validation failed”.
 - **arXiv’s voice:** Plain, jargon-free, contraction-free, and we never blame the user. “The file failed to render” is better than “You uploaded a bad file”.
 - **One row when possible:** Shorter is better. Alerts should not crowd out the content they are supporting.
+
+### Info alert or note
+
+Both can hold a passage that is not a result, a warning or an error. What the reader has to do with it decides which one.
+
+- **Info alert:** One thing worth knowing here, which needs no action. Reading is optional. It is short and has no label. For example: “Looking for the arXiv license? It is part of the Submission Agreement and does not need to be explicitly chosen.”
+- **Note:** Guidance or a requirement for the task, to read before acting. It has a label that says what it is, and it can be longer. See [Notes](messages.md#notes).
 
 ### Accessibility essentials
 
