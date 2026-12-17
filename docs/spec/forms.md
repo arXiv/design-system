@@ -184,7 +184,7 @@ rules:
   - "What each tier means for the person filling the form in."
   - "**Labels go above the control.** A label-left, field-right layout gives a ragged edge and reads badly on a phone."
   - "**Group related content with spacing**, not by adding more bordered divs. If spacing is insufficient then the form might be calling for subsections or to be broken up into different pages."
-  - "**The action bar is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much."
+  - "**The action row is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much."
   - "**Disabled, not missing.** An action that is unavailable renders disabled, with the reason in a tooltip, or as help text under the actions where there is room (see [Tooltip](#tooltip)). The reader can see it exists and is not left wondering what is happening."
   - "**Every control has a label.** Put a real `<label for>` on every control, pointing at the control's `id`. Hide it with `.is-sr-only` when there is no room for it; do not leave it out."
   - "**Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required=\"true\"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. Never put either word in `aria-label` or `title`."
@@ -620,7 +620,7 @@ What each tier means for the person filling the form in.
 
 - **Labels go above the control.** A label-left, field-right layout gives a ragged edge and reads badly on a phone.
 - **Group related content with spacing**, not by adding more bordered divs. If spacing is insufficient then the form might be calling for subsections or to be broken up into different pages.
-- **The action bar is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much.
+- **The action row is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much.
 - **Disabled, not missing.** An action that is unavailable renders disabled, with the reason in a tooltip, or as help text under the actions where there is room (see [Tooltip](#tooltip)). The reader can see it exists and is not left wondering what is happening.
 
 ### Accessibility essentials

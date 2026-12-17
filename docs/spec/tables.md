@@ -90,7 +90,7 @@ components:
       - name: ".ds-card-bar.ds-card-bar--selection"
         does: "The selection bar above the list, with the count and the actions on the selection, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon."
       - name: ".ds-btn-group.ds-btn-group--end"
-        does: "The last child of an item: the controls for that item only, on the right, as a form's action bar is. Each control's name includes the item's, in an `.is-sr-only` span, because “Remove” alone does not say which."
+        does: "The last child of an item: the controls for that item only, on the right, as a form's action row is. Each control's name includes the item's, in an `.is-sr-only` span, because “Remove” alone does not say which."
   - id: striped-rows
     title: "Striped rows"
     group: "Modifiers"
@@ -377,7 +377,7 @@ The same selection when the set is a list rather than a table, such as a list of
 - `<input type="checkbox">` — The first child of each item, then its `<label class="is-sr-only">`, which names the item: “Select” and the paper's title. The box is 16px like every checkbox, in a column 24px wide, which is its target, and lines up with the item's first line; everything after it sits beside it. No class.
 - `.ds-select-list` — On the `<ol>` or `<ul>`. It sets out the items with their checkboxes and tints a selected item. A list without it is left as it is, even if its items start with a checkbox.
 - `.ds-card-bar.ds-card-bar--selection` — The selection bar above the list, with the count and the actions on the selection, as in [Bulk actions](#bulk-actions). An action on the selection says so: “Remove selected”, with the trash icon.
-- `.ds-btn-group.ds-btn-group--end` — The last child of an item: the controls for that item only, on the right, as a form's action bar is. Each control's name includes the item's, in an `.is-sr-only` span, because “Remove” alone does not say which.
+- `.ds-btn-group.ds-btn-group--end` — The last child of an item: the controls for that item only, on the right, as a form's action row is. Each control's name includes the item's, in an `.is-sr-only` span, because “Remove” alone does not say which.
 
 ## Striped rows  (Modifiers)
 
