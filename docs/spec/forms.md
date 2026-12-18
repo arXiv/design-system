@@ -79,12 +79,14 @@ components:
         does: "Names the hint first, then the message, so a screen reader reads them in the order they appear."
       - name: ".field-error, .field-warning, .field-info"
         does: "The group's own message, after the legend and after the group's hint when there is one, before the options. A line then runs down the side of the whole group, in the color of the message's tier. The three tiers work the same way, and only the color differs. With several messages (`.field-messages`) the line takes the worst tier. No option takes `.is-invalid`, `.is-warning`, `.is-info` or `aria-invalid`: none of them is the problem, and marking the first one says that it is."
+      - name: "role=\"radiogroup\", aria-required=\"true\""
+        does: "On the `<fieldset>` of a required group of radio buttons, and no `required` on the options. Required belongs to the question, not to one answer. With `required` on an option, Chrome reports every option that is not chosen as invalid from the moment the page loads. The legend still names the group. A group that may be left empty takes neither attribute."
       - name: "aria-describedby"
         does: "On the `<fieldset>`, naming the hint first when there is one, then the message, so a screen reader reads them with the question."
       - name: ".is-sr-only"
-        does: "The word “Error:” or “Warning:” at the start of the message. A group cannot take `aria-invalid` as a single control can, so the message says its tier in words. An info message says what changed and needs no prefix."
+        does: "The word “Error:” or “Warning:” at the start of the message. A group of checkboxes cannot take `aria-invalid` as a single control can, so the message of every group says its tier in words. An info message says what changed and needs no prefix."
       - name: "novalidate"
-        does: "On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` on the controls: a screen reader still says the field is required."
+        does: "On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` and `aria-required=\"true\"` on every single control that is required: a screen reader still says so."
     notes:
       - "Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)"
       - "Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) Use of Color (Level A)"
@@ -198,7 +200,7 @@ rules:
   - "**The action row is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much."
   - "**Disabled, not missing.** An action that is unavailable renders disabled, with the reason in a tooltip, or as help text under the actions where there is room (see [Tooltip](#tooltip)). The reader can see it exists and is not left wondering what is happening."
   - "**Every control has a label.** Put a real `<label for>` on every control, pointing at the control's `id`. Hide it with `.is-sr-only` when there is no room for it; do not leave it out."
-  - "**Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required=\"true\"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. Never put either word in `aria-label` or `title`."
+  - "**Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required=\"true\"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. A required group of radio buttons takes `role=\"radiogroup\"` and `aria-required=\"true\"` on its `<fieldset>` instead, and nothing on the options. Never put either word in `aria-label` or `title`."
   - "**Connect every hint and message to its control.** Give each `.ds-hint` and each message an `id`, and list them in the control's `aria-describedby`. Without that a screen reader announces the field and nothing else. A message is in the page, and named there, only while it applies; a hidden message that is still named is read out on a valid field."
   - "**Use `aria-invalid` for errors only.** Set `aria-invalid=\"true\"` on a control in the error tier and remove it when the error clears. A warning is not invalid, and an info message is not a problem at all."
   - "**Say the tier in words.** Color and a border are never the only signal (WCAG 1.4.1). The message says what is wrong or what changed, or includes a visually hidden “Error:” or “Warning:” prefix."
@@ -378,10 +380,10 @@ Fields can be in three possible states: normal, validated, or disabled. Validati
 
 ```html
 <form class="ds-form" action="…" method="post" novalidate>
-  <fieldset class="ds-field ds-field--full" aria-describedby="license-m">
+  <fieldset class="ds-field ds-field--full" role="radiogroup" aria-required="true" aria-describedby="license-m">
     <legend class="ds-label">License</legend>
     <p class="field-error" id="license-m"><span class="is-sr-only">Error: </span>Choose a license, or choose not to add one.</p>
-    <label class="ds-check"><input type="radio" name="license" id="license-1" value="cc-by" required><span>CC BY 4.0</span></label>
+    <label class="ds-check"><input type="radio" name="license" id="license-1" value="cc-by"><span>CC BY 4.0</span></label>
     <label class="ds-check"><input type="radio" name="license" value="cc-by-sa"><span>CC BY-SA 4.0</span></label>
     <label class="ds-check"><input type="radio" name="license" value="none"><span>No additional license</span></label>
   </fieldset>
@@ -392,9 +394,10 @@ Fields can be in three possible states: normal, validated, or disabled. Validati
 ```
 
 - `.field-error, .field-warning, .field-info` — The group's own message, after the legend and after the group's hint when there is one, before the options. A line then runs down the side of the whole group, in the color of the message's tier. The three tiers work the same way, and only the color differs. With several messages (`.field-messages`) the line takes the worst tier. No option takes `.is-invalid`, `.is-warning`, `.is-info` or `aria-invalid`: none of them is the problem, and marking the first one says that it is.
+- `role="radiogroup", aria-required="true"` — On the `<fieldset>` of a required group of radio buttons, and no `required` on the options. Required belongs to the question, not to one answer. With `required` on an option, Chrome reports every option that is not chosen as invalid from the moment the page loads. The legend still names the group. A group that may be left empty takes neither attribute.
 - `aria-describedby` — On the `<fieldset>`, naming the hint first when there is one, then the message, so a screen reader reads them with the question.
-- `.is-sr-only` — The word “Error:” or “Warning:” at the start of the message. A group cannot take `aria-invalid` as a single control can, so the message says its tier in words. An info message says what changed and needs no prefix.
-- `novalidate` — On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` on the controls: a screen reader still says the field is required.
+- `.is-sr-only` — The word “Error:” or “Warning:” at the start of the message. A group of checkboxes cannot take `aria-invalid` as a single control can, so the message of every group says its tier in words. An info message says what changed and needs no prefix.
+- `novalidate` — On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` and `aria-required="true"` on every single control that is required: a screen reader still says so.
 
 > Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)
 
@@ -667,7 +670,7 @@ What each tier means for the person filling the form in.
 ### Accessibility essentials
 
 - **Every control has a label.** Put a real `<label for>` on every control, pointing at the control's `id`. Hide it with `.is-sr-only` when there is no room for it; do not leave it out.
-- **Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required="true"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. Never put either word in `aria-label` or `title`.
+- **Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required="true"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. A required group of radio buttons takes `role="radiogroup"` and `aria-required="true"` on its `<fieldset>` instead, and nothing on the options. Never put either word in `aria-label` or `title`.
 - **Connect every hint and message to its control.** Give each `.ds-hint` and each message an `id`, and list them in the control's `aria-describedby`. Without that a screen reader announces the field and nothing else. A message is in the page, and named there, only while it applies; a hidden message that is still named is read out on a valid field.
 - **Use `aria-invalid` for errors only.** Set `aria-invalid="true"` on a control in the error tier and remove it when the error clears. A warning is not invalid, and an info message is not a problem at all.
 - **Say the tier in words.** Color and a border are never the only signal (WCAG 1.4.1). The message says what is wrong or what changed, or includes a visually hidden “Error:” or “Warning:” prefix.

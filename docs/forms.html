@@ -546,10 +546,10 @@
       <div class="form-states">
         <div class="form-state">
           <span class="state-label">A group of options · error</span>
-          <fieldset class="ds-field ds-field--full" aria-describedby="ge-m">
+          <fieldset class="ds-field ds-field--full" role="radiogroup" aria-required="true" aria-describedby="ge-m">
             <legend class="ds-label">License</legend>
             <p class="field-error" id="ge-m"><span class="is-sr-only">Error: </span>Choose a license, or choose not to add one.</p>
-            <label class="ds-check"><input type="radio" name="ge-license" id="ge-1" value="cc-by" required><span>CC BY 4.0</span></label>
+            <label class="ds-check"><input type="radio" name="ge-license" id="ge-1" value="cc-by"><span>CC BY 4.0</span></label>
             <label class="ds-check"><input type="radio" name="ge-license" value="cc-by-sa"><span>CC BY-SA 4.0</span></label>
             <label class="ds-check"><input type="radio" name="ge-license" value="none"><span>No additional license</span></label>
           </fieldset>
@@ -578,10 +578,10 @@
       <details class="ds-acc"><summary>Relevant code</summary>
         <div class="ds-acc-body">
 <pre><code>&lt;form class="ds-form" action="…" method="post" novalidate&gt;
-  &lt;fieldset class="ds-field ds-field--full" aria-describedby="license-m"&gt;
+  &lt;fieldset class="ds-field ds-field--full" role="radiogroup" aria-required="true" aria-describedby="license-m"&gt;
     &lt;legend class="ds-label"&gt;License&lt;/legend&gt;
     &lt;p class="field-error" id="license-m"&gt;&lt;span class="is-sr-only"&gt;Error: &lt;/span&gt;Choose a license, or choose not to add one.&lt;/p&gt;
-    &lt;label class="ds-check"&gt;&lt;input type="radio" name="license" id="license-1" value="cc-by" required&gt;&lt;span&gt;CC BY 4.0&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="ds-check"&gt;&lt;input type="radio" name="license" id="license-1" value="cc-by"&gt;&lt;span&gt;CC BY 4.0&lt;/span&gt;&lt;/label&gt;
     &lt;label class="ds-check"&gt;&lt;input type="radio" name="license" value="cc-by-sa"&gt;&lt;span&gt;CC BY-SA 4.0&lt;/span&gt;&lt;/label&gt;
     &lt;label class="ds-check"&gt;&lt;input type="radio" name="license" value="none"&gt;&lt;span&gt;No additional license&lt;/span&gt;&lt;/label&gt;
   &lt;/fieldset&gt;
@@ -598,19 +598,26 @@
             tier. No option takes <code>.is-invalid</code>, <code>.is-warning</code>,
             <code>.is-info</code> or <code>aria-invalid</code>: none of them is the problem, and
             marking the first one says that it is.</dd>
+            <dt>role="radiogroup", aria-required="true"</dt>
+            <dd>On the <code>&lt;fieldset&gt;</code> of a required group of radio buttons, and no
+            <code>required</code> on the options. Required belongs to the question, not to one
+            answer. With <code>required</code> on an option, Chrome reports every option that
+            is not chosen as invalid from the moment the page loads. The legend still names the
+            group. A group that may be left empty takes neither attribute.</dd>
             <dt>aria-describedby</dt>
             <dd>On the <code>&lt;fieldset&gt;</code>, naming the hint first when there is one, then
             the message, so a screen reader reads them with the question.</dd>
             <dt>.is-sr-only</dt>
-            <dd>The word “Error:” or “Warning:” at the start of the message. A group cannot take
-            <code>aria-invalid</code> as a single control can, so the message says its tier in
-            words. An info message says what changed and needs no prefix.</dd>
+            <dd>The word “Error:” or “Warning:” at the start of the message. A group of checkboxes
+            cannot take <code>aria-invalid</code> as a single control can, so the message of every
+            group says its tier in words. An info message says what changed and needs no prefix.</dd>
             <dt>novalidate</dt>
             <dd>On the <code>&lt;form&gt;</code>. The browser's own check stops at the first
             problem and puts its bubble on one control. On a group that is the first option, which
             then looks like the problem. The page shows every problem itself, in the
-            <a href="#alerts-in-forms">summary</a> and at each field. Keep <code>required</code> on
-            the controls: a screen reader still says the field is required.</dd>
+            <a href="#alerts-in-forms">summary</a> and at each field. Keep <code>required</code>
+            and <code>aria-required="true"</code> on every single control that is required: a
+            screen reader still says so.</dd>
           </dl>
         </div>
       </details>
@@ -1188,8 +1195,10 @@
       <li><strong>Mark the optional fields, not the required ones.</strong> Put
       <code>(optional)</code> inside the visible label of an optional field. Put
       <code>required</code> and <code>aria-required="true"</code> on every required control: required
-      fields have no visual marker, so this pair is the only signal a screen reader gets. Never put
-      either word in <code>aria-label</code> or <code>title</code>.</li>
+      fields have no visual marker, so this pair is the only signal a screen reader gets. A required
+      group of radio buttons takes <code>role="radiogroup"</code> and
+      <code>aria-required="true"</code> on its <code>&lt;fieldset&gt;</code> instead, and nothing on
+      the options. Never put either word in <code>aria-label</code> or <code>title</code>.</li>
       <li><strong>Connect every hint and message to its control.</strong> Give each
       <code>.ds-hint</code> and each message an <code>id</code>, and list them in the control's
       <code>aria-describedby</code>. Without that a screen reader announces the field and nothing
