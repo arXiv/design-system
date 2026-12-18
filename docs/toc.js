@@ -11,6 +11,8 @@
  * and when a link is followed; it names the section the reader is in on the
  * control itself; and on a bar with .ds-toc-bar it marks the bar .is-stuck
  * once it has reached the top of the viewport.
+ * Closing is for every .ds-toc on the page. The rest is for the first one: a
+ * page has one table of contents.
  */
 (function () {
   // The words of a heading or link as shown: MathML's TeX annotation is never
@@ -45,21 +47,26 @@
   var bar = toc.closest('.ds-toc-bar');
   var PREFIX = text ? (text.querySelector('.ds-toc-prefix') || text).textContent.replace(/\s*·\s*$/, '') : 'Contents';
 
-  function close(refocus) {
-    if (!toc.open) return;
-    toc.open = false;
-    if (refocus) trigger.focus();
+  // Closing, for every control on the page: a second one, such as an example
+  // in these docs, closes the same way as the page's own.
+  var all = Array.prototype.slice.call(document.querySelectorAll('.ds-toc'));
+  function close(t, refocus) {
+    if (!t.open) return;
+    t.open = false;
+    if (refocus) t.querySelector('.ds-toc-trigger').focus();
   }
   document.addEventListener('click', function (e) {
-    if (!toc.contains(e.target)) close(false);
+    all.forEach(function (t) { if (!t.contains(e.target)) close(t, false); });
   });
   document.addEventListener('keydown', function (e) {
     // Focus goes back to the control only if it was inside the list we are
     // closing; otherwise Escape anywhere on the page would steal it.
-    if (e.key === 'Escape') close(toc.contains(document.activeElement));
+    if (e.key === 'Escape') all.forEach(function (t) { close(t, t.contains(document.activeElement)); });
   });
-  links.forEach(function (a) {
-    a.addEventListener('click', function () { close(false); });
+  all.forEach(function (t) {
+    Array.prototype.forEach.call(t.querySelectorAll('.ds-toc-menu a'), function (a) {
+      a.addEventListener('click', function () { close(t, false); });
+    });
   });
 
   // The sections are whatever the list links to, in the order it lists them.

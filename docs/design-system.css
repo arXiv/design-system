@@ -92,6 +92,8 @@
   --ds-chrome:            var(--ds-repository-brown);  /* header bar, skip link */
   --ds-scrim:             rgba(28, 26, 23, 0.55);      /* modal backdrop; Repository Brown
                                                           at 55%, warm rather than black */
+  --ds-scroll-shadow:     rgba(0, 0, 0, 0.16);         /* at the edge of a scrolling box,
+                                                          while text is hidden past it */
 
   --ds-border:            var(--ds-grey-25);                     /* decorative hairline, 1.42:1 —
                                                           never the sole edge of a control */
@@ -444,6 +446,41 @@ html:has(> body.ds-page) { scrollbar-gutter: stable; }
 /* One size for every checkbox and radio. Where it has no visible label to lend
    it a target, such as in a table row, its cell or column gives it 24px. */
 :where(.ds-page) input:is([type="checkbox"], [type="radio"]) { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ds-link); }
+/* An unavailable checkbox or radio. A browser grays the box only for disabled,
+   each in its own way, and leaves aria-disabled looking ready to tick. So the
+   design system draws this one state itself: disabled and aria-disabled look
+   the same, as on a button. The box takes the disabled button's wash and a
+   gray edge, and a ticked one keeps its mark in gray. Explicit colors, never
+   opacity. aria-disabled does not stop a click: the page's script has to.
+   A switch draws its own track. forms.html */
+:where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):not([role="switch"]) {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  border: 1px solid var(--ds-text-disabled);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ds-text) 8%, transparent);
+  cursor: not-allowed;
+}
+:where(.ds-page) input[type="radio"]:is(:disabled, [aria-disabled="true"]):not([role="switch"]) { border-radius: 50%; }
+:where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate):not([role="switch"]) { background: var(--ds-text-disabled); }
+:where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate):not([role="switch"])::before { content: ""; }
+:where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):checked::before {
+  width: 0.25rem;
+  height: 0.5rem;
+  margin-top: -0.125rem;
+  border: solid var(--ds-surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+:where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):indeterminate::before { width: 0.5rem; height: 2px; background: var(--ds-surface); }
+:where(.ds-page) input[type="radio"]:is(:disabled, [aria-disabled="true"]):checked::before { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ds-text-disabled); }
+@media (forced-colors: active) {
+  :where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):not([role="switch"]),
+  :where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"])::before { border-color: GrayText; }
+  :where(.ds-page) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]):indeterminate::before,
+  :where(.ds-page) input[type="radio"]:is(:disabled, [aria-disabled="true"]):checked::before { background: GrayText; }
+}
 /* A list in which every item is a link: no underline at rest, since no ordinary text sits beside it. */
 .ds-link-list a { text-decoration: none; }
 .ds-link-list a:hover { text-decoration: underline; }
@@ -594,8 +631,15 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* ── Panel label (.ds-panel-label) — typography.html
    Condensed caps. Never set it on something interactive: at this size and
-   letter spacing it reads as a heading, not a control. */
-.ds-panel-label {
+   letter spacing it reads as a heading, not a control. A sidebar's own
+   heading takes the same treatment with no class (layouts.html): an h2 or h3
+   that is a child of the sidebar, or of a section of it. A section that is
+   itself a component, with a .ds- class, is left out, and the rule goes no
+   deeper, so a card, a scrolling box or a paper's part placed in a sidebar
+   keeps its own headings. */
+.ds-panel-label,
+:where(.ds-sidebar) > :is(h2, h3),
+:where(.ds-sidebar) > :where(:not([class^="ds-"], [class*=" ds-"])) > :is(h2, h3) {
   font-family: var(--ds-font-condensed);
   font-size: 0.75rem;
   font-weight: 600;
@@ -912,8 +956,6 @@ button:not(.is-failed) > svg.ds-copy-failed,
   flex-shrink: 0;
 }
 .ds-btn-icon svg {
-  width: 1.15em;
-  height: 1.15em;
   stroke: currentColor;
   fill: none;
   pointer-events: none;  /* clicks land on the button, never on a path */
@@ -1310,16 +1352,64 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-card > :last-child  { margin-block-end: 0; }
 /* A card set in running text keeps a paragraph's space below it. The card has
    no outer margin, so the prose after it takes the gap; :where() lets any
-   component's own margin win. */
-:where(.ds-card + p, .ds-card + ul, .ds-card + ol, .ds-card + dl) { margin-top: var(--ds-space-4); }
+   component's own margin win. An option (.ds-check) after a card takes the
+   same gap: a checkbox that confirms what the card shows has no top margin
+   of its own. */
+:where(.ds-card + p, .ds-card + ul, .ds-card + ol, .ds-card + dl, .ds-card + .ds-check) { margin-top: var(--ds-space-4); }
 
 /* A card whose first row is a header bar (.ds-card-bar): the bar holds the
    controls for the set of data in the card, on one line while they fit. A
    table directly inside the card has no border of its own. */
 .ds-card:has(> .ds-card-bar) { padding: 0; overflow: hidden; }
-.ds-card:has(> .ds-card-bar) > :not(.ds-card-bar, .ds-table-scroll, .ds-table) { margin: var(--ds-card-padding); }
+.ds-card:has(> .ds-card-bar) > :not(.ds-card-bar, .ds-table-scroll, .ds-table, .ds-scroll-box) { margin: var(--ds-card-padding); }
 .ds-card:has(> .ds-card-bar) > .ds-table,
 .ds-card:has(> .ds-card-bar) > .ds-table-scroll > .ds-table { margin-bottom: 0; }
+
+/* SCROLLING BOX  (.ds-scroll-box) — layouts.html
+   Long text that scrolls inside the page, so what comes after it stays near:
+   an agreement above the checkbox that accepts it, a log under its result.
+   A tinted ground and a border set it apart from the page's own text, and
+   its text is one step smaller. A soft shadow shows at the top or bottom
+   edge only while text is hidden past that edge: the two cover layers move
+   with the text and hide the shadow at each end. The shadow's color is a
+   token, --ds-scroll-shadow, stronger in dark mode. Forced colors mode
+   draws no gradient, so there the shadow is absent, and the text cut off at
+   the edge and the link to the full text are what say there is more. The
+   ground is mixed onto the surface, not left see-through, because the
+   covers have to be solid.
+   The box needs role="region", a name and tabindex="0" in the markup. */
+.ds-scroll-box {
+  --ds-scroll-box-bg: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface));
+  max-block-size: 20rem;
+  overflow-y: auto;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background:
+    linear-gradient(var(--ds-scroll-box-bg) 40%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--ds-scroll-box-bg) 60%) bottom / 100% 2rem no-repeat local,
+    linear-gradient(var(--ds-scroll-shadow), transparent) top / 100% 0.625rem no-repeat scroll,
+    linear-gradient(transparent, var(--ds-scroll-shadow)) bottom / 100% 0.625rem no-repeat scroll,
+    var(--ds-scroll-box-bg);
+  margin: 0 0 var(--ds-space-4);
+}
+/* The focus ring is drawn inside the box's own edge. A box often fills a
+   container that clips what leaves it, such as a card with a header bar, and
+   a ring outside the box is cut off there (WCAG 2.4.7). */
+.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
+.ds-scroll-box > :first-child { margin-block-start: 0; }
+.ds-scroll-box > :last-child { margin-block-end: 0; }
+.ds-scroll-box :is(h2, h3, h4) { font-size: 1rem; }
+/* The monospace variant, for machine text such as a log, or for a fixed
+   document shown for reference. Headings set their own face, so they are
+   named. A <pre> inside takes the box's ground and wraps: nothing in the box
+   scrolls sideways. */
+.ds-scroll-box--mono,
+.ds-scroll-box--mono :is(h2, h3, h4) { font-family: var(--ds-font-mono); }
+.ds-scroll-box pre { margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+/* Under a header bar the card is the frame, so the box has none of its own. */
+.ds-card:has(> .ds-card-bar) > .ds-scroll-box { margin: 0; border: 0; border-radius: 0; }
 .ds-card-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1663,6 +1753,13 @@ button:not(.is-failed) > svg.ds-copy-failed,
 }
 .ds-btn-text:is(:disabled, [aria-disabled="true"]),
 .ds-btn-text:is(:disabled, [aria-disabled="true"]):is(:hover, :active) { background: none; color: var(--ds-btn-text-fg-disabled); }
+/* In forced colors the browser draws a disabled button in GrayText and knows
+   nothing of aria-disabled, so the two would differ: say it here, for hover
+   and press as well, where a button's own colors would come back. */
+@media (forced-colors: active) {
+  .ds-btn[aria-disabled="true"],
+  .ds-btn[aria-disabled="true"]:is(:hover, :active) { color: GrayText; border-color: GrayText; }
+}
 
 /* Stacked rather than side by side — same relationship, other axis. */
 .ds-btn-group--stack {
@@ -1689,6 +1786,17 @@ button:not(.is-failed) > svg.ds-copy-failed,
    merge with this margin, so the row adds only the rest. */
 :where(form, section) > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: var(--ds-space-6); }
 .ds-form > :where(:not(input[type="hidden"], [hidden])) ~ :is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }
+/* A rule above the action row, a bare <hr>, sets the form's own action apart
+   from the fields and from any buttons inside the form. The rule takes the
+   row's 24px above it, and the buttons sit 16px below the rule: nearer the
+   rule than the content is, so the row reads as the end of the form. */
+:where(.ds-page) hr:has(+ :is(.ds-btn-group--end, .ds-btn-group--split)) { margin-block: var(--ds-space-6) var(--ds-space-4); }
+.ds-form > hr:has(+ :is(.ds-btn-group--end, .ds-btn-group--split)) { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }
+hr + .ds-btn-group:is(.ds-btn-group--end, .ds-btn-group--split) { margin-block-start: 0; }
+/* An option is 8px from the next one, where a field keeps 16px. As the last
+   thing before the action row or its rule, it keeps a field's 16px, so the
+   row is the same 24px below an option as below a field. */
+.ds-form > .ds-check:has(+ hr, + .ds-btn-group--end, + .ds-btn-group--split) { margin-block-end: var(--ds-space-block); }
 
 
 /* ── Icons inside any button ────────────────────────────────────────
@@ -1702,6 +1810,12 @@ button:not(.is-failed) > svg.ds-copy-failed,
   flex: none;
   stroke-width: 2.5;   /* at text size a 2 stroke draws about 1px */
 }
+/* An icon that is the whole button is larger: 1.15em, 16px, as the close
+   button's is. Its margin takes the difference back, so the button is exactly
+   the size it is around a 1em icon, at every padding. It comes after the rule
+   above, which has the same weight, so that this size is the one that
+   applies. */
+.ds-btn-icon svg { width: 1.15em; height: 1.15em; margin: -0.075em; }
 
 
 /* TAGS  (.ds-tag) — tags.html
@@ -2265,12 +2379,12 @@ select.ds-input:not([multiple]):not([size]) {
 /* The reason under a button group, such as why an action is unavailable, sits
    4px under its buttons. The group and its hints are one block, so the space
    below the block goes after the last hint. Not in a table cell, where the
-   cell's padding is the space. Under an end-aligned group, it sits under the
-   buttons, at the end. */
+   cell's padding is the space. Under a form's action row, either kind, it
+   sits at the end, under the primary action. */
 :where(:not(td)) > .ds-btn-group + .ds-hint:where(:not(:last-child, :has(+ .ds-hint:not([hidden])))),
 :where(:not(td)) > .ds-btn-group + .ds-hint + .ds-hint:where(:not(:last-child)) { margin-block-end: var(--ds-space-block); }
-.ds-btn-group--end + .ds-hint,
-.ds-btn-group--end + .ds-hint + .ds-hint { text-align: end; }
+:is(.ds-btn-group--end, .ds-btn-group--split) + .ds-hint,
+:is(.ds-btn-group--end, .ds-btn-group--split) + .ds-hint + .ds-hint { text-align: end; }
 /* A group's hint and its error go after its question, before the options:
    4px under the legend, and the options keep the legend's usual 8px below the
    last of them. */
@@ -2363,8 +2477,8 @@ legend ~ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-message
    under an option is the same distance from its text, one line or two. */
 .ds-check { padding-block: max(0px, (24px - 1lh) / 2); }
 .ds-check input { margin-top: 2px; flex: none; }
-.ds-check input:disabled { cursor: not-allowed; }
-.ds-check input:disabled + span { color: var(--ds-text-disabled); }
+.ds-check:has(input:is(:disabled, [aria-disabled="true"])) { cursor: not-allowed; }
+.ds-check input:is(:disabled, [aria-disabled="true"]) + span { color: var(--ds-text-disabled); }
 /* An option's own hint, and its messages, go right after the option and line
    up with its text, not its box: the box is 1rem and the gap beside it 0.5em
    of the option's 14px. The option's spare height is the 4px above them. The
@@ -2808,7 +2922,9 @@ html:has(.ds-modal[open]) {
 .ds-alert-content > * + * { margin-block-start: var(--ds-space-tight); }
 .ds-alert-content > .ds-alert-title + * { margin-block-start: 0; }
 .ds-alert-content > * + .ds-btn-group { margin-block-start: var(--ds-space-3); }
-.ds-alert a {
+/* A link in an alert's text takes the alert's color. A link that is a button
+   keeps the button's own look: :where() leaves it out without adding weight. */
+.ds-alert a:where(:not(.ds-btn)) {
   color: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -2921,6 +3037,30 @@ html:has(.ds-modal[open]) {
   --ds-note-mark: var(--ds-note-mark-internal);
 }
 
+/* REORDERABLE LIST  (.ds-reorder-list) — forms.html
+   A short list whose items and order the reader sets. One row per item: the
+   control, then Move up, Move down and Remove as text-only icon buttons, with
+   nothing set on the buttons here. They are 8px apart, as buttons are in a
+   group, which leaves room for a focus ring between them.
+   Buttons and not dragging, so the order can be set with a keyboard or with
+   one finger (WCAG 2.2 SC 2.5.7). A button that cannot act stays in place,
+   unavailable. Rows are 8px apart, and the button that adds a row is 8px
+   under the list. reorder-list.js makes the changes in the page.
+   Where the list is under 320px wide, the control takes the whole row and
+   its buttons sit under it, at the end, so the control keeps a readable
+   width in a narrow column or on a small phone. The row is a wrapping flex
+   row, and the control's basis does the switching: (20rem - 100%) * 999 is
+   far below zero in a row wider than 20rem, where it counts as no basis and
+   the control fills the space beside the buttons, and far above the row's
+   width in a narrower one, where the control takes a line of its own. The
+   same sum gives stacked rows 16px between them, so each row's buttons stay
+   with its control. Not a container query: in Chrome the buttons inside a
+   query container are drawn unstyled for a moment as the page loads. */
+.ds-reorder-list { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-2) 0; padding: 0; list-style: none; }
+.ds-reorder-list > li { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: var(--ds-space-tight); margin: 0; }
+.ds-reorder-list > li:not(:last-child) { margin-block-end: clamp(0px, (20rem - 100%) * 999, var(--ds-space-2)); }
+.ds-reorder-list > li > :not(.ds-btn, .is-sr-only) { flex: 1 1 calc((20rem - 100%) * 999); min-width: 0; }
+
 /* SEGMENTED CONTROL  (.ds-seg) — forms.html
    An exclusive choice rendered as adjacent buttons, for a decision where
    every option should stay visible. Two to four options; past that it is a
@@ -3017,6 +3157,8 @@ html:has(.ds-modal[open]) {
     --ds-chrome:            #262119;                     /* lifted off the canvas so the
                                                             bar still reads as a bar */
     --ds-scrim:             rgba(10, 9, 8, 0.72);        /* denser: the page beneath is
+                                                            already dark */
+    --ds-scroll-shadow:     rgba(0, 0, 0, 0.5);          /* stronger: the box's ground is
                                                             already dark */
     --ds-accent-strong:     #6ba8da;                     /* headings, 6.8:1 */
     --ds-accent-wash:       #22344a;
@@ -3133,6 +3275,8 @@ html:has(.ds-modal[open]) {
     --ds-chrome:            #262119;                     /* lifted off the canvas so the
                                                             bar still reads as a bar */
     --ds-scrim:             rgba(10, 9, 8, 0.72);        /* denser: the page beneath is
+                                                            already dark */
+    --ds-scroll-shadow:     rgba(0, 0, 0, 0.5);          /* stronger: the box's ground is
                                                             already dark */
     --ds-accent-strong:     #6ba8da;                     /* headings, 6.8:1 */
     --ds-accent-wash:       #22344a;
@@ -3273,7 +3417,7 @@ html:has(.ds-modal[open]) {
    and icons follow system text color; pin links to LinkText. Never set
    forced-color-adjust:none. */
 @media (forced-colors: active) {
-  .ds-alert a { color: LinkText; }
+  .ds-alert a:where(:not(.ds-btn)) { color: LinkText; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -3385,22 +3529,34 @@ html:has(.ds-modal[open]) {
   padding: var(--ds-space-2);
   border: 1px solid var(--ds-border);
   border-radius: 8px;
+  /* The sidebar supports the page, so its text reads a step quieter than the
+     main content in three ways: smaller, in the Condensed face, and in the
+     muted color. A link or a component inside it keeps its own color. */
+  font-family: var(--ds-font-condensed);
   font-size: 0.8125rem;
+  color: var(--ds-text-muted);
 }
 .ds-sidebar > * { margin: 0; }
 .ds-sidebar > * + * { padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-border); }
 .ds-sidebar > * > :first-child { margin-block-start: 0; }
 .ds-sidebar > * > :last-child { margin-block-end: 0; }
-/* The sidebar's heading, an h2, at the sidebar's size: the page's own h2, at
-   24px beside 13px text, wraps onto two lines in a column this narrow. A
-   section inside it is an h3 with .ds-panel-label, which sets it apart by
-   its treatment, where a size 4px smaller would be smaller than the text. */
-:where(.ds-sidebar) h2 { font-size: 1rem; }
+/* Text in the sidebar is smaller than the page's, so the space between its
+   paragraphs, lists and list items is smaller too: 8px where the page has
+   16px, and 4px between list items where the page has 8px. */
+:where(.ds-sidebar) :where(p, ul, ol, dl) { margin-bottom: var(--ds-space-2); }
+:where(.ds-sidebar li:not(:last-child)) { margin-bottom: var(--ds-space-1); }
+/* The sidebar's own headings, h2 and h3, are panel labels: the rule is with
+   .ds-panel-label. The page's own h2, at 24px beside 13px text, wraps onto
+   two lines in a column this narrow, and the label sets a heading apart by
+   its treatment, where a smaller size would be smaller than the text. */
 
 /* An accordion in the sidebar: the same ruled accordion, a step smaller to
    match the sidebar's text, with single-column internals for the narrow
    measure. The sidebar's frame closes the first and the last one. */
 .ds-sidebar .ds-acc { margin: 0; }
+/* After another block, the accordion's own top rule is the line between the
+   two, so the sidebar's divider is left out: one line, not two. */
+.ds-sidebar > * + :is(.ds-acc, .ds-acc-stack) { padding-top: 0; border-top: 0; }
 .ds-sidebar > .ds-acc:first-child,
 .ds-sidebar > .ds-acc-stack:first-child > .ds-acc:first-child { border-top: 0; }
 .ds-sidebar .ds-acc:last-child { border-bottom: 0; }

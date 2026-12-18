@@ -78,7 +78,7 @@ components:
     rules:
       - "**Write the list.** Write the `<ol>` in the page, with one link for every `h2` and `h3` that has an `id`, so the list works with JavaScript off. `toc.js` fills an empty list when the page loads, as a fallback. These docs write theirs with `verification/gen-anchors.py`, which fills the `<ol>` from the page’s section headings; `--check` fails when the two disagree."
       - "**It opens without JavaScript.** `toc.js` adds closing on Escape, closing on a click outside, and the name of the current section on the control."
-      - "**One per page.** `toc.js` drives the first `.ds-toc` it finds, which on this page is the bar at the top; the control in the card above comes later in the document, so it opens and closes on its own and nothing else."
+      - "**One per page.** `toc.js` names the current section on the first `.ds-toc` it finds, which on this page is the bar at the top. The control in the card above comes later in the document: it closes the same way, and its label does not change."
       - "**The contents list repeats the page's headings exactly**, in the same words and the same order. On a paper, the list is the author's headings; see [Papers](papers.md#paper-toc-bar-rules)."
   - id: internal
     title: "Internal"
@@ -241,7 +241,7 @@ Need in-page navigation? The TOC bar is a row that holds a single disclosure con
 
 **Rule.** **It opens without JavaScript.** `toc.js` adds closing on Escape, closing on a click outside, and the name of the current section on the control.
 
-**Rule.** **One per page.** `toc.js` drives the first `.ds-toc` it finds, which on this page is the bar at the top; the control in the card above comes later in the document, so it opens and closes on its own and nothing else.
+**Rule.** **One per page.** `toc.js` names the current section on the first `.ds-toc` it finds, which on this page is the bar at the top. The control in the card above comes later in the document: it closes the same way, and its label does not change.
 
 **Rule.** **The contents list repeats the page's headings exactly**, in the same words and the same order. On a paper, the list is the author's headings; see [Papers](papers.md#paper-toc-bar-rules).
 

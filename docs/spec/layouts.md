@@ -14,13 +14,13 @@ components:
     summary: "A sidebar sits to the right of the main column and contains supplementary content. If the content is secondary, distinct from the main content, and it is important that it not be pushed far down the page, then a sidebar is appropriate."
     classes:
       - name: ".ds-sidebar"
-        does: "On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its text is 13px. Nothing in it is sticky."
+        does: "On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its own text is 13px, in IBM Plex Sans Condensed and the muted color, so it reads a step quieter than the main content. A link or a component inside it keeps its own color. Nothing in it is sticky."
       - name: "<aside>"
         does: "The sidebar comes after the main content in the markup. When the two no longer fit side by side, the sidebar wraps below the content at full width, 24px below it (`--ds-space-6`), and a screen reader meets the article first."
       - name: ".ds-acc"
         does: "An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class."
-      - name: "<h2>, <h3 class=\"ds-panel-label\">"
-        does: "A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. In the sidebar it is 16px, so it stays on one line. A section inside the sidebar is an `<h3>` with `.ds-panel-label`, set apart by the label's small capitals rather than by size. A sidebar that belongs to one section of the page starts one level below that section's heading."
+      - name: "<h2>, <h3>"
+        does: "A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class, when the heading is a child of the sidebar or of a section of it: a heading at the page's size would wrap in a column this narrow. A component placed in a sidebar, such as a card, keeps its own headings. A heading deeper inside a component that is to look like a panel label takes `.ds-panel-label`, as the Cite label of a [paper](papers.md) does. A sidebar that belongs to one section of the page starts one level below that section's heading."
     notes:
       - "Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)"
     rules:
@@ -43,6 +43,18 @@ components:
       - "**No JavaScript required.** Even the info links use a native disclosure."
       - "**The marginalia appear at 1314px width.** The page width plus a note and its gaps on each side. Below that width, marginal notes are hidden behind an info icon."
       - "**A note should never contain required information.** A reader on a narrow screen may never open or see it, so annotations must contain only optional content."
+  - id: scrolling-box
+    title: "Scrolling box"
+    summary: "Long text that scrolls inside its own container. A tinted ground, a border and smaller text set it apart from the page’s own text. A [monospace font variant](#monospace-scrolling-box) is available."
+    classes:
+      - name: ".ds-scroll-box"
+        does: "The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page. A soft shadow at the top or bottom edge shows while text is hidden past that edge. The shadow is one signal among several: forced colors mode does not draw it, and there the text cut off at the edge and the link to the full text say that there is more."
+      - name: "role=\"region\", aria-labelledby, tabindex=\"0\""
+        does: "Required. The tab stop lets a keyboard user scroll the box, and the name says what it holds. Point `aria-labelledby` at the title in the header bar; with no title, use `aria-label`."
+      - name: ".ds-card-bar"
+        does: "A [header bar](cards.md#cards-with-a-header-bar) names the box and stays in view while the text scrolls. The card is then the frame, and the box has no border of its own. A box with no bar keeps its own border."
+      - name: "<a target=\"_blank\">"
+        does: "The link to the full text, at the end of the bar. It opens the same text on a page of its own, because a box inside a page is hard for some readers to scroll. It opens in a new tab, so the reader keeps their place in the form, and follows the rule for [links that open a new tab](links.md#rules). Leave it out only when the text exists nowhere else."
   - id: full-width-bands
     title: "Full-width bands"
     group: "Modifiers"
@@ -69,9 +81,19 @@ components:
     title: "Wide page"
     group: "Modifiers"
     summary: "A dense internal tool can use a wider page: 1080px instead of 850px. Use it for tables and filters that do not fit the standard width, not for prose."
+  - id: monospace-scrolling-box
+    title: "Monospace scrolling box"
+    group: "Modifiers"
+    summary: "`.ds-scroll-box--mono` sets a [scrolling box](#scrolling-box) in IBM Plex Mono. Use it for machine text, such as a log, and for a fixed document shown for reference, such as an agreement. This one sits under a header bar."
+    classes:
+      - name: ".ds-scroll-box--mono"
+        does: "Sets the text in IBM Plex Mono. For machine text, such as a log, and for a fixed document shown for reference, such as an agreement."
+      - name: "<pre data-no-copy>"
+        does: "For text whose line breaks matter. Inside the box a `<pre>` takes the box’s ground and wraps its long lines, so nothing scrolls sideways. `data-no-copy` leaves out the copy button a code block gets."
 rules:
   - "**One main landmark.** Put the page's content in a single `<main>`. A page with two, or with none, gives a screen-reader user nothing to jump to."
   - "**Label every aside.** A sidebar is an `<aside>` with an `aria-label` that says what it holds, so it announces as a complementary landmark with a name, not as part of the article. When it has a heading, point `aria-labelledby` at the heading instead, so the two always say the same thing."
+  - "**A scrolling box can be reached by keyboard, has a name, and links to its full text.** It has `tabindex=\"0\"`, `role=\"region\"` and a name. Without the tab stop, a keyboard user cannot scroll a box that holds no links or buttons in every browser. The link in its header bar opens the same text on a page of its own, as a fallback for a reader who cannot scroll the box or finds it hard to read there."
 ---
 
 # Layouts
@@ -98,19 +120,23 @@ A sidebar sits to the right of the main column and contains supplementary conten
 ```html
 <div>
 <article>…</article>
-<aside class="ds-sidebar" aria-label="Paper details">
+<aside class="ds-sidebar" aria-label="Supporting information">
+  <div>
+    <h3>About this sidebar</h3>
+    <p>…</p>
+  </div>
   <div class="ds-acc-stack">
     <details class="ds-acc" open>
-      <summary>Versions</summary>
+      <summary>Details</summary>
       <div class="ds-acc-body">
         <dl>
-          <dt>v3 · current</dt><dd>24 Apr 2026</dd>
-          <dt>v2</dt><dd><a href="#">2 Mar 2026</a></dd>
+          <dt>Last updated</dt><dd>24 Apr 2026</dd>
+          <dt>Questions</dt><dd><a href="#">Contact support</a></dd>
         </dl>
       </div>
     </details>
     <details class="ds-acc">
-      <summary>Paper information</summary>
+      <summary>More information</summary>
       <div class="ds-acc-body">…</div>
     </details>
   </div>
@@ -118,10 +144,10 @@ A sidebar sits to the right of the main column and contains supplementary conten
 </div>
 ```
 
-- `.ds-sidebar` — On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its text is 13px. Nothing in it is sticky.
+- `.ds-sidebar` — On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its own text is 13px, in IBM Plex Sans Condensed and the muted color, so it reads a step quieter than the main content. A link or a component inside it keeps its own color. Nothing in it is sticky.
 - `<aside>` — The sidebar comes after the main content in the markup. When the two no longer fit side by side, the sidebar wraps below the content at full width, 24px below it (`--ds-space-6`), and a screen reader meets the article first.
 - `.ds-acc` — An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class.
-- `<h2>, <h3 class="ds-panel-label">` — A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. In the sidebar it is 16px, so it stays on one line. A section inside the sidebar is an `<h3>` with `.ds-panel-label`, set apart by the label's small capitals rather than by size. A sidebar that belongs to one section of the page starts one level below that section's heading.
+- `<h2>, <h3>` — A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class, when the heading is a child of the sidebar or of a section of it: a heading at the page's size would wrap in a column this narrow. A component placed in a sidebar, such as a card, keeps its own headings. A heading deeper inside a component that is to look like a panel label takes `.ds-panel-label`, as the Cite label of a [paper](papers.md) does. A sidebar that belongs to one section of the page starts one level below that section's heading.
 
 > Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)
 
@@ -156,6 +182,27 @@ At wide screen widths, our max content width leaves enough gutter space on the s
 **Rule.** **The marginalia appear at 1314px width.** The page width plus a note and its gaps on each side. Below that width, marginal notes are hidden behind an info icon.
 
 **Rule.** **A note should never contain required information.** A reader on a narrow screen may never open or see it, so annotations must contain only optional content.
+
+## Scrolling box
+
+Long text that scrolls inside its own container. A tinted ground, a border and smaller text set it apart from the page’s own text. A [monospace font variant](#monospace-scrolling-box) is available.
+
+```html
+<div class="ds-card">
+  <div class="ds-card-bar">
+    <p id="terms-title"><strong>Terms for the example service</strong></p>
+    <a href="…" target="_blank" rel="noopener">Open the full text <svg aria-hidden="true">…</svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <div class="ds-scroll-box" role="region" aria-labelledby="terms-title" tabindex="0">
+    <p>…</p>
+  </div>
+</div>
+```
+
+- `.ds-scroll-box` — The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page. A soft shadow at the top or bottom edge shows while text is hidden past that edge. The shadow is one signal among several: forced colors mode does not draw it, and there the text cut off at the edge and the link to the full text say that there is more.
+- `role="region", aria-labelledby, tabindex="0"` — Required. The tab stop lets a keyboard user scroll the box, and the name says what it holds. Point `aria-labelledby` at the title in the header bar; with no title, use `aria-label`.
+- `.ds-card-bar` — A [header bar](cards.md#cards-with-a-header-bar) names the box and stays in view while the text scrolls. The card is then the frame, and the box has no border of its own. A box with no bar keeps its own border.
+- `<a target="_blank">` — The link to the full text, at the end of the bar. It opens the same text on a page of its own, because a box inside a page is hard for some readers to scroll. It opens in a new tab, so the reader keeps their place in the form, and follows the rule for [links that open a new tab](links.md#rules). Leave it out only when the text exists nowhere else.
 
 ## Full-width bands  (Modifiers)
 
@@ -210,9 +257,29 @@ A dense internal tool can use a wider page: 1080px instead of 850px. Use it for 
 <main class="ds-container ds-container--wide">…</main>
 ```
 
+## Monospace scrolling box  (Modifiers)
+
+`.ds-scroll-box--mono` sets a [scrolling box](#scrolling-box) in IBM Plex Mono. Use it for machine text, such as a log, and for a fixed document shown for reference, such as an agreement. This one sits under a header bar.
+
+```html
+<div class="ds-card">
+  <div class="ds-card-bar">
+    <p id="log-title"><strong>Compiler log</strong></p>
+    <a href="…" target="_blank" rel="noopener">View raw log <svg aria-hidden="true">…</svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="log-title" tabindex="0">
+    <pre data-no-copy>…</pre>
+  </div>
+</div>
+```
+
+- `.ds-scroll-box--mono` — Sets the text in IBM Plex Mono. For machine text, such as a log, and for a fixed document shown for reference, such as an agreement.
+- `<pre data-no-copy>` — For text whose line breaks matter. Inside the box a `<pre>` takes the box’s ground and wraps its long lines, so nothing scrolls sideways. `data-no-copy` leaves out the copy button a code block gets.
+
 ## Rules
 
 ### Accessibility essentials
 
 - **One main landmark.** Put the page's content in a single `<main>`. A page with two, or with none, gives a screen-reader user nothing to jump to.
 - **Label every aside.** A sidebar is an `<aside>` with an `aria-label` that says what it holds, so it announces as a complementary landmark with a name, not as part of the article. When it has a heading, point `aria-labelledby` at the heading instead, so the two always say the same thing.
+- **A scrolling box can be reached by keyboard, has a name, and links to its full text.** It has `tabindex="0"`, `role="region"` and a name. Without the tab stop, a keyboard user cannot scroll a box that holds no links or buttons in every browser. The link in its header bar opens the same text on a page of its own, as a fallback for a reader who cannot scroll the box or finds it hard to read there.

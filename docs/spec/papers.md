@@ -115,7 +115,7 @@ components:
         does: "Version history, Accessibility and Metadata are accordions, closed by default, grouped under the Paper information label. They share `name=\"paper-info\"`, so only one is open at a time."
   - id: paper-toc-bar
     title: "The TOC bar on a paper"
-    summary: "On a paper, the TOC bar also has the arXiv logo on the left and links to the paper's PDF and TeX source on the right."
+    summary: "On a paper, the TOC bar also has a muted variant of the arXiv logo on the left and links to the paper's PDF and TeX source on the right."
     classes:
       - name: ".ds-toc-bar"
         does: "The bar, as on [Navigation](navigation.md#toc-bar). On a paper it is `.ds-full`, the full width of the page."
@@ -526,7 +526,7 @@ Beside the abstract, the sidebar holds downloadable files, a citation tool, and 
 
 ## The TOC bar on a paper
 
-On a paper, the TOC bar also has the arXiv logo on the left and links to the paper's PDF and TeX source on the right.
+On a paper, the TOC bar also has a muted variant of the arXiv logo on the left and links to the paper's PDF and TeX source on the right.
 
 ```html
 <div class="ds-full ds-toc-bar">

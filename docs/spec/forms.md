@@ -24,6 +24,8 @@ components:
         does: "A group of controls that answer one question, such as a radio group: a `<fieldset class=\"ds-field\">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type=\"radio\"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`."
       - name: ".ds-check"
         does: "A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target. An option's own hint goes right after it and lines up with its text; name it in the input's `aria-describedby`."
+      - name: "<hr>, .ds-btn-group--end"
+        does: "The action row ends the form, with the primary action last. In a stepped form it is [`.ds-btn-group--split`](buttons.md#modifiers): Back at the start, Continue at the end. A bare `<hr>` before the row sets the form's own action apart from the fields and from any buttons inside the form, such as Upload or Add: the rule is 24px below the content and the buttons 16px below the rule. The reason an action is unavailable goes under the row as a `.ds-hint`, at the end (see [Tooltip](#tooltip))."
     notes:
       - "Field widths are set by the type of control, on the assumption that the element already tells you about how much someone will type. If you need to override a default width, two classes are available (see [Field width](#field-width))."
   - id: compact-form
@@ -72,7 +74,7 @@ components:
       - name: ".field-messages"
         does: "An `<ol>` when one field has several problems. Each `<li>` takes its own tier class, and the list takes the `id` the control points at. The control takes the class of the worst tier in the list."
       - name: "[disabled]"
-        does: "On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled=\"true\"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. See the accessibility essentials."
+        does: "On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled=\"true\"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. A checkbox or radio has no `readonly`: the page's script cancels the click while the control is locked. Its box and its label gray out the same way with either attribute, and a ticked one keeps its mark. See the accessibility essentials."
       - name: "aria-describedby=\"hb-h hb-m\""
         does: "Names the hint first, then the message, so a screen reader reads them in the order they appear."
     notes:
@@ -121,6 +123,34 @@ components:
         does: "On the selected option's radio. The stylesheet draws the selected option from it, so no class and no script are needed, and a screen reader says which one is selected. Undecided is no radio checked."
     notes:
       - "Nothing is selected until something is selected: the undecided example is the resting state of a decision nobody has made yet, and it is a real state, not a bug to hide by pre-selecting the middle option."
+  - id: reorderable-list
+    title: "Reorderable list"
+    summary: "A short list whose items and order the reader sets, such as the files to compile, in order. Each row has its control, then Move up, Move down and Remove. A button under the list adds a row."
+    classes:
+      - name: ".ds-reorder-list"
+        does: "An `<ol>`, because the order means something. One `<li>` for each item: the control, then the three buttons. Rows are 8px apart, and the button that adds a row is 8px under the list. Where the list is under 320px wide, the buttons sit under their control, at the end. Add `reorder-list.js` once per page: it moves, removes and adds rows, keeps the labels and button names true, and moves focus and announces each change."
+      - name: "role=\"list\""
+        does: "On the `<ol>`. The list has no numbers on screen, and Safari stops announcing a list without markers as a list unless the role is stated."
+      - name: "<fieldset>, <legend>"
+        does: "Around the list and its button. The legend is the question the list answers, and the group's name. The hint goes after the legend and is named in the fieldset's `aria-describedby`."
+      - name: "[data-position]"
+        does: "An empty `<span>` where the row's number goes, so each control has a label of its own: Top-level file 1, Top-level file 2. The script fills it in and keeps it right as rows move."
+      - name: "data-move=\"up\", data-move=\"down\", [data-remove]"
+        does: "The three buttons, as text-only icon buttons. Each has an `.is-sr-only` name that says which item it acts on. Remove is an x, as on a tag: it takes the item off the list and deletes nothing."
+      - name: "[data-item]"
+        does: "A `<span>` inside a button's name where the item goes. The script fills it with what the row's control holds, and changes it when the reader chooses something else. While the control is empty, it holds the control's label."
+      - name: "aria-disabled=\"true\""
+        does: "On a button that cannot act: Move up on the first row, Move down on the last, and Remove while one row is left. The button stays in place, so the buttons in every row line up and focus is not lost when a row reaches the top. The script sets it; write it in the HTML too, so that it is right before the script runs."
+      - name: "type=\"submit\""
+        does: "On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script makes each one `type=\"button\"` and makes the change in the page."
+      - name: "Enter in a text field"
+        does: "Enter in a text field presses the first submit button in the form. With the script that is the form's own action, because the list's buttons are no longer submit buttons. Two kinds of form need more: one that has to work without JavaScript, where the first submit button is the first row's Move up, and one whose Add button has no template and so still submits. Such a form starts with a copy of its main action, as the code above shows: hidden from view with `.is-sr-only`, out of the tab order with `tabindex=\"-1\"`, and hidden from a screen reader with `aria-hidden=\"true\"`. The button a reader sees stays where it is."
+      - name: "<template>"
+        does: "The row a new item starts from, as the first child of the list. The script copies it and gives each `id` in the copy a number of its own. Without a template, the Add button submits the form."
+      - name: "[data-add], aria-controls"
+        does: "On the button that adds a row, naming the list's `id`. It is a compact button with a plus icon and a label that says what is added. Focus moves to the new row's control."
+    notes:
+      - "Buttons and not dragging, so the order can be set with a keyboard or with one finger. Meets accessibility guideline [WCAG 2.2 SC 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) Dragging Movements (Level AA)"
   - id: tooltip
     title: "Tooltip"
     summary: "A short explanation attached to a control, on hover and on focus. The lighter half of the popover family: no title, no close button, and never content that exists nowhere else."
@@ -131,14 +161,16 @@ components:
         does: "Puts a label and its tooltip trigger on one line, in place of the label's own spacing. The icon trigger inside it is compact and still clears the 24px target."
       - name: "aria-describedby=\"tip-doi\""
         does: "On the trigger, naming the tooltip's `id`. The tooltip describes the control and is never its accessible name: a name that only appears on hover is a name most people never get, so an icon trigger has an `.is-sr-only` label of its own, as above."
-      - name: "aria-disabled=\"true\""
-        does: "On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Where there is room, it can sit under the actions as `.ds-hint` text instead, named in the button's `aria-describedby`. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set."
       - name: ".ds-tooltip"
         does: "The bubble, with `role=\"tooltip\"` and the `id`. It opens downward and toward the inline end, on hover and on focus, with no JavaScript. Escape must close it without moving focus, which CSS cannot do: a listener sets `hidden` on it, and clears it when the pointer or focus arrives again. `tooltip.js` does this, once per page. Without JavaScript, the tooltip still closes when the pointer or focus moves away, and Escape does not close it."
       - name: ".ds-tooltip-body"
         does: "The text. Short, and never content that exists nowhere else."
+      - name: "aria-disabled=\"true\""
+        does: "On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set."
       - name: ".ds-tooltip--end"
         does: "For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script."
+      - name: ".ds-hint"
+        does: "Where there is room, the reason sits under the actions as help text instead of in a tooltip. Give it an `id` and name it in the button's `aria-describedby`. It lines up with the end of the row, under the primary action."
     notes:
       - "Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip."
   - id: field-width
@@ -164,6 +196,7 @@ rules:
   - "**Validate on submit, then move focus.** Do not tell someone they are wrong while they are still typing. Once a field is invalid, re-check it on every `input` event so the error clears the moment it is fixed. When submission fails, move focus to the summary, so a screen reader reads the count and the list before anything else, or to the first invalid field when the form has no summary, such as a compact form."
   - "**Name the failure in the page title, and give the summary no role.** When the server sends the page back with errors, the page's `<title>` starts with “Error:”, the first thing a screen reader announces on the new page. Focus already makes the summary heard, and a role on an alert that is in the page as it loads is not reliably announced (see [Alerts](alerts.md))."
   - "**Prefer `aria-disabled` to `disabled` for a control that could explain itself.** `disabled` leaves the tab order entirely, so a user who cannot proceed finds nothing there and no reason why. The two must look identical."
+  - "**A list the reader reorders keeps focus and says what happened.** After Move up or Move down, focus stays on the button that was pressed, and a status message gives the item's new position. After Remove, focus moves to Remove on the row that took its place. Each button's name says which item it acts on. `reorder-list.js` does all of this; a page that makes the change on the server puts focus back the same way when it returns."
 ---
 
 # Forms & validation
@@ -206,6 +239,7 @@ A field is a label (for example, Email address), a control (for example, input f
     <input type="checkbox" checked>
     <span>Email me when the moderators respond</span>
   </label>
+  <hr>
   <div class="ds-btn-group ds-btn-group--end">
     <button class="ds-btn ds-btn-text" type="button">Cancel</button>
     <button class="ds-btn ds-btn-primary" type="submit">Save changes</button>
@@ -221,6 +255,7 @@ A field is a label (for example, Email address), a control (for example, input f
 - `.ds-hint` — Help text, after the control. Give it an `id` and name it in the control's `aria-describedby`. Say what good input looks like *before* someone gets it wrong. Every hint sits 4px from what it describes.
 - `<fieldset>, <legend class="ds-label">` — A group of controls that answer one question, such as a radio group: a `<fieldset class="ds-field">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type="radio"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`.
 - `.ds-check` — A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target. An option's own hint goes right after it and lines up with its text; name it in the input's `aria-describedby`.
+- `<hr>, .ds-btn-group--end` — The action row ends the form, with the primary action last. In a stepped form it is [`.ds-btn-group--split`](buttons.md#modifiers): Back at the start, Continue at the end. A bare `<hr>` before the row sets the form's own action apart from the fields and from any buttons inside the form, such as Upload or Add: the rule is 24px below the content and the buttons 16px below the rule. The reason an action is unavailable goes under the row as a `.ds-hint`, at the end (see [Tooltip](#tooltip)).
 
 > Field widths are set by the type of control, on the assumption that the element already tells you about how much someone will type. If you need to override a default width, two classes are available (see [Field width](#field-width)).
 
@@ -319,7 +354,7 @@ Fields can be in three possible states: normal, validated, or disabled. Validati
 - `.is-info` — On the control, for the info tier: arXiv changed the value and is telling the author. No `aria-invalid`.
 - `.field-error, .field-warning, .field-info` — The message, **after** the control and after the hint when there is one, one class per tier. Needs an `id` that the control's `aria-describedby` names. Write the message, and add its `id` to `aria-describedby`, only while it applies: a screen reader reads a described message even when it is hidden.
 - `.field-messages` — An `<ol>` when one field has several problems. Each `<li>` takes its own tier class, and the list takes the `id` the control points at. The control takes the class of the worst tier in the list.
-- `[disabled]` — On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled="true"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. See the accessibility essentials.
+- `[disabled]` — On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled="true"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. A checkbox or radio has no `readonly`: the page's script cancels the click while the control is locked. Its box and its label gray out the same way with either attribute, and a ticked one keeps its mark. See the accessibility essentials.
 
 ```html
 <div class="ds-field ds-field--full">
@@ -425,12 +460,82 @@ An exclusive choice rendered as adjacent buttons, for a decision where every opt
 
 > Nothing is selected until something is selected: the undecided example is the resting state of a decision nobody has made yet, and it is a real state, not a bug to hide by pre-selecting the middle option.
 
+## Reorderable list
+
+A short list whose items and order the reader sets, such as the files to compile, in order. Each row has its control, then Move up, Move down and Remove. A button under the list adds a row.
+
+```html
+<fieldset class="ds-field" aria-describedby="files-hint">
+  <legend class="ds-label">Top-level TeX files</legend>
+  <p class="ds-hint" id="files-hint">The files are compiled in the order listed.</p>
+  <ol class="ds-reorder-list" id="files" role="list">
+    <template>
+      <li>
+        <label class="is-sr-only" for="file-new">Top-level file <span data-position></span></label>
+        <select class="ds-input" id="file-new" name="top-level">
+          <option value="">Choose a file</option>
+          <option>main.tex</option>
+          <option>appendix.tex</option>
+        </select>
+        <!-- the same three buttons as a row below, with nothing in data-item -->
+      </li>
+    </template>
+    <li>
+      <label class="is-sr-only" for="file-1">Top-level file <span data-position>1</span></label>
+      <select class="ds-input" id="file-1" name="top-level">
+        <option selected>main.tex</option>
+        <option>appendix.tex</option>
+      </select>
+      <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="1" data-move="up" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <span class="is-sr-only">Move <span data-item>main.tex</span> up</span>
+      </button>
+      <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="1" data-move="down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        <span class="is-sr-only">Move <span data-item>main.tex</span> down</span>
+      </button>
+      <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="1" data-remove>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span class="is-sr-only">Remove <span data-item>main.tex</span> from the list</span>
+      </button>
+    </li>
+    <!-- one <li> for each item -->
+  </ol>
+  <button class="ds-btn ds-btn-compact" type="submit" name="add" value="1" data-add aria-controls="files">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+    Add a file
+  </button>
+</fieldset>
+
+<script src="reorder-list.js" defer></script>
+
+<!-- a form that has to work without JavaScript, or whose Add button has no template:
+     a copy of its main action, first in the form -->
+<form class="ds-form" action="…" method="post">
+  <button class="is-sr-only" type="submit" name="action" value="continue" tabindex="-1" aria-hidden="true">Continue</button>
+  …
+</form>
+```
+
+- `.ds-reorder-list` — An `<ol>`, because the order means something. One `<li>` for each item: the control, then the three buttons. Rows are 8px apart, and the button that adds a row is 8px under the list. Where the list is under 320px wide, the buttons sit under their control, at the end. Add `reorder-list.js` once per page: it moves, removes and adds rows, keeps the labels and button names true, and moves focus and announces each change.
+- `role="list"` — On the `<ol>`. The list has no numbers on screen, and Safari stops announcing a list without markers as a list unless the role is stated.
+- `<fieldset>, <legend>` — Around the list and its button. The legend is the question the list answers, and the group's name. The hint goes after the legend and is named in the fieldset's `aria-describedby`.
+- `[data-position]` — An empty `<span>` where the row's number goes, so each control has a label of its own: Top-level file 1, Top-level file 2. The script fills it in and keeps it right as rows move.
+- `data-move="up", data-move="down", [data-remove]` — The three buttons, as text-only icon buttons. Each has an `.is-sr-only` name that says which item it acts on. Remove is an x, as on a tag: it takes the item off the list and deletes nothing.
+- `[data-item]` — A `<span>` inside a button's name where the item goes. The script fills it with what the row's control holds, and changes it when the reader chooses something else. While the control is empty, it holds the control's label.
+- `aria-disabled="true"` — On a button that cannot act: Move up on the first row, Move down on the last, and Remove while one row is left. The button stays in place, so the buttons in every row line up and focus is not lost when a row reaches the top. The script sets it; write it in the HTML too, so that it is right before the script runs.
+- `type="submit"` — On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script makes each one `type="button"` and makes the change in the page.
+- `Enter in a text field` — Enter in a text field presses the first submit button in the form. With the script that is the form's own action, because the list's buttons are no longer submit buttons. Two kinds of form need more: one that has to work without JavaScript, where the first submit button is the first row's Move up, and one whose Add button has no template and so still submits. Such a form starts with a copy of its main action, as the code above shows: hidden from view with `.is-sr-only`, out of the tab order with `tabindex="-1"`, and hidden from a screen reader with `aria-hidden="true"`. The button a reader sees stays where it is.
+- `<template>` — The row a new item starts from, as the first child of the list. The script copies it and gives each `id` in the copy a number of its own. Without a template, the Add button submits the form.
+- `[data-add], aria-controls` — On the button that adds a row, naming the list's `id`. It is a compact button with a plus icon and a label that says what is added. Focus moves to the new row's control.
+
+> Buttons and not dragging, so the order can be set with a keyboard or with one finger. Meets accessibility guideline [WCAG 2.2 SC 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) Dragging Movements (Level AA)
+
 ## Tooltip
 
 A short explanation attached to a control, on hover and on focus. The lighter half of the popover family: no title, no close button, and never content that exists nowhere else.
 
 ```html
-<!-- Label with a tooltip -->
 <div class="ds-field">
   <div class="ds-label-row">
     <label class="ds-label" for="f-doi">DOI</label>
@@ -450,8 +555,15 @@ A short explanation attached to a control, on hover and on focus. The lighter ha
   </div>
   <input class="ds-input" id="f-doi" type="text" placeholder="10.1000/example">
 </div>
+```
 
-<!-- Disabled action, reason in a tooltip -->
+- `.ds-tooltip-host` — Wraps the trigger and the bubble, and positions the bubble. It sits beside the `<label>`, never inside it: a label forwards clicks to the control it names, so a button nested in one is a button whose clicks land somewhere else.
+- `.ds-label-row` — Puts a label and its tooltip trigger on one line, in place of the label's own spacing. The icon trigger inside it is compact and still clears the 24px target.
+- `aria-describedby="tip-doi"` — On the trigger, naming the tooltip's `id`. The tooltip describes the control and is never its accessible name: a name that only appears on hover is a name most people never get, so an icon trigger has an `.is-sr-only` label of its own, as above.
+- `.ds-tooltip` — The bubble, with `role="tooltip"` and the `id`. It opens downward and toward the inline end, on hover and on focus, with no JavaScript. Escape must close it without moving focus, which CSS cannot do: a listener sets `hidden` on it, and clears it when the pointer or focus arrives again. `tooltip.js` does this, once per page. Without JavaScript, the tooltip still closes when the pointer or focus moves away, and Escape does not close it.
+- `.ds-tooltip-body` — The text. Short, and never content that exists nowhere else.
+
+```html
 <div class="ds-btn-group ds-btn-group--end">
   <button type="button" class="ds-btn ds-btn-text">Cancel</button>
   <span class="ds-tooltip-host">
@@ -461,8 +573,12 @@ A short explanation attached to a control, on hover and on focus. The lighter ha
     </span>
   </span>
 </div>
+```
 
-<!-- Disabled action, reason as help text -->
+- `aria-disabled="true"` — On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set.
+- `.ds-tooltip--end` — For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script.
+
+```html
 <div class="ds-btn-group ds-btn-group--end">
   <button type="button" class="ds-btn ds-btn-text">Cancel</button>
   <button type="button" class="ds-btn ds-btn-primary" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -470,13 +586,7 @@ A short explanation attached to a control, on hover and on focus. The lighter ha
 <p class="ds-hint" id="continue-why">Correct the 2 blocking errors to continue.</p>
 ```
 
-- `.ds-tooltip-host` — Wraps the trigger and the bubble, and positions the bubble. It sits beside the `<label>`, never inside it: a label forwards clicks to the control it names, so a button nested in one is a button whose clicks land somewhere else.
-- `.ds-label-row` — Puts a label and its tooltip trigger on one line, in place of the label's own spacing. The icon trigger inside it is compact and still clears the 24px target.
-- `aria-describedby="tip-doi"` — On the trigger, naming the tooltip's `id`. The tooltip describes the control and is never its accessible name: a name that only appears on hover is a name most people never get, so an icon trigger has an `.is-sr-only` label of its own, as above.
-- `aria-disabled="true"` — On an unavailable action that explains itself. The reason goes in a tooltip by default, because it takes no room and does not move the layout. Where there is room, it can sit under the actions as `.ds-hint` text instead, named in the button's `aria-describedby`. Use `aria-disabled`, not `disabled`: a disabled button cannot take focus, so a keyboard user would never reach the reason. The script must ignore clicks while it is set.
-- `.ds-tooltip` — The bubble, with `role="tooltip"` and the `id`. It opens downward and toward the inline end, on hover and on focus, with no JavaScript. Escape must close it without moving focus, which CSS cannot do: a listener sets `hidden` on it, and clears it when the pointer or focus arrives again. `tooltip.js` does this, once per page. Without JavaScript, the tooltip still closes when the pointer or focus moves away, and Escape does not close it.
-- `.ds-tooltip-body` — The text. Short, and never content that exists nowhere else.
-- `.ds-tooltip--end` — For a host that always sits at the trailing edge of its container, like the Continue button above: the bubble opens back toward the start. Anywhere else, including a tag in a row that wraps, `tooltip.js` slides the bubble back onto the screen when it would cross an edge. Both directions use logical properties, so both are correct in a right-to-left script.
+- `.ds-hint` — Where there is room, the reason sits under the actions as help text instead of in a tooltip. Give it an `id` and name it in the button's `aria-describedby`. It lines up with the end of the row, under the primary action.
 
 > Not for anything required: if the reader must have it to fill the field in, it is help text under the control, not a tooltip.
 
@@ -533,3 +643,4 @@ What each tier means for the person filling the form in.
 - **Validate on submit, then move focus.** Do not tell someone they are wrong while they are still typing. Once a field is invalid, re-check it on every `input` event so the error clears the moment it is fixed. When submission fails, move focus to the summary, so a screen reader reads the count and the list before anything else, or to the first invalid field when the form has no summary, such as a compact form.
 - **Name the failure in the page title, and give the summary no role.** When the server sends the page back with errors, the page's `<title>` starts with “Error:”, the first thing a screen reader announces on the new page. Focus already makes the summary heard, and a role on an alert that is in the page as it loads is not reliably announced (see [Alerts](alerts.md)).
 - **Prefer `aria-disabled` to `disabled` for a control that could explain itself.** `disabled` leaves the tab order entirely, so a user who cannot proceed finds nothing there and no reason why. The two must look identical.
+- **A list the reader reorders keeps focus and says what happened.** After Move up or Move down, focus stays on the button that was pressed, and a status message gives the item's new position. After Remove, focus moves to Remove on the row that took its place. Each button's name says which item it acts on. `reorder-list.js` does all of this; a page that makes the change on the server puts focus back the same way when it returns.
