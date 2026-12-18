@@ -92,6 +92,8 @@
   --ds-chrome:            var(--ds-repository-brown);  /* header bar, skip link */
   --ds-scrim:             rgba(28, 26, 23, 0.55);      /* modal backdrop; Repository Brown
                                                           at 55%, warm rather than black */
+  --ds-scroll-shadow:     rgba(0, 0, 0, 0.16);         /* at the edge of a scrolling box,
+                                                          while text is hidden past it */
 
   --ds-border:            var(--ds-grey-25);                     /* decorative hairline, 1.42:1 —
                                                           never the sole edge of a control */
@@ -1369,8 +1371,12 @@ button:not(.is-failed) > svg.ds-copy-failed,
    A tinted ground and a border set it apart from the page's own text, and
    its text is one step smaller. A soft shadow shows at the top or bottom
    edge only while text is hidden past that edge: the two cover layers move
-   with the text and hide the shadow at each end. The ground is mixed onto
-   the surface, not left see-through, because the covers have to be solid.
+   with the text and hide the shadow at each end. The shadow's color is a
+   token, --ds-scroll-shadow, stronger in dark mode. Forced colors mode
+   draws no gradient, so there the shadow is absent, and the text cut off at
+   the edge and the link to the full text are what say there is more. The
+   ground is mixed onto the surface, not left see-through, because the
+   covers have to be solid.
    The box needs role="region", a name and tabindex="0" in the markup. */
 .ds-scroll-box {
   --ds-scroll-box-bg: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface));
@@ -1383,8 +1389,8 @@ button:not(.is-failed) > svg.ds-copy-failed,
   background:
     linear-gradient(var(--ds-scroll-box-bg) 40%, transparent) top / 100% 2rem no-repeat local,
     linear-gradient(transparent, var(--ds-scroll-box-bg) 60%) bottom / 100% 2rem no-repeat local,
-    linear-gradient(rgba(0, 0, 0, 0.16), transparent) top / 100% 0.625rem no-repeat scroll,
-    linear-gradient(transparent, rgba(0, 0, 0, 0.16)) bottom / 100% 0.625rem no-repeat scroll,
+    linear-gradient(var(--ds-scroll-shadow), transparent) top / 100% 0.625rem no-repeat scroll,
+    linear-gradient(transparent, var(--ds-scroll-shadow)) bottom / 100% 0.625rem no-repeat scroll,
     var(--ds-scroll-box-bg);
   margin: 0 0 var(--ds-space-4);
 }
@@ -3152,6 +3158,8 @@ html:has(.ds-modal[open]) {
                                                             bar still reads as a bar */
     --ds-scrim:             rgba(10, 9, 8, 0.72);        /* denser: the page beneath is
                                                             already dark */
+    --ds-scroll-shadow:     rgba(0, 0, 0, 0.5);          /* stronger: the box's ground is
+                                                            already dark */
     --ds-accent-strong:     #6ba8da;                     /* headings, 6.8:1 */
     --ds-accent-wash:       #22344a;
     --ds-tint-warm:         #282622;
@@ -3267,6 +3275,8 @@ html:has(.ds-modal[open]) {
     --ds-chrome:            #262119;                     /* lifted off the canvas so the
                                                             bar still reads as a bar */
     --ds-scrim:             rgba(10, 9, 8, 0.72);        /* denser: the page beneath is
+                                                            already dark */
+    --ds-scroll-shadow:     rgba(0, 0, 0, 0.5);          /* stronger: the box's ground is
                                                             already dark */
     --ds-accent-strong:     #6ba8da;                     /* headings, 6.8:1 */
     --ds-accent-wash:       #22344a;

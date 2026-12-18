@@ -48,7 +48,7 @@ components:
     summary: "Long text that scrolls inside its own container. A tinted ground, a border and smaller text set it apart from the page’s own text. A [monospace font variant](#monospace-scrolling-box) is available."
     classes:
       - name: ".ds-scroll-box"
-        does: "The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page."
+        does: "The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page. A soft shadow at the top or bottom edge shows while text is hidden past that edge. The shadow is one signal among several: forced colors mode does not draw it, and there the text cut off at the edge and the link to the full text say that there is more."
       - name: "role=\"region\", aria-labelledby, tabindex=\"0\""
         does: "Required. The tab stop lets a keyboard user scroll the box, and the name says what it holds. Point `aria-labelledby` at the title in the header bar; with no title, use `aria-label`."
       - name: ".ds-card-bar"
@@ -199,7 +199,7 @@ Long text that scrolls inside its own container. A tinted ground, a border and s
 </div>
 ```
 
-- `.ds-scroll-box` — The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page.
+- `.ds-scroll-box` — The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page. A soft shadow at the top or bottom edge shows while text is hidden past that edge. The shadow is one signal among several: forced colors mode does not draw it, and there the text cut off at the edge and the link to the full text say that there is more.
 - `role="region", aria-labelledby, tabindex="0"` — Required. The tab stop lets a keyboard user scroll the box, and the name says what it holds. Point `aria-labelledby` at the title in the header bar; with no title, use `aria-label`.
 - `.ds-card-bar` — A [header bar](cards.md#cards-with-a-header-bar) names the box and stays in view while the text scrolls. The card is then the frame, and the box has no border of its own. A box with no bar keeps its own border.
 - `<a target="_blank">` — The link to the full text, at the end of the bar. It opens the same text on a page of its own, because a box inside a page is hard for some readers to scroll. It opens in a new tab, so the reader keeps their place in the form, and follows the rule for [links that open a new tab](links.md#rules). Leave it out only when the text exists nowhere else.
