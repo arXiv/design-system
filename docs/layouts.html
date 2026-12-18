@@ -215,9 +215,12 @@
             <dd>A sidebar's heading is an <code>&lt;h2&gt;</code>: the sidebar sits beside the main
             content, not inside one of its sections. A section inside the sidebar is an
             <code>&lt;h3&gt;</code>. Both look like a <a href="typography.html#panel-label">panel
-            label</a>, with no class: a heading at the page's size would wrap in a column this narrow.
-            A sidebar that belongs to one section of the page starts one level below that section's
-            heading.</dd>
+            label</a>, with no class, when the heading is a child of the sidebar or of a section of
+            it: a heading at the page's size would wrap in a column this narrow. A component placed
+            in a sidebar, such as a card, keeps its own headings. A heading deeper inside a
+            component that is to look like a panel label takes <code>.ds-panel-label</code>, as
+            the Cite label of a <a href="papers.html">paper</a> does. A sidebar that belongs to one
+            section of the page starts one level below that section's heading.</dd>
           </dl>
         </div>
       </details>
@@ -313,7 +316,10 @@
           <dl>
             <dt>.ds-scroll-box</dt>
             <dd>The box. It grows with its text up to 20rem, then scrolls. Use it only when what
-            follows has to stay near the text; otherwise let the text run on the page.</dd>
+            follows has to stay near the text; otherwise let the text run on the page. A soft shadow
+            at the top or bottom edge shows while text is hidden past that edge. The shadow is one
+            signal among several: forced colors mode does not draw it, and there the text cut off at
+            the edge and the link to the full text say that there is more.</dd>
             <dt>role="region", aria-labelledby, tabindex="0"</dt>
             <dd>Required. The tab stop lets a keyboard user scroll the box, and the name says what it
             holds. Point <code>aria-labelledby</code> at the title in the header bar; with no title,

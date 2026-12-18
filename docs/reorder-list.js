@@ -17,8 +17,11 @@
  *
  * Write every button as type="submit" with a name and a value. Without
  * JavaScript each one submits the form, and the server returns the page with
- * the change made. With it, this cancels the submit and makes the change in
- * the page, and the form sends the rows in their order when it is submitted.
+ * the change made. With it, this makes each one type="button" and makes the
+ * change in the page, and the form sends the rows in their order when it is
+ * submitted. They stop being submit buttons because Enter in a text field
+ * presses the first submit button in the form, and that has to stay the
+ * form's own action, not the first row's Move up.
  *
  * The words stay in the HTML. After every change this fills two kinds of
  * placeholder in each row, so the labels and the button names stay true:
@@ -55,6 +58,10 @@
     if (c.value && shown.trim()) return shown.trim();
     return c.labels && c.labels[0] ? c.labels[0].textContent.trim() : '';
   }
+  // The buttons act in the page now, so they are no longer submit buttons.
+  function actInPage(root) {
+    root.querySelectorAll('[data-move], [data-remove]').forEach(function (btn) { btn.type = 'button'; });
+  }
   function setUnavailable(btn, off) {
     if (!btn) return;
     if (off) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
@@ -86,6 +93,7 @@
   // the attributes in the row that name that id follow it.
   function newRow(list, template) {
     var li = template.content.firstElementChild.cloneNode(true);
+    actInPage(li);
     list._dsCount = (list._dsCount || rows(list).length) + 1;
     li.querySelectorAll('[id]').forEach(function (el) {
       var old = el.id, id = old + '-' + list._dsCount;
@@ -102,7 +110,14 @@
 
   document.querySelectorAll('.ds-reorder-list').forEach(function (list) {
     statusOf(list);   // in the page before it is needed, so its first message is announced
+    actInPage(list);
     sync(list);
+  });
+  // An Add button with a template to copy acts in the page too. Without a
+  // template it stays a submit button, and the server adds the row.
+  document.querySelectorAll('[data-add][aria-controls]').forEach(function (btn) {
+    var list = document.getElementById(btn.getAttribute('aria-controls'));
+    if (list && list.classList.contains('ds-reorder-list') && list.querySelector(':scope > template')) btn.type = 'button';
   });
 
   document.addEventListener('click', function (e) {

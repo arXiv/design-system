@@ -20,7 +20,7 @@ components:
       - name: ".ds-acc"
         does: "An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class."
       - name: "<h2>, <h3>"
-        does: "A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class: a heading at the page's size would wrap in a column this narrow. A sidebar that belongs to one section of the page starts one level below that section's heading."
+        does: "A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class, when the heading is a child of the sidebar or of a section of it: a heading at the page's size would wrap in a column this narrow. A component placed in a sidebar, such as a card, keeps its own headings. A heading deeper inside a component that is to look like a panel label takes `.ds-panel-label`, as the Cite label of a [paper](papers.md) does. A sidebar that belongs to one section of the page starts one level below that section's heading."
     notes:
       - "Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)"
     rules:
@@ -48,7 +48,7 @@ components:
     summary: "Long text that scrolls inside its own container. A tinted ground, a border and smaller text set it apart from the page’s own text. A [monospace font variant](#monospace-scrolling-box) is available."
     classes:
       - name: ".ds-scroll-box"
-        does: "The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page."
+        does: "The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page. A soft shadow at the top or bottom edge shows while text is hidden past that edge. The shadow is one signal among several: forced colors mode does not draw it, and there the text cut off at the edge and the link to the full text say that there is more."
       - name: "role=\"region\", aria-labelledby, tabindex=\"0\""
         does: "Required. The tab stop lets a keyboard user scroll the box, and the name says what it holds. Point `aria-labelledby` at the title in the header bar; with no title, use `aria-label`."
       - name: ".ds-card-bar"
@@ -147,7 +147,7 @@ A sidebar sits to the right of the main column and contains supplementary conten
 - `.ds-sidebar` — On an `<aside>` with an `aria-label` (see Accessibility essentials). Its parent becomes the two-column layout, with the main content taking the spare width, the sidebar 17rem wide, and `--ds-space-section` between them. A border frames it, with 8px inside (`--ds-space-2`), and a line separates its blocks, 16px apart (`--ds-space-4`). Its own text is 13px, in IBM Plex Sans Condensed and the muted color, so it reads a step quieter than the main content. A link or a component inside it keeps its own color. Nothing in it is sticky.
 - `<aside>` — The sidebar comes after the main content in the markup. When the two no longer fit side by side, the sidebar wraps below the content at full width, 24px below it (`--ds-space-6`), and a screen reader meets the article first.
 - `.ds-acc` — An accordion inside the sidebar is the same ruled accordion as anywhere else, a step smaller to match the sidebar's text, and single-column for the narrow measure. Several in a row go in a `.ds-acc-stack`. No extra class.
-- `<h2>, <h3>` — A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class: a heading at the page's size would wrap in a column this narrow. A sidebar that belongs to one section of the page starts one level below that section's heading.
+- `<h2>, <h3>` — A sidebar's heading is an `<h2>`: the sidebar sits beside the main content, not inside one of its sections. A section inside the sidebar is an `<h3>`. Both look like a [panel label](typography.md#panel-label), with no class, when the heading is a child of the sidebar or of a section of it: a heading at the page's size would wrap in a column this narrow. A component placed in a sidebar, such as a card, keeps its own headings. A heading deeper inside a component that is to look like a panel label takes `.ds-panel-label`, as the Cite label of a [paper](papers.md) does. A sidebar that belongs to one section of the page starts one level below that section's heading.
 
 > Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A)
 
@@ -199,7 +199,7 @@ Long text that scrolls inside its own container. A tinted ground, a border and s
 </div>
 ```
 
-- `.ds-scroll-box` — The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page.
+- `.ds-scroll-box` — The box. It grows with its text up to 20rem, then scrolls. Use it only when what follows has to stay near the text; otherwise let the text run on the page. A soft shadow at the top or bottom edge shows while text is hidden past that edge. The shadow is one signal among several: forced colors mode does not draw it, and there the text cut off at the edge and the link to the full text say that there is more.
 - `role="region", aria-labelledby, tabindex="0"` — Required. The tab stop lets a keyboard user scroll the box, and the name says what it holds. Point `aria-labelledby` at the title in the header bar; with no title, use `aria-label`.
 - `.ds-card-bar` — A [header bar](cards.md#cards-with-a-header-bar) names the box and stays in view while the text scrolls. The card is then the frame, and the box has no border of its own. A box with no bar keeps its own border.
 - `<a target="_blank">` — The link to the full text, at the end of the bar. It opens the same text on a page of its own, because a box inside a page is hard for some readers to scroll. It opens in a new tab, so the reader keeps their place in the form, and follows the rule for [links that open a new tab](links.md#rules). Leave it out only when the text exists nowhere else.

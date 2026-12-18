@@ -151,7 +151,9 @@ components:
       - name: "aria-disabled=\"true\""
         does: "On a button that cannot act: Move up on the first row, Move down on the last, and Remove while one row is left. The button stays in place, so the buttons in every row line up and focus is not lost when a row reaches the top. The script sets it; write it in the HTML too, so that it is right before the script runs."
       - name: "type=\"submit\""
-        does: "On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script cancels the submit and makes the change in the page."
+        does: "On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script makes each one `type=\"button\"` and makes the change in the page."
+      - name: "Enter in a text field"
+        does: "Enter in a text field presses the first submit button in the form. With the script that is the form's own action, because the list's buttons are no longer submit buttons. Two kinds of form need more: one that has to work without JavaScript, where the first submit button is the first row's Move up, and one whose Add button has no template and so still submits. Such a form starts with a copy of its main action, as the code above shows: hidden from view with `.is-sr-only`, out of the tab order with `tabindex=\"-1\"`, and hidden from a screen reader with `aria-hidden=\"true\"`. The button a reader sees stays where it is."
       - name: "<template>"
         does: "The row a new item starts from, as the first child of the list. The script copies it and gives each `id` in the copy a number of its own. Without a template, the Add button submits the form."
       - name: "[data-add], aria-controls"
@@ -537,6 +539,13 @@ A short list whose items and order the reader sets, such as the files to compile
 </fieldset>
 
 <script src="reorder-list.js" defer></script>
+
+<!-- a form that has to work without JavaScript, or whose Add button has no template:
+     a copy of its main action, first in the form -->
+<form class="ds-form" action="…" method="post">
+  <button class="is-sr-only" type="submit" name="action" value="continue" tabindex="-1" aria-hidden="true">Continue</button>
+  …
+</form>
 ```
 
 - `.ds-reorder-list` — An `<ol>`, because the order means something. One `<li>` for each item: the control, then the three buttons. Rows are 8px apart, and the button that adds a row is 8px under the list. Where the list is under 320px wide, the buttons sit under their control, at the end. Add `reorder-list.js` once per page: it moves, removes and adds rows, keeps the labels and button names true, and moves focus and announces each change.
@@ -546,7 +555,8 @@ A short list whose items and order the reader sets, such as the files to compile
 - `data-move="up", data-move="down", [data-remove]` — The three buttons, as text-only icon buttons. Each has an `.is-sr-only` name that says which item it acts on. Remove is an x, as on a tag: it takes the item off the list and deletes nothing.
 - `[data-item]` — A `<span>` inside a button's name where the item goes. The script fills it with what the row's control holds, and changes it when the reader chooses something else. While the control is empty, it holds the control's label.
 - `aria-disabled="true"` — On a button that cannot act: Move up on the first row, Move down on the last, and Remove while one row is left. The button stays in place, so the buttons in every row line up and focus is not lost when a row reaches the top. The script sets it; write it in the HTML too, so that it is right before the script runs.
-- `type="submit"` — On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script cancels the submit and makes the change in the page.
+- `type="submit"` — On every button, with a `name` and a `value`. Without JavaScript each button submits the form, and the server returns the page with the change made. With it, the script makes each one `type="button"` and makes the change in the page.
+- `Enter in a text field` — Enter in a text field presses the first submit button in the form. With the script that is the form's own action, because the list's buttons are no longer submit buttons. Two kinds of form need more: one that has to work without JavaScript, where the first submit button is the first row's Move up, and one whose Add button has no template and so still submits. Such a form starts with a copy of its main action, as the code above shows: hidden from view with `.is-sr-only`, out of the tab order with `tabindex="-1"`, and hidden from a screen reader with `aria-hidden="true"`. The button a reader sees stays where it is.
 - `<template>` — The row a new item starts from, as the first child of the list. The script copies it and gives each `id` in the copy a number of its own. Without a template, the Add button submits the form.
 - `[data-add], aria-controls` — On the button that adds a row, naming the list's `id`. It is a compact button with a plus icon and a label that says what is added. Focus moves to the new row's control.
 

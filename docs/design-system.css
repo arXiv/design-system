@@ -92,6 +92,8 @@
   --ds-chrome:            var(--ds-repository-brown);  /* header bar, skip link */
   --ds-scrim:             rgba(28, 26, 23, 0.55);      /* modal backdrop; Repository Brown
                                                           at 55%, warm rather than black */
+  --ds-scroll-shadow:     rgba(0, 0, 0, 0.16);         /* at the edge of a scrolling box,
+                                                          while text is hidden past it */
 
   --ds-border:            var(--ds-grey-25);                     /* decorative hairline, 1.42:1 —
                                                           never the sole edge of a control */
@@ -631,10 +633,15 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* ── Panel label (.ds-panel-label) — typography.html
    Condensed caps. Never set it on something interactive: at this size and
-   letter spacing it reads as a heading, not a control. A heading in a
-   sidebar takes the same treatment with no class (layouts.html). */
+   letter spacing it reads as a heading, not a control. A sidebar's own
+   heading takes the same treatment with no class (layouts.html): an h2 or h3
+   that is a child of the sidebar, or of a section of it. A section that is
+   itself a component, with a .ds- class, is left out, and the rule goes no
+   deeper, so a card, a scrolling box or a paper's part placed in a sidebar
+   keeps its own headings. */
 .ds-panel-label,
-:where(.ds-sidebar) :is(h2, h3) {
+:where(.ds-sidebar) > :is(h2, h3),
+:where(.ds-sidebar) > :where(:not([class^="ds-"], [class*=" ds-"])) > :is(h2, h3) {
   font-family: var(--ds-font-condensed);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1366,8 +1373,12 @@ button:not(.is-failed) > svg.ds-copy-failed,
    A tinted ground and a border set it apart from the page's own text, and
    its text is one step smaller. A soft shadow shows at the top or bottom
    edge only while text is hidden past that edge: the two cover layers move
-   with the text and hide the shadow at each end. The ground is mixed onto
-   the surface, not left see-through, because the covers have to be solid.
+   with the text and hide the shadow at each end. The shadow's color is a
+   token, --ds-scroll-shadow, stronger in dark mode. Forced colors mode
+   draws no gradient, so there the shadow is absent, and the text cut off at
+   the edge and the link to the full text are what say there is more. The
+   ground is mixed onto the surface, not left see-through, because the
+   covers have to be solid.
    The box needs role="region", a name and tabindex="0" in the markup. */
 .ds-scroll-box {
   --ds-scroll-box-bg: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface));
@@ -1380,12 +1391,15 @@ button:not(.is-failed) > svg.ds-copy-failed,
   background:
     linear-gradient(var(--ds-scroll-box-bg) 40%, transparent) top / 100% 2rem no-repeat local,
     linear-gradient(transparent, var(--ds-scroll-box-bg) 60%) bottom / 100% 2rem no-repeat local,
-    linear-gradient(rgba(0, 0, 0, 0.16), transparent) top / 100% 0.625rem no-repeat scroll,
-    linear-gradient(transparent, rgba(0, 0, 0, 0.16)) bottom / 100% 0.625rem no-repeat scroll,
+    linear-gradient(var(--ds-scroll-shadow), transparent) top / 100% 0.625rem no-repeat scroll,
+    linear-gradient(transparent, var(--ds-scroll-shadow)) bottom / 100% 0.625rem no-repeat scroll,
     var(--ds-scroll-box-bg);
   margin: 0 0 var(--ds-space-4);
 }
-.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: 2px; }
+/* The focus ring is drawn inside the box's own edge. A box often fills a
+   container that clips what leaves it, such as a card with a header bar, and
+   a ring outside the box is cut off there (WCAG 2.4.7). */
+.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
 .ds-scroll-box > :first-child { margin-block-start: 0; }
 .ds-scroll-box > :last-child { margin-block-end: 0; }
 .ds-scroll-box :is(h2, h3, h4) { font-size: 1rem; }
@@ -1747,9 +1761,11 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-btn-text:is(:disabled, [aria-disabled="true"]),
 .ds-btn-text:is(:disabled, [aria-disabled="true"]):is(:hover, :active) { background: none; color: var(--ds-btn-text-fg-disabled); }
 /* In forced colors the browser draws a disabled button in GrayText and knows
-   nothing of aria-disabled, so the two would differ: say it here. */
+   nothing of aria-disabled, so the two would differ: say it here, for hover
+   and press as well, where a button's own colors would come back. */
 @media (forced-colors: active) {
-  .ds-btn[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  .ds-btn[aria-disabled="true"],
+  .ds-btn[aria-disabled="true"]:is(:hover, :active) { color: GrayText; border-color: GrayText; }
 }
 
 /* Stacked rather than side by side — same relationship, other axis. */
@@ -3177,6 +3193,8 @@ html:has(.ds-modal[open]) {
                                                             bar still reads as a bar */
     --ds-scrim:             rgba(10, 9, 8, 0.72);        /* denser: the page beneath is
                                                             already dark */
+    --ds-scroll-shadow:     rgba(0, 0, 0, 0.5);          /* stronger: the box's ground is
+                                                            already dark */
     --ds-accent-strong:     #6ba8da;                     /* headings, 6.8:1 */
     --ds-accent-wash:       #22344a;
     --ds-tint-warm:         #282622;
@@ -3292,6 +3310,8 @@ html:has(.ds-modal[open]) {
     --ds-chrome:            #262119;                     /* lifted off the canvas so the
                                                             bar still reads as a bar */
     --ds-scrim:             rgba(10, 9, 8, 0.72);        /* denser: the page beneath is
+                                                            already dark */
+    --ds-scroll-shadow:     rgba(0, 0, 0, 0.5);          /* stronger: the box's ground is
                                                             already dark */
     --ds-accent-strong:     #6ba8da;                     /* headings, 6.8:1 */
     --ds-accent-wash:       #22344a;
@@ -3560,7 +3580,7 @@ html:has(.ds-modal[open]) {
    16px, and 4px between list items where the page has 8px. */
 :where(.ds-sidebar) :where(p, ul, ol, dl) { margin-bottom: var(--ds-space-2); }
 :where(.ds-sidebar li:not(:last-child)) { margin-bottom: var(--ds-space-1); }
-/* The sidebar's headings, h2 and h3, are panel labels: the rule is with
+/* The sidebar's own headings, h2 and h3, are panel labels: the rule is with
    .ds-panel-label. The page's own h2, at 24px beside 13px text, wraps onto
    two lines in a column this narrow, and the label sets a heading apart by
    its treatment, where a smaller size would be smaller than the text. */
