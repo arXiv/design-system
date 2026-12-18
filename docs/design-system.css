@@ -2406,13 +2406,14 @@ legend ~ :is(.ds-hint, .field-error, .field-warning, .field-info, .field-message
    messages the line takes the worst tier: the warning and error rules come
    after the first rule, in that order, and each one outranks the one before.
    The group's own message comes before its options; an option's own message
-   comes after that option and does not mark the group. */
-fieldset.ds-field:has(> :is(.field-error, .field-warning, .field-info, .field-messages):not(.ds-check ~ *)) {
+   comes after that option and does not mark the group. A message that is
+   empty or hidden, waiting for a script to fill it, draws no line. */
+fieldset.ds-field:has(> :is(.field-error, .field-warning, .field-info, .field-messages):not(.ds-check ~ *, [hidden], :empty)) {
   border-inline-start: 3px solid var(--ds-info-border);
   padding-inline-start: var(--ds-space-3);
 }
-fieldset.ds-field:has(> .field-warning:not(.ds-check ~ *), > .field-messages:not(.ds-check ~ *) > .field-warning) { border-inline-start-color: var(--ds-warning-fg); }
-fieldset.ds-field:has(> .field-error:not(.ds-check ~ *), > .field-messages:not(.ds-check ~ *) > .field-error) { border-inline-start-color: var(--ds-error-border); }
+fieldset.ds-field:has(> .field-warning:not(.ds-check ~ *, [hidden], :empty), > .field-messages:not(.ds-check ~ *, [hidden]) > .field-warning:not([hidden], :empty)) { border-inline-start-color: var(--ds-warning-fg); }
+fieldset.ds-field:has(> .field-error:not(.ds-check ~ *, [hidden], :empty), > .field-messages:not(.ds-check ~ *, [hidden]) > .field-error:not([hidden], :empty)) { border-inline-start-color: var(--ds-error-border); }
 
 /* Rejected state. Specificity, not !important — .ds-input.is-invalid
    already outweighs .ds-input. */
