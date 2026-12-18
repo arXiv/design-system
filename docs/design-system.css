@@ -1743,9 +1743,11 @@ button:not(.is-failed) > svg.ds-copy-failed,
 .ds-btn-text:is(:disabled, [aria-disabled="true"]),
 .ds-btn-text:is(:disabled, [aria-disabled="true"]):is(:hover, :active) { background: none; color: var(--ds-btn-text-fg-disabled); }
 /* In forced colors the browser draws a disabled button in GrayText and knows
-   nothing of aria-disabled, so the two would differ: say it here. */
+   nothing of aria-disabled, so the two would differ: say it here, for hover
+   and press as well, where a button's own colors would come back. */
 @media (forced-colors: active) {
-  .ds-btn[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  .ds-btn[aria-disabled="true"],
+  .ds-btn[aria-disabled="true"]:is(:hover, :active) { color: GrayText; border-color: GrayText; }
 }
 
 /* Stacked rather than side by side — same relationship, other axis. */
