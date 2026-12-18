@@ -892,7 +892,14 @@
   &lt;/button&gt;
 &lt;/fieldset&gt;
 
-&lt;script src="reorder-list.js" defer&gt;&lt;/script&gt;</code></pre>
+&lt;script src="reorder-list.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- a form that has to work without JavaScript, or whose Add button has no template:
+     a copy of its main action, first in the form --&gt;
+&lt;form class="ds-form" action="…" method="post"&gt;
+  &lt;button class="is-sr-only" type="submit" name="action" value="continue" tabindex="-1" aria-hidden="true"&gt;Continue&lt;/button&gt;
+  …
+&lt;/form&gt;</code></pre>
           <dl>
             <dt>.ds-reorder-list</dt>
             <dd>An <code>&lt;ol&gt;</code>, because the order means something. One
@@ -927,8 +934,17 @@
             <dt>type="submit"</dt>
             <dd>On every button, with a <code>name</code> and a <code>value</code>. Without
             JavaScript each button submits the form, and the server returns the page with the
-            change made. With it, the script cancels the submit and makes the change in the
-            page.</dd>
+            change made. With it, the script makes each one <code>type="button"</code> and makes
+            the change in the page.</dd>
+            <dt>Enter in a text field</dt>
+            <dd>Enter in a text field presses the first submit button in the form. With the script
+            that is the form's own action, because the list's buttons are no longer submit buttons.
+            Two kinds of form need more: one that has to work without JavaScript, where the first
+            submit button is the first row's Move up, and one whose Add button has no template and
+            so still submits. Such a form starts with a copy of its main action, as the code above
+            shows: hidden from view with <code>.is-sr-only</code>, out of the tab order with
+            <code>tabindex="-1"</code>, and hidden from a screen reader with
+            <code>aria-hidden="true"</code>. The button a reader sees stays where it is.</dd>
             <dt>&lt;template&gt;</dt>
             <dd>The row a new item starts from, as the first child of the list. The script copies
             it and gives each <code>id</code> in the copy a number of its own. Without a template,
