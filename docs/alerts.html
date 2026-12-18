@@ -347,6 +347,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
+&lt;div role="alert"&gt;&lt;/div&gt;   &lt;!-- in the page from the start, and empty; if the work fails, the script puts the error alert into it --&gt;
 
 &lt;!-- for a small action, a line of text beside the control that started it --&gt;
 &lt;p role="status"&gt;
@@ -367,7 +368,13 @@
             <dt>role="status"</dt>
             <dd>On a container that is in the page as it loads. The script puts the alert, or the
             line of text, into it when the work starts, so a screen reader says it without moving
-            focus, and puts the result into it when the work ends. A page that reloads to show progress needs no role.</dd>
+            focus. When the work succeeds, the script puts the result into it in place of the
+            spinner. A page that reloads to show progress needs no role.</dd>
+            <dt>role="alert"</dt>
+            <dd>On a second container, straight after the first, in the page as it loads and
+            empty. When the work fails, the script empties the status container and puts the error
+            into this one. An error cannot wait, so a screen reader says it at once, like every
+            error alert. The error shows where the spinner was.</dd>
           </dl>
         </div>
       </details>
