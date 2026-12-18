@@ -1383,7 +1383,10 @@ button:not(.is-failed) > svg.ds-copy-failed,
     var(--ds-scroll-box-bg);
   margin: 0 0 var(--ds-space-4);
 }
-.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: 2px; }
+/* The focus ring is drawn inside the box's own edge. A box often fills a
+   container that clips what leaves it, such as a card with a header bar, and
+   a ring outside the box is cut off there (WCAG 2.4.7). */
+.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
 .ds-scroll-box > :first-child { margin-block-start: 0; }
 .ds-scroll-box > :last-child { margin-block-end: 0; }
 .ds-scroll-box :is(h2, h3, h4) { font-size: 1rem; }
