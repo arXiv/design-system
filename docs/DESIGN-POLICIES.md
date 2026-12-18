@@ -37,7 +37,7 @@ arXiv's compliance floor is **WCAG 2.1 Level AA** — the standard the Accessibl
 
 ## Typography
 
-- **The type family is IBM Plex, plus STIX Two Math for notation.** Adding a face or a family is a decision, recorded here. `typography.html` holds what each face is for, the sizes, weights and font stacks.
+- **The type family is IBM Plex, plus STIX Two Math for notation.** IBM Plex has four families here: Sans, Sans Condensed, Mono and Serif. Each is used at four weights, Regular (400), Medium (500), SemiBold (600) and Bold (700), upright and italic. No other weight is loaded, and nothing lighter than Regular. STIX Two Math is used at Regular only. Adding a family, a weight or a style is a decision, recorded here. `typography.html` holds what each face is for, the sizes and the font stacks.
 - **Fonts are served from arXiv's own static assets**, self-hosted. This one is a hard constraint rather than a default: an external font service (Google Fonts, Adobe Typekit, a CDN) makes every reader's visit observable by a third party and makes the archive's rendering depend on someone else staying up. Neither is acceptable for a permanent record.
 
 ## Design tokens
