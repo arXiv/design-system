@@ -629,10 +629,15 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* ── Panel label (.ds-panel-label) — typography.html
    Condensed caps. Never set it on something interactive: at this size and
-   letter spacing it reads as a heading, not a control. A heading in a
-   sidebar takes the same treatment with no class (layouts.html). */
+   letter spacing it reads as a heading, not a control. A sidebar's own
+   heading takes the same treatment with no class (layouts.html): an h2 or h3
+   that is a child of the sidebar, or of a section of it. A section that is
+   itself a component, with a .ds- class, is left out, and the rule goes no
+   deeper, so a card, a scrolling box or a paper's part placed in a sidebar
+   keeps its own headings. */
 .ds-panel-label,
-:where(.ds-sidebar) :is(h2, h3) {
+:where(.ds-sidebar) > :is(h2, h3),
+:where(.ds-sidebar) > :where(:not([class^="ds-"], [class*=" ds-"])) > :is(h2, h3) {
   font-family: var(--ds-font-condensed);
   font-size: 0.75rem;
   font-weight: 600;
@@ -3530,7 +3535,7 @@ html:has(.ds-modal[open]) {
    16px, and 4px between list items where the page has 8px. */
 :where(.ds-sidebar) :where(p, ul, ol, dl) { margin-bottom: var(--ds-space-2); }
 :where(.ds-sidebar li:not(:last-child)) { margin-bottom: var(--ds-space-1); }
-/* The sidebar's headings, h2 and h3, are panel labels: the rule is with
+/* The sidebar's own headings, h2 and h3, are panel labels: the rule is with
    .ds-panel-label. The page's own h2, at 24px beside 13px text, wraps onto
    two lines in a column this narrow, and the label sets a heading apart by
    its treatment, where a smaller size would be smaller than the text. */
