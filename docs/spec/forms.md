@@ -81,11 +81,11 @@ components:
         does: "The group's own message, after the legend and after the group's hint when there is one, before the options. A line then runs down the side of the whole group, in the color of the message's tier. The three tiers work the same way, and only the color differs. With several messages (`.field-messages`) the line takes the worst tier. No option takes `.is-invalid`, `.is-warning`, `.is-info` or `aria-invalid`: none of them is the problem, and marking the first one says that it is."
       - name: "role=\"radiogroup\", aria-required=\"true\""
         does: "On the `<fieldset>` of a required group of radio buttons, and no `required` on the options. Required belongs to the question, not to one answer. With `required` on an option, Chrome reports every option that is not chosen as invalid from the moment the page loads. The legend still names the group. A group that may be left empty takes neither attribute."
-      - name: "aria-describedby"
+      - name: "[aria-describedby]"
         does: "On the `<fieldset>`, naming the hint first when there is one, then the message, so a screen reader reads them with the question."
       - name: ".is-sr-only"
         does: "The word “Error:” or “Warning:” at the start of the message. A group of checkboxes cannot take `aria-invalid` as a single control can, so the message of every group says its tier in words. An info message says what changed and needs no prefix."
-      - name: "novalidate"
+      - name: "[novalidate]"
         does: "On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` and `aria-required=\"true\"` on every single control that is required: a screen reader still says so."
     notes:
       - "Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)"
@@ -395,9 +395,9 @@ Fields can be in three possible states: normal, validated, or disabled. Validati
 
 - `.field-error, .field-warning, .field-info` — The group's own message, after the legend and after the group's hint when there is one, before the options. A line then runs down the side of the whole group, in the color of the message's tier. The three tiers work the same way, and only the color differs. With several messages (`.field-messages`) the line takes the worst tier. No option takes `.is-invalid`, `.is-warning`, `.is-info` or `aria-invalid`: none of them is the problem, and marking the first one says that it is.
 - `role="radiogroup", aria-required="true"` — On the `<fieldset>` of a required group of radio buttons, and no `required` on the options. Required belongs to the question, not to one answer. With `required` on an option, Chrome reports every option that is not chosen as invalid from the moment the page loads. The legend still names the group. A group that may be left empty takes neither attribute.
-- `aria-describedby` — On the `<fieldset>`, naming the hint first when there is one, then the message, so a screen reader reads them with the question.
+- `[aria-describedby]` — On the `<fieldset>`, naming the hint first when there is one, then the message, so a screen reader reads them with the question.
 - `.is-sr-only` — The word “Error:” or “Warning:” at the start of the message. A group of checkboxes cannot take `aria-invalid` as a single control can, so the message of every group says its tier in words. An info message says what changed and needs no prefix.
-- `novalidate` — On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` and `aria-required="true"` on every single control that is required: a screen reader still says so.
+- `[novalidate]` — On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` and `aria-required="true"` on every single control that is required: a screen reader still says so.
 
 > Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)
 
