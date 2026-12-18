@@ -9,7 +9,7 @@ components:
     summary: "A flexible and unopinionated white surface with a hairline border and 8px radius."
     classes:
       - name: ".ds-card"
-        does: "The box: white surface, hairline `--ds-border`, 8px radius, padding from the scale. Its first and last children have no outer margin, because the padding is the space at the edges. It sets `position: relative`, so a margin note or an anchored pill measures from it. Its own paragraphs, the `<p>` elements directly inside it, are already in `--ds-text-muted`; a component inside keeps its own color. Set between paragraphs, the card keeps a paragraph’s space below it. A checkbox or radio option (`.ds-check`) that follows a card sits the same 16px below it."
+        does: "The box: white surface, hairline `--ds-border`, 8px radius, padding from the scale. Its first and last children have no outer margin, because the padding is the space at the edges. It sets `position: relative`, so a margin note or an anchored pill measures from it. Its own paragraphs, the `<p>` elements directly inside it, are already in `--ds-text-muted`; a component inside keeps its own color. Set between paragraphs, the card keeps a paragraph’s space below it. A checkbox or radio option (`.ds-check`) or a field (`.ds-field`) that follows a card sits the same 16px below it."
       - name: ".ds-internal"
         does: "On a parent, usually `<html>` or `<body>`. Re-points the accent to Access Lime for everything inside. Nothing on the card itself changes. The basic card has no accent of its own, so it looks the same on both surfaces; what changes is everything inside it that reaches for the accent, such as the button."
   - id: data-cards
@@ -21,7 +21,7 @@ components:
       - name: "dl > div"
         does: "One pair per `<div>`, `<dt>` label then `<dd>` value. Pairs sit side by side when the card is wide enough for two and stack in one column when it is not; a hairline separates them in both directions."
       - name: "dt, dd"
-        does: "The label is small, condensed and uppercased by CSS: type it in sentence case. The value is in IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors."
+        does: "The label is 12px, condensed and uppercased by CSS, like a panel label: type it in sentence case. The value is 14px IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors."
       - name: ".ds-internal"
         does: "The top edge takes Access Lime. The markup is the public one."
     notes:
@@ -112,7 +112,7 @@ A flexible and unopinionated white surface with a hairline border and 8px radius
 </div>
 ```
 
-- `.ds-card` — The box: white surface, hairline `--ds-border`, 8px radius, padding from the scale. Its first and last children have no outer margin, because the padding is the space at the edges. It sets `position: relative`, so a margin note or an anchored pill measures from it. Its own paragraphs, the `<p>` elements directly inside it, are already in `--ds-text-muted`; a component inside keeps its own color. Set between paragraphs, the card keeps a paragraph’s space below it. A checkbox or radio option (`.ds-check`) that follows a card sits the same 16px below it.
+- `.ds-card` — The box: white surface, hairline `--ds-border`, 8px radius, padding from the scale. Its first and last children have no outer margin, because the padding is the space at the edges. It sets `position: relative`, so a margin note or an anchored pill measures from it. Its own paragraphs, the `<p>` elements directly inside it, are already in `--ds-text-muted`; a component inside keeps its own color. Set between paragraphs, the card keeps a paragraph’s space below it. A checkbox or radio option (`.ds-check`) or a field (`.ds-field`) that follows a card sits the same 16px below it.
 
 **Internal**
 
@@ -147,7 +147,7 @@ Intended for organizing metadata and other reference information: the facts abou
 
 - `.ds-card.ds-card--data` — On a `<section>` with an `aria-label`, which makes it a named region. A tinted ground (`--ds-tint-warm`) and a 4px top edge in the accent, so it reads as reference rather than content. No padding of its own: the pairs have it.
 - `dl > div` — One pair per `<div>`, `<dt>` label then `<dd>` value. Pairs sit side by side when the card is wide enough for two and stack in one column when it is not; a hairline separates them in both directions.
-- `dt, dd` — The label is small, condensed and uppercased by CSS: type it in sentence case. The value is in IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors.
+- `dt, dd` — The label is 12px, condensed and uppercased by CSS, like a panel label: type it in sentence case. The value is 14px IBM Plex Mono and wraps anywhere, so a long address or identifier stays inside the card. A value that goes somewhere is an `<a href>` and takes the ordinary link colors.
 
 **Internal**
 

@@ -96,9 +96,12 @@
             <li><a href="#modifiers">Modifiers</a></li>
             <li><a href="#single-line">Single line</a></li>
             <li><a href="#dismissible">Dismissible</a></li>
+            <li><a href="#work-in-progress">Work in progress</a></li>
+            <li><a href="#several-of-one-kind">Several alerts of one kind</a></li>
             <li><a href="#rules">Rules</a></li>
             <li><a href="#placement">Placement</a></li>
             <li><a href="#writing-the-message">Writing the message</a></li>
+            <li><a href="#info-alert-or-note">Info alert or note</a></li>
             <li><a href="#spec">Spec</a></li>
             <li><a href="#status-tokens">Status tokens</a></li>
           </ol>
@@ -315,6 +318,161 @@
       </details>
     </div>
   </section>
+  <section>
+    <h3 id="work-in-progress">Work in progress</h3>
+    <p class="ds-section-desc">When the reader has to wait for work that takes more than a moment, such as files being processed, an info alert says so, and a spinner takes the icon's place. The words say what is happening and what happens next. The spinner only shows that the work is still going on. When the work ends, the result takes the alert's place: a success or an error.</p>
+    <div class="ds-card">
+      <details class="ds-marginalia">
+        <summary><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="is-sr-only">Note</span></summary>
+        <p class="ds-marginalia-body ds-annotation">Meets accessibility guidelines <a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">WCAG 2.2 SC 2.2.2</a> Pause, Stop, Hide (Level A) and <a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">WCAG 2.2 SC 4.1.3</a> Status Messages (Level AA). A spinner may keep turning only while real work is in progress. Nothing is in progress on this page, so each example stops after five seconds.</p>
+      </details>
+      <div class="spinner-demo">
+        <div class="ds-alert">
+          <svg class="ds-alert-icon ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+          <div class="ds-alert-content"><p class="ds-alert-title">Processing your files</p><p>This can take a minute. This page updates when processing has finished.</p></div>
+        </div>
+        <p><svg class="ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Saving your changes</p>
+        <button class="ds-btn ds-btn-text ds-btn-compact" type="button" data-spin-again>Turn the spinners again</button>
+      </div>
+      <details class="ds-acc"><summary>Relevant code</summary>
+        <div class="ds-acc-body">
+<pre><code>&lt;div role="status"&gt;   &lt;!-- in the page from the start; the script puts the alert into it --&gt;
+  &lt;div class="ds-alert"&gt;
+    &lt;svg class="ds-alert-icon ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;
+      &lt;path d="M21 12a9 9 0 1 1-6.219-8.56"/&gt;
+    &lt;/svg&gt;
+    &lt;div class="ds-alert-content"&gt;
+      &lt;p class="ds-alert-title"&gt;Processing your files&lt;/p&gt;
+      &lt;p&gt;This can take a minute. This page updates when processing has finished.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div role="alert"&gt;&lt;/div&gt;   &lt;!-- in the page from the start, and empty; if the work fails, the script puts the error alert into it --&gt;
+
+&lt;!-- for a small action, a line of text beside the control that started it --&gt;
+&lt;p role="status"&gt;
+  &lt;svg class="ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;
+    &lt;path d="M21 12a9 9 0 1 1-6.219-8.56"/&gt;
+  &lt;/svg&gt;
+  Saving your changes
+&lt;/p&gt;</code></pre>
+          <dl>
+            <dt>.ds-spinner</dt>
+            <dd>On the inline SVG, the <code>loader-circle</code> <a href="icons.html">icon</a>,
+            which is three quarters of a ring. It turns once a second. In an
+            alert it goes on the icon, beside <code>.ds-alert-icon</code>, and takes the icon's
+            size. In a line of text it is the height of a letter and takes the text's color. With
+            reduced motion it stands still, and the words still say what is happening.</dd>
+            <dt>aria-hidden="true"</dt>
+            <dd>On the SVG. A screen reader hears the words, never the spinner, so a spinner never
+            stands alone: it always has words beside it.</dd>
+            <dt>role="status"</dt>
+            <dd>On a container that is in the page as it loads. The script puts the alert, or the
+            line of text, into it when the work starts, so a screen reader says it without moving
+            focus. When the work succeeds, the script puts the result into it in place of the
+            spinner. A page that reloads to show progress needs no role.</dd>
+            <dt>role="alert"</dt>
+            <dd>On a second container, straight after the first, in the page as it loads and
+            empty. When the work fails, the script empties the status container and puts the error
+            into this one. An error cannot wait, so a screen reader says it at once, like every
+            error alert. The error shows where the spinner was.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+    <ul class="notes">
+      <li><strong>Only for a wait the reader notices.</strong> Work that ends within about a second shows no spinner: an alert that appears and goes at once is a distraction.</li>
+      <li><strong>Say what happens next.</strong> “This page updates when processing has finished” tells the reader whether to wait, reload or come back later.</li>
+      <li><strong>The spinner goes when the work ends.</strong> The result takes its place: a success alert, or an error alert that says what to do. A spinner that keeps turning after the work has ended, or failed, tells the reader to keep waiting.</li>
+      <li><strong>An alert for the page's main work, a line of text for a small action.</strong> Processing files is what the page is for, so it gets the alert. Saving one setting gets a line of text beside the control.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3 id="several-of-one-kind">Several alerts of one kind</h3>
+    <p class="ds-section-desc">When several alerts of one kind would show in the same place, such as two successes after an upload, they share one alert: a title, then a bulleted list with one item for each. A reader then meets one alert of each kind, most severe first: error, warning, success, info. One alert on its own stays as it is, with no list.</p>
+    <div class="ds-card">
+      <details class="ds-marginalia">
+        <summary><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="is-sr-only">Note</span></summary>
+        <p class="ds-marginalia-body ds-annotation">Meets accessibility guideline <a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html">WCAG 2.2 SC 1.3.1</a> Info and Relationships (Level A). A screen reader says how many items the list holds.</p>
+      </details>
+      <div>
+        <p class="ds-panel-label">Each item a plain sentence</p>
+        <div class="ds-alert ds-alert--success">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">Upload complete</p>
+            <ul>
+              <li>7 files were added to your submission.</li>
+              <li>TeX source was detected, which is a supported format.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-alert ds-alert--warning">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">2 warnings</p>
+            <ul>
+              <li>The scan marked 2 files as unused. Untick any file you want to keep.</li>
+              <li>main.tex refers to figure3.pdf, which was not uploaded. Go back to <a href="#">Upload Files</a> to add it.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="ds-panel-label">Each item with a title of its own, where the text cannot be rewritten</p>
+        <div class="ds-alert ds-alert--warning">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">2 warnings</p>
+            <ul>
+              <li><strong>Review the files marked for deletion.</strong> The scan marked 2 files as unused. Untick any file you want to keep.</li>
+              <li><strong>A file is missing.</strong> main.tex refers to figure3.pdf, which was not uploaded. Go back to <a href="#">Upload Files</a> to add it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <details class="ds-acc"><summary>Relevant code</summary>
+        <div class="ds-acc-body">
+<pre><code>&lt;div class="ds-alert ds-alert--warning"&gt;
+  &lt;svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;
+    &lt;!-- Lucide icon paths --&gt;
+  &lt;/svg&gt;
+  &lt;div class="ds-alert-content"&gt;
+    &lt;p class="ds-alert-title"&gt;2 warnings&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;The scan marked 2 files as unused. Untick any file you want to keep.&lt;/li&gt;
+      &lt;li&gt;main.tex refers to figure3.pdf, which was not uploaded. Go back to &lt;a href="…"&gt;Upload Files&lt;/a&gt; to add it.&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- where the text of each alert cannot be rewritten: its title leads its item --&gt;
+&lt;li&gt;&lt;strong&gt;A file is missing.&lt;/strong&gt; main.tex refers to figure3.pdf, which was not uploaded.&lt;/li&gt;</code></pre>
+          <dl>
+            <dt>.ds-alert-title</dt>
+            <dd>One title for the whole list. It names the situation when the items share one,
+            such as “Upload complete”. When they do not, it is the kind and the count: “2 warnings”.
+            Derive the count from the items.</dd>
+            <dt>&lt;ul&gt;</dt>
+            <dd>One <code>&lt;li&gt;</code> for each alert that was joined, in the order they
+            happened. Bullets, not numbers: the order means nothing. A
+            <a href="forms.html#alerts-in-forms">form's error summary</a> is the one numbered list,
+            because each of its rows links to a field, in the order of the page.</dd>
+            <dt>&lt;li&gt;</dt>
+            <dd>A plain sentence or two that stands on its own, with no title. This is the form to
+            aim for. See <a href="#writing-the-message">Writing the message</a>.</dd>
+            <dt>&lt;li&gt;&lt;strong&gt;</dt>
+            <dd>The other form, for an app that gathers its alerts as they are raised and cannot
+            rewrite them: each item keeps its own title as a bold lead, ending in a full stop,
+            then its text. Use one form or the other across an app, not both.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+    <ul class="notes">
+      <li><strong>Never mix kinds in one alert.</strong> A warning inside a red alert, or a success inside a yellow one, takes the meaning away from the color and the icon. Two kinds make two alerts.</li>
+      <li><strong>Only alerts that share a place.</strong> An alert that belongs beside the content it refers to stays there, and is not moved into a list at the top of the page.</li>
+    </ul>
+  </section>
 
 
   <h2 id="rules">Rules</h2>
@@ -344,6 +502,17 @@
       <li><strong>Focus on action:</strong> Stay focused on what the user needs to do, do not explain what went wrong internally. “Enter a complete email address” is better than “Validation failed”.</li>
       <li><strong>arXiv’s voice:</strong> Plain, jargon-free, contraction-free, and we never blame the user. “The file failed to render” is better than “You uploaded a bad file”.</li>
       <li><strong>One row when possible:</strong> Shorter is better. Alerts should not crowd out the content they are supporting.</li>
+      <li><strong>In a list, each item stands on its own:</strong> When <a href="#several-of-one-kind">several alerts share one</a>, write each item as a plain sentence or two that says what happened and what to do, without a title: “7 files were added to your submission.”</li>
+    </ul>
+  </section>
+
+  <!-- ───────── Info alert or note ───────── -->
+  <section>
+    <h3 id="info-alert-or-note">Info alert or note</h3>
+    <p class="ds-section-desc">Both can hold a passage that is not a result, a warning or an error. What the reader has to do with it decides which one.</p>
+    <ul class="notes">
+      <li><strong>Info alert:</strong> One thing worth knowing here, which needs no action. Reading is optional. It is short and has no label. For example: “Looking for the arXiv license? It is part of the Submission Agreement and does not need to be explicitly chosen.”</li>
+      <li><strong>Note:</strong> Guidance or a requirement for the task, to read before acting. It has a label that says what it is, and it can be longer. See <a href="messages.html#notes">Notes</a>.</li>
     </ul>
   </section>
 
@@ -418,6 +587,19 @@
       var wasInside = d.contains(document.activeElement);
       d.removeAttribute('open');
       if (wasInside) d.querySelector('summary').focus();
+    });
+  });
+</script>
+<script>
+  // Docs only. Nothing is in progress on this page, so the example spinners stop after
+  // five turns (docs.css); this button starts them again.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-spin-again]');
+    if (!b) return;
+    b.parentNode.querySelectorAll('.ds-spinner').forEach(function (s) {
+      s.style.animation = 'none';
+      void s.getBoundingClientRect();   // the browser has to see the animation gone before it can start again
+      s.style.animation = '';
     });
   });
 </script>

@@ -64,7 +64,7 @@ arXiv's compliance floor is **WCAG 2.1 Level AA** — the standard the Accessibl
 - **Use the palette.** All colors must come from the palette on `colors.html`, defined in `design-system.css`. Do not introduce one-off hex values.
 - **Two tints.** The system has two tints: warm (`--ds-tint-warm`) and accent (`--ds-tint-accent`, blue on public pages and a lime wash inside `.ds-internal`). A component fill uses a tint or a status color. A new fill color is discussed with the design team first and is never added without that step.
 - **Warm gray ladder:** The palette provides specific stops for specific contrast needs:
-  - `--ds-text-disabled` (`#aeaaa4`) — disabled/exempt states only (2.3:1, below AA thresholds)
+  - `--ds-text-disabled` (`#aeaaa4`) — disabled states only. Disabled controls are exempt from contrast minimums, and this gray has no minimum of its own.
   - `--ds-border-strong` (`#89837a`) — interactive UI boundaries: borders, switch edges, arrows (3.76:1 on white, passes 3:1)
   - `--ds-text-muted` (`#6b6459`) — body-weight text, muted labels (5.83:1 on white, passes 4.5:1)
 - **Semantic colors:** Use danger tokens (`--ds-danger`) only for destructive actions and error states. Not for brand accents.

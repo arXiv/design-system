@@ -25,7 +25,7 @@ components:
       - name: "Icons"
         does: "Any `.ds-btn` accepts an inline SVG. The stylesheet sizes it in `em`, blocks the baseline gap, and stops it shrinking beside a long label. Set `stroke=\"currentColor\"` and nothing else."
       - name: "Disabled"
-        does: "A disabled button keeps its shape and takes the muted label. A button with a box also takes a flat gray wash. The text button has no box, so it stays text only, in a paler gray that is at least 3:1 from the active blue, so the state does not rely on color alone ([WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)). The look is the same with `disabled` and with `aria-disabled=\"true\"`. An action that is merely not available yet takes `aria-disabled` instead — see [Forms](forms.md#validation)."
+        does: "A disabled button keeps its shape, and its label takes the disabled text color, `--ds-text-disabled`, as a disabled field, checkbox or link does. A button with a box also takes a flat gray wash. The text button has no box, so it stays text only, in a paler gray that is at least 3:1 from the active blue, so the state does not rely on color alone ([WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)). The look is the same with `disabled` and with `aria-disabled=\"true\"`. An action that is merely not available yet takes `aria-disabled` instead — see [Forms](forms.md#validation)."
     notes:
       - "When to use a text button vs a text link: Use a text button for actions that do not navigate to a new page. Use a text link when navigating to a new page or to an anchor link on the same page."
   - id: links-styled-as-buttons
@@ -109,7 +109,7 @@ components:
       - name: ".ds-btn-group--stack"
         does: "The same relationship on the other axis. Items align to the start rather than stretching."
       - name: ".ds-btn-group--end"
-        does: "Pushes the group to the trailing edge. This is the standard action area at the end of a form, where the primary action comes last. It sits 24px below the form's content. A rule above it is a bare `<hr>`; see [Forms](forms.md). On a phone the buttons stack at full width in the order of the HTML, so the primary action is at the bottom and the order on screen matches the order of the Tab key. To stack them in another order, change the order in the HTML."
+        does: "Pushes the group to the trailing edge. This is the standard action row at the end of a form, where the primary action comes last. It sits 24px below the form's content. A rule above it is a bare `<hr>`; see [Forms](forms.md). On a phone the buttons stack at full width in the order of the HTML, so the primary action is at the bottom and the order on screen matches the order of the Tab key. To stack them in another order, change the order in the HTML."
       - name: ".ds-btn-group--split"
         does: "One choice at each end, for a pair that goes opposite ways — Back against Continue in a stepped form."
   - id: a-group-of-toggles
@@ -168,7 +168,7 @@ arXiv has three button tiers: primary, secondary, and a quiet text-only button (
 - `Quiet tier` — The text button borrows the link’s quietness, not its identity: Link Blue, never underlined, and hover is a background wash — the same feedback the other buttons give. Underlines stay with links, so a reader can still tell “this navigates” from “this acts here.”
 - `No outline tier` — The secondary is already white fill plus border, and on a white canvas a transparent fill is the same pixels as a white one.
 - `Icons` — Any `.ds-btn` accepts an inline SVG. The stylesheet sizes it in `em`, blocks the baseline gap, and stops it shrinking beside a long label. Set `stroke="currentColor"` and nothing else.
-- `Disabled` — A disabled button keeps its shape and takes the muted label. A button with a box also takes a flat gray wash. The text button has no box, so it stays text only, in a paler gray that is at least 3:1 from the active blue, so the state does not rely on color alone ([WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)). The look is the same with `disabled` and with `aria-disabled="true"`. An action that is merely not available yet takes `aria-disabled` instead — see [Forms](forms.md#validation).
+- `Disabled` — A disabled button keeps its shape, and its label takes the disabled text color, `--ds-text-disabled`, as a disabled field, checkbox or link does. A button with a box also takes a flat gray wash. The text button has no box, so it stays text only, in a paler gray that is at least 3:1 from the active blue, so the state does not rely on color alone ([WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)). The look is the same with `disabled` and with `aria-disabled="true"`. An action that is merely not available yet takes `aria-disabled` instead — see [Forms](forms.md#validation).
 
 > When to use a text button vs a text link: Use a text button for actions that do not navigate to a new page. Use a text link when navigating to a new page or to an anchor link on the same page.
 
@@ -289,7 +289,7 @@ A set of related buttons with a parent container class that spaces them appropri
 
 **Right-aligned actions — .ds-btn-group--end**
 
-- `.ds-btn-group--end` — Pushes the group to the trailing edge. This is the standard action area at the end of a form, where the primary action comes last. It sits 24px below the form's content. A rule above it is a bare `<hr>`; see [Forms](forms.md). On a phone the buttons stack at full width in the order of the HTML, so the primary action is at the bottom and the order on screen matches the order of the Tab key. To stack them in another order, change the order in the HTML.
+- `.ds-btn-group--end` — Pushes the group to the trailing edge. This is the standard action row at the end of a form, where the primary action comes last. It sits 24px below the form's content. A rule above it is a bare `<hr>`; see [Forms](forms.md). On a phone the buttons stack at full width in the order of the HTML, so the primary action is at the bottom and the order on screen matches the order of the Tab key. To stack them in another order, change the order in the HTML.
 
 **One choice at each end — .ds-btn-group--split**
 

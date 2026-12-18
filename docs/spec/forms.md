@@ -21,7 +21,7 @@ components:
       - name: ".ds-hint"
         does: "Help text, after the control. Give it an `id` and name it in the control's `aria-describedby`. Say what good input looks like *before* someone gets it wrong. Every hint sits 4px from what it describes."
       - name: "<fieldset>, <legend class=\"ds-label\">"
-        does: "A group of controls that answer one question, such as a radio group: a `<fieldset class=\"ds-field\">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type=\"radio\"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`."
+        does: "A group of controls that answer one question, such as a radio group: a `<fieldset class=\"ds-field\">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type=\"radio\"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`. See [Validation](#validation) for a group with a message of its own."
       - name: ".ds-check"
         does: "A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target. An option's own hint goes right after it and lines up with its text; name it in the input's `aria-describedby`."
       - name: "<hr>, .ds-btn-group--end"
@@ -77,8 +77,19 @@ components:
         does: "On the control. The label and hint stay; the control grays out and leaves the tab order. For a control that could explain why it is unavailable, prefer `aria-disabled=\"true\"`, which looks the same; on a field, pair it with `readonly`, because `aria-disabled` alone does not stop typing. A checkbox or radio has no `readonly`: the page's script cancels the click while the control is locked. Its box and its label gray out the same way with either attribute, and a ticked one keeps its mark. See the accessibility essentials."
       - name: "aria-describedby=\"hb-h hb-m\""
         does: "Names the hint first, then the message, so a screen reader reads them in the order they appear."
+      - name: ".field-error, .field-warning, .field-info"
+        does: "The group's own message, after the legend and after the group's hint when there is one, before the options. A line then runs down the side of the whole group, in the color of the message's tier. The three tiers work the same way, and only the color differs. With several messages (`.field-messages`) the line takes the worst tier. No option takes `.is-invalid`, `.is-warning`, `.is-info` or `aria-invalid`: none of them is the problem, and marking the first one says that it is."
+      - name: "role=\"radiogroup\", aria-required=\"true\""
+        does: "On the `<fieldset>` of a required group of radio buttons, and no `required` on the options. Required belongs to the question, not to one answer. With `required` on an option, Chrome reports every option that is not chosen as invalid from the moment the page loads. The legend still names the group. A group that may be left empty takes neither attribute."
+      - name: "[aria-describedby]"
+        does: "On the `<fieldset>`, naming the hint first when there is one, then the message, so a screen reader reads them with the question."
+      - name: ".is-sr-only"
+        does: "The word “Error:” or “Warning:” at the start of the message. A group of checkboxes cannot take `aria-invalid` as a single control can, so the message of every group says its tier in words. An info message says what changed and needs no prefix."
+      - name: "[novalidate]"
+        does: "On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` and `aria-required=\"true\"` on every single control that is required: a screen reader still says so."
     notes:
       - "Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)"
+      - "Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) Use of Color (Level A)"
   - id: alerts-in-forms
     title: "Alerts in forms"
     summary: "Repeat the problems below the page heading using an alert component. Errors are grouped into alerts by disposition (error, warning, info) and are not mixed. Each alert holds an ordered list of items. See [Alerts](alerts.md) for full documentation. Below is an example of using an alert specifically for validation."
@@ -90,7 +101,7 @@ components:
       - name: ".ds-alert-title"
         does: "Includes the count. The body under it says what that severity means for the reader: whether they may continue."
       - name: "<ol>"
-        does: "One row per problem, each an `<a>` linking to its field. Rows repeat the field name even when several name the same field: without it the reader cannot tell whether three problems mean one field to visit or three. Derive every count and every row from the field results; a summary written by hand can disagree with the fields it describes, and eventually will."
+        does: "One row per problem, each an `<a>` linking to its field. Rows repeat the field name even when several name the same field: without it the reader cannot tell whether three problems mean one field to visit or three. Derive every count and every row from the field results; a summary written by hand can disagree with the fields it describes, and eventually will. A row for a group of options links to the group's first option, so focus lands inside the group."
   - id: switch
     title: "Switch"
     summary: "A boolean that applies the moment it is flipped. If the change needs a Save step then use a checkbox, not a switch."
@@ -186,10 +197,10 @@ rules:
   - "What each tier means for the person filling the form in."
   - "**Labels go above the control.** A label-left, field-right layout gives a ragged edge and reads badly on a phone."
   - "**Group related content with spacing**, not by adding more bordered divs. If spacing is insufficient then the form might be calling for subsections or to be broken up into different pages."
-  - "**The action bar is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much."
+  - "**The action row is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much."
   - "**Disabled, not missing.** An action that is unavailable renders disabled, with the reason in a tooltip, or as help text under the actions where there is room (see [Tooltip](#tooltip)). The reader can see it exists and is not left wondering what is happening."
   - "**Every control has a label.** Put a real `<label for>` on every control, pointing at the control's `id`. Hide it with `.is-sr-only` when there is no room for it; do not leave it out."
-  - "**Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required=\"true\"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. Never put either word in `aria-label` or `title`."
+  - "**Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required=\"true\"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. A required group of radio buttons takes `role=\"radiogroup\"` and `aria-required=\"true\"` on its `<fieldset>` instead, and nothing on the options. Never put either word in `aria-label` or `title`."
   - "**Connect every hint and message to its control.** Give each `.ds-hint` and each message an `id`, and list them in the control's `aria-describedby`. Without that a screen reader announces the field and nothing else. A message is in the page, and named there, only while it applies; a hidden message that is still named is read out on a valid field."
   - "**Use `aria-invalid` for errors only.** Set `aria-invalid=\"true\"` on a control in the error tier and remove it when the error clears. A warning is not invalid, and an info message is not a problem at all."
   - "**Say the tier in words.** Color and a border are never the only signal (WCAG 1.4.1). The message says what is wrong or what changed, or includes a visually hidden “Error:” or “Warning:” prefix."
@@ -253,7 +264,7 @@ A field is a label (for example, Email address), a control (for example, input f
 - `.label-optional` — On the label of an *optional* field, holding the word `(optional)`. Required fields have no marker; they take `required` and `aria-required="true"` on the control instead.
 - `.ds-input` — The control. Goes on `input`, `select` and `textarea` alike.
 - `.ds-hint` — Help text, after the control. Give it an `id` and name it in the control's `aria-describedby`. Say what good input looks like *before* someone gets it wrong. Every hint sits 4px from what it describes.
-- `<fieldset>, <legend class="ds-label">` — A group of controls that answer one question, such as a radio group: a `<fieldset class="ds-field">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type="radio"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`.
+- `<fieldset>, <legend class="ds-label">` — A group of controls that answer one question, such as a radio group: a `<fieldset class="ds-field">` whose `<legend>` asks it, then one `.ds-check` per option, each with `type="radio"` and the same `name`. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's `aria-describedby`. See [Validation](#validation) for a group with a message of its own.
 - `.ds-check` — A checkbox or radio row: a `<label>` holding the native control and a `<span>` with the text. The whole label is the target. An option's own hint goes right after it and lines up with its text; name it in the input's `aria-describedby`.
 - `<hr>, .ds-btn-group--end` — The action row ends the form, with the primary action last. In a stepped form it is [`.ds-btn-group--split`](buttons.md#modifiers): Back at the start, Continue at the end. A bare `<hr>` before the row sets the form's own action apart from the fields and from any buttons inside the form, such as Upload or Add: the rule is 24px below the content and the buttons 16px below the rule. The reason an action is unavailable goes under the row as a `.ds-hint`, at the end (see [Tooltip](#tooltip)).
 
@@ -367,7 +378,30 @@ Fields can be in three possible states: normal, validated, or disabled. Validati
 
 - `aria-describedby="hb-h hb-m"` — Names the hint first, then the message, so a screen reader reads them in the order they appear.
 
+```html
+<form class="ds-form" action="…" method="post" novalidate>
+  <fieldset class="ds-field ds-field--full" role="radiogroup" aria-required="true" aria-describedby="license-m">
+    <legend class="ds-label">License</legend>
+    <p class="field-error" id="license-m"><span class="is-sr-only">Error: </span>Choose a license, or choose not to add one.</p>
+    <label class="ds-check"><input type="radio" name="license" id="license-1" value="cc-by"><span>CC BY 4.0</span></label>
+    <label class="ds-check"><input type="radio" name="license" value="cc-by-sa"><span>CC BY-SA 4.0</span></label>
+    <label class="ds-check"><input type="radio" name="license" value="none"><span>No additional license</span></label>
+  </fieldset>
+</form>
+
+<!-- a warning or an info message: the same, with only the class of the message changed -->
+<p class="field-warning" id="cross-m"><span class="is-sr-only">Warning: </span>3 categories is more than most papers need. Keep only the ones that fit.</p>
+```
+
+- `.field-error, .field-warning, .field-info` — The group's own message, after the legend and after the group's hint when there is one, before the options. A line then runs down the side of the whole group, in the color of the message's tier. The three tiers work the same way, and only the color differs. With several messages (`.field-messages`) the line takes the worst tier. No option takes `.is-invalid`, `.is-warning`, `.is-info` or `aria-invalid`: none of them is the problem, and marking the first one says that it is.
+- `role="radiogroup", aria-required="true"` — On the `<fieldset>` of a required group of radio buttons, and no `required` on the options. Required belongs to the question, not to one answer. With `required` on an option, Chrome reports every option that is not chosen as invalid from the moment the page loads. The legend still names the group. A group that may be left empty takes neither attribute.
+- `[aria-describedby]` — On the `<fieldset>`, naming the hint first when there is one, then the message, so a screen reader reads them with the question.
+- `.is-sr-only` — The word “Error:” or “Warning:” at the start of the message. A group of checkboxes cannot take `aria-invalid` as a single control can, so the message of every group says its tier in words. An info message says what changed and needs no prefix.
+- `[novalidate]` — On the `<form>`. The browser's own check stops at the first problem and puts its bubble on one control. On a group that is the first option, which then looks like the problem. The page shows every problem itself, in the [summary](#alerts-in-forms) and at each field. Keep `required` and `aria-required="true"` on every single control that is required: a screen reader still says so.
+
 > Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html) Error Suggestion (Level AA)
+
+> Meets accessibility guidelines [WCAG 2.2 SC 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) Error Identification (Level A) and [WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) Use of Color (Level A)
 
 ## Alerts in forms
 
@@ -394,7 +428,7 @@ Repeat the problems below the page heading using an alert component. Errors are 
 - `.ds-alert--error, .ds-alert--warning, .ds-alert` — One alert per severity, never a mixed one: red has to mean “you cannot proceed”, and a non-blocking item inside a red alert destroys that. Two problems of two severities means two alerts, in severity order. A warning summary is the same construction in `.ds-alert--warning`, and an automatic change is a bare `.ds-alert`, which is the info state. No role: focus moves to the summary, and that is what makes a screen reader read it. See [Alerts](alerts.md) for the four severities and their markup.
 - `tabindex="-1"` — On the summary, so a script can move focus to it when a submit fails, whether a script showed the summary or the server sent the page back with it. A `<div>` cannot take focus without it, and the `-1` keeps it out of the tab order.
 - `.ds-alert-title` — Includes the count. The body under it says what that severity means for the reader: whether they may continue.
-- `<ol>` — One row per problem, each an `<a>` linking to its field. Rows repeat the field name even when several name the same field: without it the reader cannot tell whether three problems mean one field to visit or three. Derive every count and every row from the field results; a summary written by hand can disagree with the fields it describes, and eventually will.
+- `<ol>` — One row per problem, each an `<a>` linking to its field. Rows repeat the field name even when several name the same field: without it the reader cannot tell whether three problems mean one field to visit or three. Derive every count and every row from the field results; a summary written by hand can disagree with the fields it describes, and eventually will. A row for a group of options links to the group's first option, so focus lands inside the group.
 
 **Validation message language and tone**
 
@@ -630,13 +664,13 @@ What each tier means for the person filling the form in.
 
 - **Labels go above the control.** A label-left, field-right layout gives a ragged edge and reads badly on a phone.
 - **Group related content with spacing**, not by adding more bordered divs. If spacing is insufficient then the form might be calling for subsections or to be broken up into different pages.
-- **The action bar is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much.
+- **The action row is right-aligned**, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much.
 - **Disabled, not missing.** An action that is unavailable renders disabled, with the reason in a tooltip, or as help text under the actions where there is room (see [Tooltip](#tooltip)). The reader can see it exists and is not left wondering what is happening.
 
 ### Accessibility essentials
 
 - **Every control has a label.** Put a real `<label for>` on every control, pointing at the control's `id`. Hide it with `.is-sr-only` when there is no room for it; do not leave it out.
-- **Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required="true"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. Never put either word in `aria-label` or `title`.
+- **Mark the optional fields, not the required ones.** Put `(optional)` inside the visible label of an optional field. Put `required` and `aria-required="true"` on every required control: required fields have no visual marker, so this pair is the only signal a screen reader gets. A required group of radio buttons takes `role="radiogroup"` and `aria-required="true"` on its `<fieldset>` instead, and nothing on the options. Never put either word in `aria-label` or `title`.
 - **Connect every hint and message to its control.** Give each `.ds-hint` and each message an `id`, and list them in the control's `aria-describedby`. Without that a screen reader announces the field and nothing else. A message is in the page, and named there, only while it applies; a hidden message that is still named is read out on a valid field.
 - **Use `aria-invalid` for errors only.** Set `aria-invalid="true"` on a control in the error tier and remove it when the error clears. A warning is not invalid, and an info message is not a problem at all.
 - **Say the tier in words.** Color and a border are never the only signal (WCAG 1.4.1). The message says what is wrong or what changed, or includes a visually hidden “Error:” or “Warning:” prefix.

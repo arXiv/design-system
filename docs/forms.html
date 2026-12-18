@@ -232,7 +232,7 @@
             control's <code>aria-describedby</code>. Say what good input looks like <em>before</em>
             someone gets it wrong. Every hint sits 4px from what it describes.</dd>
             <dt>&lt;fieldset&gt;, &lt;legend class="ds-label"&gt;</dt>
-            <dd>A group of controls that answer one question, such as a radio group: a <code>&lt;fieldset class="ds-field"&gt;</code> whose <code>&lt;legend&gt;</code> asks it, then one <code>.ds-check</code> per option, each with <code>type="radio"</code> and the same <code>name</code>. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's <code>aria-describedby</code>.</dd>
+            <dd>A group of controls that answer one question, such as a radio group: a <code>&lt;fieldset class="ds-field"&gt;</code> whose <code>&lt;legend&gt;</code> asks it, then one <code>.ds-check</code> per option, each with <code>type="radio"</code> and the same <code>name</code>. The base styles take away the browser's box. Keep the legend short: a screen reader may read it before every option. A hint for the whole group goes right after the legend, before the options, so it is read before choosing, and an error for the whole group goes after that hint. Name both in the fieldset's <code>aria-describedby</code>. See <a href="#validation">Validation</a> for a group with a message of its own.</dd>
             <dt>.ds-check</dt>
             <dd>A checkbox or radio row: a <code>&lt;label&gt;</code> holding the native control and
             a <code>&lt;span&gt;</code> with the text. The whole label is the target. An option's own
@@ -538,6 +538,90 @@
         </div>
       </details>
     </div>
+    <div class="ds-card">
+      <details class="ds-marginalia">
+        <summary><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="is-sr-only">Note</span></summary>
+        <p class="ds-marginalia-body ds-annotation">Meets accessibility guidelines <a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">WCAG 2.2 SC 3.3.1</a> Error Identification (Level A) and <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">WCAG 2.2 SC 1.4.1</a> Use of Color (Level A)</p>
+      </details>
+      <div class="form-states">
+        <div class="form-state">
+          <span class="state-label">A group of options · error</span>
+          <fieldset class="ds-field ds-field--full" role="radiogroup" aria-required="true" aria-describedby="ge-m">
+            <legend class="ds-label">License</legend>
+            <p class="field-error" id="ge-m"><span class="is-sr-only">Error: </span>Choose a license, or choose not to add one.</p>
+            <label class="ds-check"><input type="radio" name="ge-license" id="ge-1" value="cc-by"><span>CC BY 4.0</span></label>
+            <label class="ds-check"><input type="radio" name="ge-license" value="cc-by-sa"><span>CC BY-SA 4.0</span></label>
+            <label class="ds-check"><input type="radio" name="ge-license" value="none"><span>No additional license</span></label>
+          </fieldset>
+        </div>
+        <div class="form-state">
+          <span class="state-label">A group of options · warning</span>
+          <fieldset class="ds-field ds-field--full" aria-describedby="gw-m">
+            <legend class="ds-label">Cross-list categories<span class="label-optional">(optional)</span></legend>
+            <p class="field-warning" id="gw-m"><span class="is-sr-only">Warning: </span>3 categories is more than most papers need. Keep only the ones that fit.</p>
+            <label class="ds-check"><input type="checkbox" name="gw-cross" value="cs.LG" checked><span>cs.LG</span></label>
+            <label class="ds-check"><input type="checkbox" name="gw-cross" value="math.OC" checked><span>math.OC</span></label>
+            <label class="ds-check"><input type="checkbox" name="gw-cross" value="stat.ML" checked><span>stat.ML</span></label>
+          </fieldset>
+        </div>
+        <div class="form-state">
+          <span class="state-label">A group of options · info</span>
+          <fieldset class="ds-field ds-field--full" aria-describedby="gi-m">
+            <legend class="ds-label">Cross-list categories<span class="label-optional">(optional)</span></legend>
+            <p class="field-info" id="gi-m">math.OC was unticked, because it is already the primary category.</p>
+            <label class="ds-check"><input type="checkbox" name="gi-cross" value="cs.LG" checked><span>cs.LG</span></label>
+            <label class="ds-check"><input type="checkbox" name="gi-cross" value="math.OC"><span>math.OC</span></label>
+            <label class="ds-check"><input type="checkbox" name="gi-cross" value="stat.ML"><span>stat.ML</span></label>
+          </fieldset>
+        </div>
+      </div>
+      <details class="ds-acc"><summary>Relevant code</summary>
+        <div class="ds-acc-body">
+<pre><code>&lt;form class="ds-form" action="…" method="post" novalidate&gt;
+  &lt;fieldset class="ds-field ds-field--full" role="radiogroup" aria-required="true" aria-describedby="license-m"&gt;
+    &lt;legend class="ds-label"&gt;License&lt;/legend&gt;
+    &lt;p class="field-error" id="license-m"&gt;&lt;span class="is-sr-only"&gt;Error: &lt;/span&gt;Choose a license, or choose not to add one.&lt;/p&gt;
+    &lt;label class="ds-check"&gt;&lt;input type="radio" name="license" id="license-1" value="cc-by"&gt;&lt;span&gt;CC BY 4.0&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="ds-check"&gt;&lt;input type="radio" name="license" value="cc-by-sa"&gt;&lt;span&gt;CC BY-SA 4.0&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="ds-check"&gt;&lt;input type="radio" name="license" value="none"&gt;&lt;span&gt;No additional license&lt;/span&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;!-- a warning or an info message: the same, with only the class of the message changed --&gt;
+&lt;p class="field-warning" id="cross-m"&gt;&lt;span class="is-sr-only"&gt;Warning: &lt;/span&gt;3 categories is more than most papers need. Keep only the ones that fit.&lt;/p&gt;</code></pre>
+          <dl>
+            <dt>.field-error, .field-warning, .field-info</dt>
+            <dd>The group's own message, after the legend and after the group's hint when there is
+            one, before the options. A line then runs down the side of the whole group, in the
+            color of the message's tier. The three tiers work the same way, and only the color
+            differs. With several messages (<code>.field-messages</code>) the line takes the worst
+            tier. No option takes <code>.is-invalid</code>, <code>.is-warning</code>,
+            <code>.is-info</code> or <code>aria-invalid</code>: none of them is the problem, and
+            marking the first one says that it is.</dd>
+            <dt>role="radiogroup", aria-required="true"</dt>
+            <dd>On the <code>&lt;fieldset&gt;</code> of a required group of radio buttons, and no
+            <code>required</code> on the options. Required belongs to the question, not to one
+            answer. With <code>required</code> on an option, Chrome reports every option that
+            is not chosen as invalid from the moment the page loads. The legend still names the
+            group. A group that may be left empty takes neither attribute.</dd>
+            <dt>[aria-describedby]</dt>
+            <dd>On the <code>&lt;fieldset&gt;</code>, naming the hint first when there is one, then
+            the message, so a screen reader reads them with the question.</dd>
+            <dt>.is-sr-only</dt>
+            <dd>The word “Error:” or “Warning:” at the start of the message. A group of checkboxes
+            cannot take <code>aria-invalid</code> as a single control can, so the message of every
+            group says its tier in words. An info message says what changed and needs no prefix.</dd>
+            <dt>[novalidate]</dt>
+            <dd>On the <code>&lt;form&gt;</code>. The browser's own check stops at the first
+            problem and puts its bubble on one control. On a group that is the first option, which
+            then looks like the problem. The page shows every problem itself, in the
+            <a href="#alerts-in-forms">summary</a> and at each field. Keep <code>required</code>
+            and <code>aria-required="true"</code> on every single control that is required: a
+            screen reader still says so.</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
   </section>
 
   <!-- ───────── Alerts in forms ───────── -->
@@ -594,7 +678,8 @@
             the field name even when several name the same field: without it the reader cannot tell
             whether three problems mean one field to visit or three. Derive every count and every row
             from the field results; a summary written by hand can disagree with the fields it
-            describes, and eventually will.</dd>
+            describes, and eventually will. A row
+            for a group of options links to the group's first option, so focus lands inside the group.</dd>
           </dl>
         </div>
       </details>
@@ -1110,8 +1195,10 @@
       <li><strong>Mark the optional fields, not the required ones.</strong> Put
       <code>(optional)</code> inside the visible label of an optional field. Put
       <code>required</code> and <code>aria-required="true"</code> on every required control: required
-      fields have no visual marker, so this pair is the only signal a screen reader gets. Never put
-      either word in <code>aria-label</code> or <code>title</code>.</li>
+      fields have no visual marker, so this pair is the only signal a screen reader gets. A required
+      group of radio buttons takes <code>role="radiogroup"</code> and
+      <code>aria-required="true"</code> on its <code>&lt;fieldset&gt;</code> instead, and nothing on
+      the options. Never put either word in <code>aria-label</code> or <code>title</code>.</li>
       <li><strong>Connect every hint and message to its control.</strong> Give each
       <code>.ds-hint</code> and each message an <code>id</code>, and list them in the control's
       <code>aria-describedby</code>. Without that a screen reader announces the field and nothing
@@ -1221,7 +1308,7 @@
       ragged edge and reads badly on a phone.</li>
       <li><strong>Group related content with spacing</strong>, not by adding more bordered divs. If spacing
       is insufficient then the form might be calling for subsections or to be broken up into different pages.</li>
-      <li><strong>The action bar is right-aligned</strong>, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much.</li>
+      <li><strong>The action row is right-aligned</strong>, with the primary action button (Save, Continue, etc.) the last one on the right. On long forms, consider repeating it at the top so the user does not need to scroll as much.</li>
       <li><strong>Disabled, not missing.</strong> An action that is unavailable renders disabled, with the reason in a tooltip, or as help text under the actions where there is room (see <a href="#tooltip">Tooltip</a>). The reader can see it exists and is not left wondering what is happening.</li>
     </ul>
   </section>

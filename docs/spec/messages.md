@@ -26,7 +26,7 @@ components:
       - "Alert vs announcement? An alert belongs to the page’s content and is specific to that user’s journey. The announcement belongs to the site and is for all users."
   - id: notes
     title: "Notes"
-    summary: "A box in the flow of a page that names its own register before the reader starts the paragraph: a requirement, a piece of guidance, the way a component differs on the internal surface. The tab is the whole design. It is also what keeps a note from reading as an [alert](alerts.md) — an alert reports a state as of right now and can be dismissed, a note is always true and stays. A note keeps its colors on every surface; `.ds-internal` does not change them."
+    summary: "A box in the flow of a page that names its own register before the reader starts the paragraph: a requirement, a piece of guidance, the way a component differs on the internal surface. The tab is the whole design. It is also what keeps a note from reading as an [alert](alerts.md). A note is guidance or a requirement for the task, to read before acting, under a label that says what it is. An info alert is one thing worth knowing, which needs no action: reading is optional (see [Info alert or note](alerts.md#info-alert-or-note)). A note keeps its colors on every surface; `.ds-internal` does not change them."
     classes:
       - name: ".ds-note"
         does: "The box, on a `<div>` in the flow of the page. On its own it is the gray register: guidance."
@@ -117,7 +117,7 @@ Announcement band messages must be concise and actionable, with a short link lab
 
 ## Notes
 
-A box in the flow of a page that names its own register before the reader starts the paragraph: a requirement, a piece of guidance, the way a component differs on the internal surface. The tab is the whole design. It is also what keeps a note from reading as an [alert](alerts.md) — an alert reports a state as of right now and can be dismissed, a note is always true and stays. A note keeps its colors on every surface; `.ds-internal` does not change them.
+A box in the flow of a page that names its own register before the reader starts the paragraph: a requirement, a piece of guidance, the way a component differs on the internal surface. The tab is the whole design. It is also what keeps a note from reading as an [alert](alerts.md). A note is guidance or a requirement for the task, to read before acting, under a label that says what it is. An info alert is one thing worth knowing, which needs no action: reading is optional (see [Info alert or note](alerts.md#info-alert-or-note)). A note keeps its colors on every surface; `.ds-internal` does not change them.
 
 ```html
 <div class="ds-note ds-note--essential">

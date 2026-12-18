@@ -38,6 +38,44 @@ components:
         does: "Required inside the control. The icon is `aria-hidden`, so without this span the button announces as “button” and nothing more."
     notes:
       - "Meets accessibility guidelines [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A) and [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) Target Size (Minimum) (Level AA)"
+  - id: work-in-progress
+    title: "Work in progress"
+    group: "Modifiers"
+    summary: "When the reader has to wait for work that takes more than a moment, such as files being processed, an info alert says so, and a spinner takes the icon's place. The words say what is happening and what happens next. The spinner only shows that the work is still going on. When the work ends, the result takes the alert's place: a success or an error."
+    classes:
+      - name: ".ds-spinner"
+        does: "On the inline SVG, the `loader-circle` [icon](icons.md), which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening."
+      - name: "aria-hidden=\"true\""
+        does: "On the SVG. A screen reader hears the words, never the spinner, so a spinner never stands alone: it always has words beside it."
+      - name: "role=\"status\""
+        does: "On a container that is in the page as it loads. The script puts the alert, or the line of text, into it when the work starts, so a screen reader says it without moving focus. When the work succeeds, the script puts the result into it in place of the spinner. A page that reloads to show progress needs no role."
+      - name: "role=\"alert\""
+        does: "On a second container, straight after the first, in the page as it loads and empty. When the work fails, the script empties the status container and puts the error into this one. An error cannot wait, so a screen reader says it at once, like every error alert. The error shows where the spinner was."
+    notes:
+      - "Meets accessibility guidelines [WCAG 2.2 SC 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) Pause, Stop, Hide (Level A) and [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA). A spinner may keep turning only while real work is in progress. Nothing is in progress on this page, so each example stops after five seconds."
+    rules:
+      - "**Only for a wait the reader notices.** Work that ends within about a second shows no spinner: an alert that appears and goes at once is a distraction."
+      - "**Say what happens next.** “This page updates when processing has finished” tells the reader whether to wait, reload or come back later."
+      - "**The spinner goes when the work ends.** The result takes its place: a success alert, or an error alert that says what to do. A spinner that keeps turning after the work has ended, or failed, tells the reader to keep waiting."
+      - "**An alert for the page's main work, a line of text for a small action.** Processing files is what the page is for, so it gets the alert. Saving one setting gets a line of text beside the control."
+  - id: several-of-one-kind
+    title: "Several alerts of one kind"
+    group: "Modifiers"
+    summary: "When several alerts of one kind would show in the same place, such as two successes after an upload, they share one alert: a title, then a bulleted list with one item for each. A reader then meets one alert of each kind, most severe first: error, warning, success, info. One alert on its own stays as it is, with no list."
+    classes:
+      - name: ".ds-alert-title"
+        does: "One title for the whole list. It names the situation when the items share one, such as “Upload complete”. When they do not, it is the kind and the count: “2 warnings”. Derive the count from the items."
+      - name: "<ul>"
+        does: "One `<li>` for each alert that was joined, in the order they happened. Bullets, not numbers: the order means nothing. A [form's error summary](forms.md#alerts-in-forms) is the one numbered list, because each of its rows links to a field, in the order of the page."
+      - name: "<li>"
+        does: "A plain sentence or two that stands on its own, with no title. This is the form to aim for. See [Writing the message](#writing-the-message)."
+      - name: "<li><strong>"
+        does: "The other form, for an app that gathers its alerts as they are raised and cannot rewrite them: each item keeps its own title as a bold lead, ending in a full stop, then its text. Use one form or the other across an app, not both."
+    notes:
+      - "Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A). A screen reader says how many items the list holds."
+    rules:
+      - "**Never mix kinds in one alert.** A warning inside a red alert, or a success inside a yellow one, takes the meaning away from the color and the icon. Two kinds make two alerts."
+      - "**Only alerts that share a place.** An alert that belongs beside the content it refers to stays there, and is not moved into a list at the top of the page."
 rules:
   - "The default position is at the top of the main content area, below the page title."
   - "When possible, place alerts close to the content they refer to. This reduces cognitive load on our users."
@@ -50,6 +88,10 @@ rules:
   - "**Focus on action:** Stay focused on what the user needs to do, do not explain what went wrong internally. “Enter a complete email address” is better than “Validation failed”."
   - "**arXiv’s voice:** Plain, jargon-free, contraction-free, and we never blame the user. “The file failed to render” is better than “You uploaded a bad file”."
   - "**One row when possible:** Shorter is better. Alerts should not crowd out the content they are supporting."
+  - "**In a list, each item stands on its own:** When [several alerts share one](#several-of-one-kind), write each item as a plain sentence or two that says what happened and what to do, without a title: “7 files were added to your submission.”"
+  - "Both can hold a passage that is not a result, a warning or an error. What the reader has to do with it decides which one."
+  - "**Info alert:** One thing worth knowing here, which needs no action. Reading is optional. It is short and has no label. For example: “Looking for the arXiv license? It is part of the Submission Agreement and does not need to be explicitly chosen.”"
+  - "**Note:** Guidance or a requirement for the task, to read before acting. It has a label that says what it is, and it can be longer. See [Notes](messages.md#notes)."
   - "**Choose the role by state.** Put `role=\"status\"` on a success or info alert: it is polite, and a screen reader announces it when idle. Put `role=\"alert\"` on a warning or error alert: it is assertive, and a screen reader announces it immediately. Do not use `role=\"alert\"` for anything that can wait."
   - "**Put the role on a container that is already in the page.** A screen reader announces a change inside a region it already knows; a new element that arrives with its role and its text together is often not announced. Write an empty container with the role where the alert will appear, and put the alert into it when the action is done."
   - "**No role on an alert that is in the page as it loads, or that focus moves to.** A role announces a change, and a screen reader does not reliably announce an alert that was there from the start, such as the warning on an older version of a paper. Put that alert where the reader meets it early, straight after the page heading. An alert that focus moves to, such as a [form's error summary](forms.md#alerts-in-forms), needs no role either: focus already makes it heard."
@@ -141,6 +183,81 @@ The dismiss control, fully documented on [Buttons](buttons.md#the-close-control)
 
 > Meets accessibility guidelines [WCAG 2.2 SC 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) Name, Role, Value (Level A) and [WCAG 2.2 SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) Target Size (Minimum) (Level AA)
 
+## Work in progress  (Modifiers)
+
+When the reader has to wait for work that takes more than a moment, such as files being processed, an info alert says so, and a spinner takes the icon's place. The words say what is happening and what happens next. The spinner only shows that the work is still going on. When the work ends, the result takes the alert's place: a success or an error.
+
+```html
+<div role="status">   <!-- in the page from the start; the script puts the alert into it -->
+  <div class="ds-alert">
+    <svg class="ds-alert-icon ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+    </svg>
+    <div class="ds-alert-content">
+      <p class="ds-alert-title">Processing your files</p>
+      <p>This can take a minute. This page updates when processing has finished.</p>
+    </div>
+  </div>
+</div>
+<div role="alert"></div>   <!-- in the page from the start, and empty; if the work fails, the script puts the error alert into it -->
+
+<!-- for a small action, a line of text beside the control that started it -->
+<p role="status">
+  <svg class="ds-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+  </svg>
+  Saving your changes
+</p>
+```
+
+- `.ds-spinner` — On the inline SVG, the `loader-circle` [icon](icons.md), which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening.
+- `aria-hidden="true"` — On the SVG. A screen reader hears the words, never the spinner, so a spinner never stands alone: it always has words beside it.
+- `role="status"` — On a container that is in the page as it loads. The script puts the alert, or the line of text, into it when the work starts, so a screen reader says it without moving focus. When the work succeeds, the script puts the result into it in place of the spinner. A page that reloads to show progress needs no role.
+- `role="alert"` — On a second container, straight after the first, in the page as it loads and empty. When the work fails, the script empties the status container and puts the error into this one. An error cannot wait, so a screen reader says it at once, like every error alert. The error shows where the spinner was.
+
+> Meets accessibility guidelines [WCAG 2.2 SC 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) Pause, Stop, Hide (Level A) and [WCAG 2.2 SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) Status Messages (Level AA). A spinner may keep turning only while real work is in progress. Nothing is in progress on this page, so each example stops after five seconds.
+
+**Rule.** **Only for a wait the reader notices.** Work that ends within about a second shows no spinner: an alert that appears and goes at once is a distraction.
+
+**Rule.** **Say what happens next.** “This page updates when processing has finished” tells the reader whether to wait, reload or come back later.
+
+**Rule.** **The spinner goes when the work ends.** The result takes its place: a success alert, or an error alert that says what to do. A spinner that keeps turning after the work has ended, or failed, tells the reader to keep waiting.
+
+**Rule.** **An alert for the page's main work, a line of text for a small action.** Processing files is what the page is for, so it gets the alert. Saving one setting gets a line of text beside the control.
+
+## Several alerts of one kind  (Modifiers)
+
+When several alerts of one kind would show in the same place, such as two successes after an upload, they share one alert: a title, then a bulleted list with one item for each. A reader then meets one alert of each kind, most severe first: error, warning, success, info. One alert on its own stays as it is, with no list.
+
+```html
+<div class="ds-alert ds-alert--warning">
+  <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- Lucide icon paths -->
+  </svg>
+  <div class="ds-alert-content">
+    <p class="ds-alert-title">2 warnings</p>
+    <ul>
+      <li>The scan marked 2 files as unused. Untick any file you want to keep.</li>
+      <li>main.tex refers to figure3.pdf, which was not uploaded. Go back to <a href="…">Upload Files</a> to add it.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- where the text of each alert cannot be rewritten: its title leads its item -->
+<li><strong>A file is missing.</strong> main.tex refers to figure3.pdf, which was not uploaded.</li>
+```
+
+- `.ds-alert-title` — One title for the whole list. It names the situation when the items share one, such as “Upload complete”. When they do not, it is the kind and the count: “2 warnings”. Derive the count from the items.
+- `<ul>` — One `<li>` for each alert that was joined, in the order they happened. Bullets, not numbers: the order means nothing. A [form's error summary](forms.md#alerts-in-forms) is the one numbered list, because each of its rows links to a field, in the order of the page.
+- `<li>` — A plain sentence or two that stands on its own, with no title. This is the form to aim for. See [Writing the message](#writing-the-message).
+- `<li><strong>` — The other form, for an app that gathers its alerts as they are raised and cannot rewrite them: each item keeps its own title as a bold lead, ending in a full stop, then its text. Use one form or the other across an app, not both.
+
+> Meets accessibility guideline [WCAG 2.2 SC 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) Info and Relationships (Level A). A screen reader says how many items the list holds.
+
+**Rule.** **Never mix kinds in one alert.** A warning inside a red alert, or a success inside a yellow one, takes the meaning away from the color and the icon. Two kinds make two alerts.
+
+**Rule.** **Only alerts that share a place.** An alert that belongs beside the content it refers to stays there, and is not moved into a list at the top of the page.
+
 ## Rules
 
 ### Placement
@@ -163,6 +280,14 @@ We cannot expect a user to scroll up or down to catch a timely message. It eithe
 - **Focus on action:** Stay focused on what the user needs to do, do not explain what went wrong internally. “Enter a complete email address” is better than “Validation failed”.
 - **arXiv’s voice:** Plain, jargon-free, contraction-free, and we never blame the user. “The file failed to render” is better than “You uploaded a bad file”.
 - **One row when possible:** Shorter is better. Alerts should not crowd out the content they are supporting.
+- **In a list, each item stands on its own:** When [several alerts share one](#several-of-one-kind), write each item as a plain sentence or two that says what happened and what to do, without a title: “7 files were added to your submission.”
+
+### Info alert or note
+
+Both can hold a passage that is not a result, a warning or an error. What the reader has to do with it decides which one.
+
+- **Info alert:** One thing worth knowing here, which needs no action. Reading is optional. It is short and has no label. For example: “Looking for the arXiv license? It is part of the Submission Agreement and does not need to be explicitly chosen.”
+- **Note:** Guidance or a requirement for the task, to read before acting. It has a label that says what it is, and it can be longer. See [Notes](messages.md#notes).
 
 ### Accessibility essentials
 
