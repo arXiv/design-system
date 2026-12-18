@@ -44,7 +44,7 @@ components:
     summary: "When the reader has to wait for work that takes more than a moment, such as files being processed, an info alert says so, and a spinner takes the icon's place. The words say what is happening and what happens next. The spinner only shows that the work is still going on. When the work ends, the result takes the alert's place: a success or an error."
     classes:
       - name: ".ds-spinner"
-        does: "On the inline SVG, which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening."
+        does: "On the inline SVG, the `loader-circle` [icon](icons.md), which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening."
       - name: "aria-hidden=\"true\""
         does: "On the SVG. A screen reader hears the words, never the spinner, so a spinner never stands alone: it always has words beside it."
       - name: "role=\"status\""
@@ -210,7 +210,7 @@ When the reader has to wait for work that takes more than a moment, such as file
 </p>
 ```
 
-- `.ds-spinner` — On the inline SVG, which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening.
+- `.ds-spinner` — On the inline SVG, the `loader-circle` [icon](icons.md), which is three quarters of a ring. It turns once a second. In an alert it goes on the icon, beside `.ds-alert-icon`, and takes the icon's size. In a line of text it is the height of a letter and takes the text's color. With reduced motion it stands still, and the words still say what is happening.
 - `aria-hidden="true"` — On the SVG. A screen reader hears the words, never the spinner, so a spinner never stands alone: it always has words beside it.
 - `role="status"` — On a container that is in the page as it loads. The script puts the alert, or the line of text, into it when the work starts, so a screen reader says it without moving focus. When the work succeeds, the script puts the result into it in place of the spinner. A page that reloads to show progress needs no role.
 - `role="alert"` — On a second container, straight after the first, in the page as it loads and empty. When the work fails, the script empties the status container and puts the error into this one. An error cannot wait, so a screen reader says it at once, like every error alert. The error shows where the spinner was.

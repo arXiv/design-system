@@ -8,7 +8,7 @@ components:
     title: "The set"
     summary: "Selected icons currently in use. The name under each is the file name."
     notes:
-      - "app-window; arrow-down; arrow-left; arrow-up; calendar; check; chevron-down; chevron-left; chevron-right; circle-alert; circle-check; circle-question-mark; circle-user; circle-x; clipboard; code; copy; download; external-link; eye; file-text; info; link; list-filter; list; maximize-2; menu; message-square; minimize-2; octagon-alert; paperclip; pencil; plus; refresh-cw; search; send; shield-check; tex; trash; triangle-alert; x; zoom-in; zoom-out"
+      - "app-window; arrow-down; arrow-left; arrow-up; calendar; check; chevron-down; chevron-left; chevron-right; circle-alert; circle-check; circle-question-mark; circle-user; circle-x; clipboard; code; copy; download; external-link; eye; file-text; info; link; list-filter; list; loader-circle; maximize-2; menu; message-square; minimize-2; octagon-alert; paperclip; pencil; plus; refresh-cw; search; send; shield-check; tex; trash; triangle-alert; x; zoom-in; zoom-out"
   - id: using-an-icon
     title: "Using an icon"
     summary: "The icon inherits the text color around it, and it is hidden from assistive technology, so the control or text beside it conveys the meaning."
@@ -45,7 +45,7 @@ Load `design-system.css`; internal tools also load `internal-tools.css` and put
 
 Selected icons currently in use. The name under each is the file name.
 
-> app-window; arrow-down; arrow-left; arrow-up; calendar; check; chevron-down; chevron-left; chevron-right; circle-alert; circle-check; circle-question-mark; circle-user; circle-x; clipboard; code; copy; download; external-link; eye; file-text; info; link; list-filter; list; maximize-2; menu; message-square; minimize-2; octagon-alert; paperclip; pencil; plus; refresh-cw; search; send; shield-check; tex; trash; triangle-alert; x; zoom-in; zoom-out
+> app-window; arrow-down; arrow-left; arrow-up; calendar; check; chevron-down; chevron-left; chevron-right; circle-alert; circle-check; circle-question-mark; circle-user; circle-x; clipboard; code; copy; download; external-link; eye; file-text; info; link; list-filter; list; loader-circle; maximize-2; menu; message-square; minimize-2; octagon-alert; paperclip; pencil; plus; refresh-cw; search; send; shield-check; tex; trash; triangle-alert; x; zoom-in; zoom-out
 
 ## Using an icon
 
