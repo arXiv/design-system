@@ -415,6 +415,13 @@ html:has(> body.ds-page) { scrollbar-gutter: stable; }
 
 :where(.ds-page) small { font-size: 0.875rem; color: var(--ds-text-muted); }
 
+/* strong and b name their weight. A browser's own rule is "bolder", and
+   inside SemiBold text, such as a card's header bar, that asks for 900: a
+   weight IBM Plex does not have. Bold is the heaviest weight in use
+   (typography.html), so both are Bold everywhere. Zero specificity, so a
+   component that sets its own weight on one of them still wins. */
+:where(.ds-page strong, .ds-page b) { font-weight: 700; }
+
 :where(.ds-page) hr {
   border: 0;
   border-top: 1px solid var(--ds-border);

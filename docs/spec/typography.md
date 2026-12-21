@@ -383,7 +383,7 @@ Every weight and style IBM Plex ships is self-hosted — Thin 100, ExtraLight 20
 | 400 Regular | Body copy, and anything that is read rather than scanned. |
 | 500 Medium | Navigation, table headers, the quieter emphasis. |
 | 600 SemiBold | Headings, button labels, and the label half of a label/value pair. |
-| 700 Bold | The h1, alert titles and a pressed toggle's label — see the heading scale. |
+| 700 Bold | The h1, alert titles, a pressed toggle's label, and `<strong>` wherever it is — see the heading scale. |
 | Italic, at each of the four | Emphasis inside text of that weight, and the annotation voice (serif, 400). |
 | 100, 200, 300, 450 | Present, but not used and commented out. For the three lighter weights, see the warning below. |
 
