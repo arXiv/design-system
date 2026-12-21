@@ -1403,10 +1403,14 @@ button:not(.is-failed) > svg.ds-copy-failed,
     var(--ds-scroll-box-bg);
   margin: 0 0 var(--ds-space-4);
 }
-/* The focus ring is drawn inside the box's own edge. A box often fills a
-   container that clips what leaves it, such as a card with a header bar, and
-   a ring outside the box is cut off there (WCAG 2.4.7). */
-.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
+/* A scrolling region that takes keyboard focus draws its ring inside its own
+   edge: this box, the wrapper of a wide table (.ds-table-scroll), and a code
+   block that scrolls sideways, which copy.js puts in the tab order. A region
+   often fills a container that clips what leaves it, such as a card with a
+   header bar, and a ring outside the region is cut off there (WCAG 2.4.7).
+   A code block is dark in both themes, so it takes the ring for dark ground. */
+:is(.ds-scroll-box, .ds-table-scroll):focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
+:where(.ds-page) pre:focus-visible { outline: 2px solid var(--ds-focus-ring-on-dark); outline-offset: -2px; }
 .ds-scroll-box > :first-child { margin-block-start: 0; }
 .ds-scroll-box > :last-child { margin-block-end: 0; }
 .ds-scroll-box :is(h2, h3, h4) { font-size: 1rem; }
@@ -1638,6 +1642,7 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* A table wider than its container scrolls inside this wrapper; the page never scrolls sideways. */
 .ds-table-scroll { position: relative; overflow-x: auto; }   /* positioned, so hidden text inside the table cannot widen the page */
+/* Its focus ring is with the scrolling box's: one rule for every scrolling region. */
 /* A hint that introduces a table, such as what its status column means, sits
    4px above it, as every hint sits 4px from what it describes. */
 .ds-hint + :is(.ds-table, .ds-table-scroll) { margin-block-start: var(--ds-space-1); }

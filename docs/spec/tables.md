@@ -21,7 +21,7 @@ components:
       - name: "scope=\"col\""
         does: "Required on every `<th>` in the header row, so a screen reader reads the column name with each cell."
       - name: ".ds-table-scroll"
-        does: "The wrapper. A table wider than the viewport scrolls inside it, so the page never scrolls sideways. It takes `role=\"region\"`, an `aria-label` that names the table, and `tabindex=\"0\"` so a keyboard user can reach it to scroll."
+        does: "The wrapper. A table wider than the viewport scrolls inside it, so the page never scrolls sideways. It takes `role=\"region\"`, an `aria-label` that names the table, and `tabindex=\"0\"` so a keyboard user can reach it to scroll. With keyboard focus, its focus ring is drawn inside its edge, as on every scrolling region, so a card that holds the table does not cut the ring off."
       - name: "scope=\"row\""
         does: "A `<th>` in the body is a row header: it names its row, in the cell type at full weight on a tinted ground, and a screen reader reads it with each cell in the row. The tint comes from the element, so no class is needed."
     notes:
@@ -166,7 +166,7 @@ One table, `.ds-table`, on public pages and in internal tools. It has row divide
 - `.ds-table-footer` — A `<div>` below the table for row counts or pagination.
 - `.ds-tag--rectangle` — The Type column: a rectangular tag at the default level, one per row, documented on [Tags](tags.md#rectangular-labels). No color is mapped to New, Rep or Wdr.
 - `scope="col"` — Required on every `<th>` in the header row, so a screen reader reads the column name with each cell.
-- `.ds-table-scroll` — The wrapper. A table wider than the viewport scrolls inside it, so the page never scrolls sideways. It takes `role="region"`, an `aria-label` that names the table, and `tabindex="0"` so a keyboard user can reach it to scroll.
+- `.ds-table-scroll` — The wrapper. A table wider than the viewport scrolls inside it, so the page never scrolls sideways. It takes `role="region"`, an `aria-label` that names the table, and `tabindex="0"` so a keyboard user can reach it to scroll. With keyboard focus, its focus ring is drawn inside its edge, as on every scrolling region, so a card that holds the table does not cut the ring off.
 
 **With a header column**
 
