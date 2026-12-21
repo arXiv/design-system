@@ -271,6 +271,90 @@ def check_relative_type_sizes():
         ok(rule, f"{total} files")
 
 
+# ── The fonts loaded, and the weights asked for, are the policy's list ──
+# DESIGN-POLICIES.md, Typography: four IBM Plex families, each at Regular 400,
+# Medium 500, SemiBold 600 and Bold 700, upright and italic, and STIX Two Math
+# at Regular. fonts.css had fallen behind what the pages asked for: a bold
+# word in an annotation and an italic note on a tag had no face of their own,
+# and each browser faked them in its own way. A <strong> inside SemiBold text
+# asked for 900, a weight the family does not have.
+#
+# The list is written here as well as in the policy, so the check also reads
+# the policy for the same names and numbers: change one and the other fails.
+PLEX_FAMILIES = ["IBM Plex Sans", "IBM Plex Sans Condensed", "IBM Plex Mono", "IBM Plex Serif"]
+TYPE_WEIGHTS = {"400": "Regular", "500": "Medium", "600": "SemiBold", "700": "Bold"}
+APPROVED_FACES = {(f, w, s) for f in PLEX_FAMILIES for w in TYPE_WEIGHTS for s in ("normal", "italic")}
+APPROVED_FACES.add(("STIX Two Math", "400", "normal"))
+FONT_FACE = re.compile(r"@font-face\s*\{(.*?)\}", re.S)
+FONT_WEIGHT = re.compile(r"font-weight:\s*([^;}\"'<]+)")
+STRONG_RULE = re.compile(r"[^{}]*\bstrong\b[^{}]*\bb\b[^{}]*\{[^}]*font-weight:\s*700")
+
+
+def face_of(block):
+    def value(name, default=None):
+        m = re.search(name + r":\s*([^;]+);", block)
+        return m.group(1).strip().strip('"') if m else default
+    return value("font-family"), value("font-weight"), value("font-style", "normal")
+
+
+def check_type_faces():
+    rule = "the fonts loaded and the weights asked for are the policy's list"
+    fonts = REPO / "docs" / "fonts.css"
+    css = re.sub(r"/\*.*?\*/", "", fonts.read_text(encoding="utf-8"), flags=re.S)
+    declared = []
+    for block in FONT_FACE.findall(css):
+        declared.append(face_of(block))
+        for url in re.findall(r'url\("([^"]+)"\)', block):
+            if not (fonts.parent / url).exists():
+                fail(rule, "docs/fonts.css", f"{url} is declared, and the file is not there")
+    for face in sorted(set(declared) - APPROVED_FACES, key=str):
+        fail(rule, "docs/fonts.css",
+             f"{face[0]} {face[1]} {face[2]} is declared, and the policy does not list it. "
+             "Adding a family, a weight or a style is a decision: DESIGN-POLICIES.md first")
+    for face in sorted(APPROVED_FACES - set(declared), key=str):
+        fail(rule, "docs/fonts.css",
+             f"{face[0]} {face[1]} {face[2]} is in the policy's list and is not declared, "
+             "so a browser fakes it")
+    for face in sorted({f for f in declared if declared.count(f) > 1}, key=str):
+        fail(rule, "docs/fonts.css", f"{face[0]} {face[1]} {face[2]} is declared more than once")
+
+    # The weights a stylesheet or a page asks for: the four numbers, or inherit.
+    # A keyword hides the number, and "bolder" or "lighter" can land outside the list.
+    asked = 0
+    sources = [p for p in sorted((REPO / "docs").glob("*.css")) if p.name != "fonts.css"]
+    sources += [p for p, _ in pages()]
+    for f in sources:
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if f.suffix == ".css":
+            text = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+        for m in FONT_WEIGHT.finditer(text):
+            value = m.group(1).strip()
+            asked += 1
+            if value not in TYPE_WEIGHTS and value != "inherit":
+                line = text[: m.start()].count("\n") + 1
+                fail(rule, f"{f.relative_to(REPO)}:{line}",
+                     f"font-weight: {value} — write one of 400, 500, 600 or 700")
+
+    # strong and b are "bolder" by a browser's own rule, which is 900 inside SemiBold text.
+    sheet = re.sub(r"/\*.*?\*/", "", (REPO / "docs" / "design-system.css").read_text(encoding="utf-8"), flags=re.S)
+    if not STRONG_RULE.search(sheet):
+        fail(rule, "docs/design-system.css",
+             "no rule gives strong and b font-weight: 700, so inside SemiBold text they ask for 900")
+
+    # The policy still says what this check holds.
+    policy = (REPO / "docs" / "DESIGN-POLICIES.md").read_text(encoding="utf-8")
+    line = next((l for l in policy.splitlines() if l.startswith("- **The type family is IBM Plex")), "")
+    wanted = [f"{name} ({number})" for number, name in TYPE_WEIGHTS.items()]
+    wanted += ["Sans, Sans Condensed, Mono and Serif", "upright and italic", "STIX Two Math is used at Regular only"]
+    for words in wanted:
+        if words not in line:
+            fail(rule, "docs/DESIGN-POLICIES.md, Typography",
+                 f'the type family rule no longer says "{words}". If the list changed, '
+                 "change APPROVED_FACES in this check and docs/fonts.css with it")
+    if rule not in FAILS:
+        ok(rule, f"{len(declared)} faces declared, {asked} font-weight values")
+
+
 # ── One page shape ──
 # <title> is "<Name> — arXiv Design System" and no page name carries "Styles"
 # or "Component Reference". Seven pages still did after their files were
@@ -627,6 +711,7 @@ def main():
     check_colours_from_tokens()
     check_one_name_per_surface()
     check_relative_type_sizes()
+    check_type_faces()
     check_page_shape()
     check_theme_control()
     check_docs_menu()
