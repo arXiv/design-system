@@ -9,7 +9,7 @@ components:
     summary: "The type family is IBM Plex, plus STIX Two Math for notation. Each face has a job."
     classes:
       - name: "--ds-font-sans"
-        does: "The default: where no other face applies, this is the answer. Weights 400 / 500 / 600 / 700, and 400 italic for emphasis."
+        does: "The default: where no other face applies, this is the answer. Weights 400 / 500 / 600 / 700. Italic is for emphasis, at the weight of the text around it."
       - name: "--ds-font-condensed"
         does: "Labels, table headers and metadata, usually small and uppercase. Weights 500 / 600. A [sidebar](layouts.md#sidebar)'s text is in this face at 400."
       - name: ".ds-panel-label"
@@ -101,6 +101,7 @@ components:
 rules:
   - "One family, three contexts. Internal tools and public pages share the working set; [outreach properties](../outreach.html) add the upright serif and the heaviest sans. A face without a mark is not used in that context."
   - "**700 is the ceiling.** IBM Plex ships no heavier weight, so a CSS `800` either falls back or gets faux-bolded, differently per browser. Ask for the weight that exists."
+  - "**Italic and bold follow the text around them.** An emphasized word in a heading is italic at the heading's weight, and a bold word in an annotation is bold serif italic. Every family is loaded at 400, 500, 600 and 700, upright and italic, so such a word is drawn from its own font file. Without the file a browser fakes the style, and each browser fakes it differently. The table says what each face is chosen for; the full list of what is loaded is under [Available weights, and sanctioned ones](#available-weights-and-sanctioned-ones)."
   - "**Two serif jobs, kept apart.** Upright serif is the editorial voice — headlines, quotes, drop caps. Italic serif stays the annotation voice everywhere. A heading that must not read as \"another article\" uses the heavy *sans* instead, which is why 700 exists in this context at all."
   - "**Mono as display type** is an outreach liberty: the typewriter register echoes the main site's identifiers. On public pages, mono still means \"this is an identifier or code\", or the text of a monospace [scrolling box](layouts.md#monospace-scrolling-box)."
   - "Space is given as spacing tokens, not pixels, because that is what `design-system.css` implements — `--ds-space-8` is 2rem, `--ds-space-6` is 1.5rem, and so on down the scale."
@@ -152,7 +153,7 @@ Mathematical notation.
 font-family: var(--ds-font-sans);
 ```
 
-- `--ds-font-sans` — The default: where no other face applies, this is the answer. Weights 400 / 500 / 600 / 700, and 400 italic for emphasis.
+- `--ds-font-sans` — The default: where no other face applies, this is the answer. Weights 400 / 500 / 600 / 700. Italic is for emphasis, at the weight of the text around it.
 
 ```html
 font-family: var(--ds-font-condensed);
@@ -300,7 +301,7 @@ One family, three contexts. Internal tools and public pages share the working se
 
 | Face · weights | Internal tools | Public pages | Outreach |
 |---|---|---|---|
-| IBM Plex Sans · 400 / 500 / 600, 400 *italic* | ✓ all text | ✓ all text | ✓ all text |
+| IBM Plex Sans · 400 / 500 / 600, *italic* for emphasis | ✓ all text | ✓ all text | ✓ all text |
 | IBM Plex Sans · 700 | ✓ h1, alert titles, a pressed toggle | ✓ h1, alert titles, a pressed toggle | ✓ the one heading that must not read as an article |
 | IBM Plex Sans Condensed · 400, 500 / 600 | ✓ labels, table headers; 400 for sidebar text | ✓ labels; 400 for sidebar text | ✓ labels; 400 for sidebar text |
 | IBM Plex Mono · 400 / 500, 600 / 700 | ✓ IDs, code; 600 and 700 for note labels | ✓ arXiv IDs, code; 600 and 700 for note labels and version marks | ✓ code, plus a display register (wordmark, standfirst) |
@@ -309,6 +310,7 @@ One family, three contexts. Internal tools and public pages share the working se
 | STIX Two Math · 400 | — | ✓ math in HTML papers | — |
 
 - **700 is the ceiling.** IBM Plex ships no heavier weight, so a CSS `800` either falls back or gets faux-bolded, differently per browser. Ask for the weight that exists.
+- **Italic and bold follow the text around them.** An emphasized word in a heading is italic at the heading's weight, and a bold word in an annotation is bold serif italic. Every family is loaded at 400, 500, 600 and 700, upright and italic, so such a word is drawn from its own font file. Without the file a browser fakes the style, and each browser fakes it differently. The table says what each face is chosen for; the full list of what is loaded is under [Available weights, and sanctioned ones](#available-weights-and-sanctioned-ones).
 - **Two serif jobs, kept apart.** Upright serif is the editorial voice — headlines, quotes, drop caps. Italic serif stays the annotation voice everywhere. A heading that must not read as "another article" uses the heavy *sans* instead, which is why 700 exists in this context at all.
 - **Mono as display type** is an outreach liberty: the typewriter register echoes the main site's identifiers. On public pages, mono still means "this is an identifier or code", or the text of a monospace [scrolling box](layouts.md#monospace-scrolling-box).
 
@@ -374,7 +376,7 @@ Every stack includes system fallbacks so text stays readable if the web fonts fa
 
 Every weight and style IBM Plex ships is self-hosted — Thin 100, ExtraLight 200, Light 300, Regular 400, Text 450, Medium 500, SemiBold 600 and Bold 700, each with an italic, across Sans, Sans Condensed, Mono and Serif. That is 64 files and about 4 MB in the repository, and it costs a reader nothing: a `@font-face` rule downloads only when a page uses that face.
 
-**Available is not the same as approved.** Only the faces the design system uses are declared in [fonts.css](../fonts.css); the rest are present but commented out, so you can see what exists without going to look for it. Uncommenting one is how you turn it on — and it is a decision, not a formality.
+**Available is not the same as approved.** Only the faces the design system uses are declared in [fonts.css](../fonts.css); the rest are present but commented out, so you can see what exists without going to look for it. The approved list is a design policy, in [DESIGN-POLICIES](../doc.html?src=docs/DESIGN-POLICIES.md): Sans, Sans Condensed, Mono and Serif, each at the four weights below, upright and italic, and STIX Two Math at Regular. That is 33 faces. Uncommenting another one is a decision, not a formality, and the policy changes first.
 
 | Weight | Use it for |
 |---|---|
@@ -382,7 +384,8 @@ Every weight and style IBM Plex ships is self-hosted — Thin 100, ExtraLight 20
 | 500 Medium | Navigation, table headers, the quieter emphasis. |
 | 600 SemiBold | Headings, button labels, and the label half of a label/value pair. |
 | 700 Bold | The h1, alert titles and a pressed toggle's label — see the heading scale. |
-| 100, 200, 300, 450 | Lighter weights are present, but unused and commented out. See warning below. |
+| Italic, at each of the four | Emphasis inside text of that weight, and the annotation voice (serif, 400). |
+| 100, 200, 300, 450 | Present, but not used and commented out. For the three lighter weights, see the warning below. |
 
 Thin, ExtraLight and Light are in the repository but not used. At interface sizes their strokes are too fine for many readers to resolve even when the color passes AA — the ratio measures the hue, not whether the letterform survives. **Body and interface text use 400 or heavier.** Anything lighter belongs at display sizes, if anywhere, and is worth testing before it ships.
 
