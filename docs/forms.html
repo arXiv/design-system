@@ -881,7 +881,7 @@
             <dd>Accept and reject; a bare <code>.ds-seg-btn</code> is informational. They take the success, info and error tokens and mean
             the same thing those mean everywhere else; they are not free colors to pick from, and
             they flip for dark mode with the rest of the status palette.</dd>
-            <dt>checked</dt>
+            <dt>[checked]</dt>
             <dd>On the selected option's radio. The stylesheet draws the selected option from it, so no class and no script are needed, and a screen reader says which one is selected. Undecided is no radio checked.</dd>
           </dl>
         </div>
@@ -1028,13 +1028,13 @@
             JavaScript each button submits the form, and the server returns the page with the
             change made. With it, the script makes each one <code>type="button"</code> and makes
             the change in the page.</dd>
-            <dt>Enter in a text field</dt>
-            <dd>Enter in a text field presses the first submit button in the form. With the script
-            that is the form's own action, because the list's buttons are no longer submit buttons.
-            Two kinds of form need more: one that has to work without JavaScript, where the first
-            submit button is the first row's Move up, and one whose Add button has no template and
-            so still submits. Such a form starts with a copy of its main action, as the code above
-            shows: hidden from view with <code>.is-sr-only</code>, out of the tab order with
+            <dt>&lt;button class="is-sr-only" type="submit"&gt;</dt>
+            <dd>A copy of the form's main action, first in the form. Enter in a text field presses
+            the first submit button in the form. With the script that is the form's own action,
+            because the list's buttons are no longer submit buttons. Two kinds of form need the
+            copy: one that has to work without JavaScript, where the first submit button is the
+            first row's Move up, and one whose Add button has no template and so still submits.
+            The copy is hidden from view with <code>.is-sr-only</code>, out of the tab order with
             <code>tabindex="-1"</code>, and hidden from a screen reader with
             <code>aria-hidden="true"</code>. The button a reader sees stays where it is.</dd>
             <dt>&lt;template&gt;</dt>
