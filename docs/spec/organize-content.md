@@ -31,7 +31,7 @@ components:
       - "**Supporting content beside short main content: a [sidebar](layouts.md#sidebar).**"
   - id: where-controls-go
     title: "Where controls go"
-    summary: "A control sits with what it changes. The more of the site it changes, the higher it sits on the page."
+    summary: "A control needs proximity to what it changes. The more of the site it changes, the higher it sits on the page."
     rules:
       - "**A tool or filter for every page under the header, whether a whole site or a whole tool: the header's centered space**, on the header's background. Nothing sits higher. Use it sparingly. See [Header](header.md#design-rules)."
       - "**A choice between the sections of a tool: the section menu**, at the start of the second row, on the accent tint. It is navigation. See [Two levels of navigation](navigation.md#two-levels-of-navigation)."
@@ -112,7 +112,7 @@ Each kind of secondary content has a home that keeps the main content high and w
 
 ## Where controls go
 
-A control sits with what it changes. The more of the site it changes, the higher it sits on the page.
+A control needs proximity to what it changes. The more of the site it changes, the higher it sits on the page.
 
 **Rule.** **A tool or filter for every page under the header, whether a whole site or a whole tool: the header's centered space**, on the header's background. Nothing sits higher. Use it sparingly. See [Header](header.md#design-rules).
 
