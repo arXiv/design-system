@@ -2230,7 +2230,10 @@ html.js .ds-paper-cite-code:not(.is-open) code { display: block; max-height: 3.2
    A few short label and value pairs, each label beside its value: a <dl>,
    one <div> per pair. Inside an accordion a plain <dl> already lays out
    pairs (progressive-disclosure.html). */
-.ds-data-list { margin: 0; font-size: 0.8125rem; color: var(--ds-text-muted); }
+/* The margin reset has no specificity, so the spacing rule of whatever holds
+   the list decides the gap above it: in a paper, the paper's own gap. */
+:where(.ds-data-list) { margin: 0; }
+.ds-data-list { font-size: 0.8125rem; color: var(--ds-text-muted); }
 .ds-data-list > div { display: flex; gap: var(--ds-space-2); }
 .ds-data-list > div + div { margin-top: 2px; }
 .ds-data-list dt { flex: none; font-weight: 600; color: var(--ds-text); }
