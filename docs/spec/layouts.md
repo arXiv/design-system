@@ -27,6 +27,7 @@ components:
       - "**Use a sidebar next to content that will have a similar height as the sidebar.**"
       - "**When the main content needs the width or is much longer or shorter, use a different content organization pattern.** See [Where secondary content goes](organize-content.md#where-secondary-content-goes)."
       - "**The sidebar sits next to and starts level with a text block.** To aid readability, put page headings and other one-line content above the sidebar so they have the width they need to wrap."
+      - "**Actions on the main content stay in the main column, not in the sidebar.** A [control needs proximity to what it changes](organize-content.md#where-controls-go), and the sidebar is a column away on a wide screen and wraps below the main content on a narrow one. A form's [action row](forms.md#fields) is one example. A control in the sidebar acts on the sidebar's own content, as Download PDF does in the Files block of a [paper's page](papers.md#the-sidebar)."
   - id: marginalia
     title: "Marginalia and gutter space"
     summary: "At wide screen widths, our max content width leaves enough gutter space on the sides for marginalia. A short note beside the block it belongs to is appropriate for annotation-style content. At narrower widths, it is hidden in an info icon in the block’s top-right corner. Try it by widening and narrowing your screen."
@@ -156,6 +157,8 @@ A sidebar sits to the right of the main column and contains supplementary conten
 **Rule.** **When the main content needs the width or is much longer or shorter, use a different content organization pattern.** See [Where secondary content goes](organize-content.md#where-secondary-content-goes).
 
 **Rule.** **The sidebar sits next to and starts level with a text block.** To aid readability, put page headings and other one-line content above the sidebar so they have the width they need to wrap.
+
+**Rule.** **Actions on the main content stay in the main column, not in the sidebar.** A [control needs proximity to what it changes](organize-content.md#where-controls-go), and the sidebar is a column away on a wide screen and wraps below the main content on a narrow one. A form's [action row](forms.md#fields) is one example. A control in the sidebar acts on the sidebar's own content, as Download PDF does in the Files block of a [paper's page](papers.md#the-sidebar).
 
 ## Marginalia and gutter space
 
