@@ -1403,10 +1403,14 @@ button:not(.is-failed) > svg.ds-copy-failed,
     var(--ds-scroll-box-bg);
   margin: 0 0 var(--ds-space-4);
 }
-/* The focus ring is drawn inside the box's own edge. A box often fills a
-   container that clips what leaves it, such as a card with a header bar, and
-   a ring outside the box is cut off there (WCAG 2.4.7). */
-.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
+/* A scrolling region that takes keyboard focus draws its ring inside its own
+   edge: this box, the wrapper of a wide table (.ds-table-scroll), and a code
+   block that scrolls sideways, which copy.js puts in the tab order. A region
+   often fills a container that clips what leaves it, such as a card with a
+   header bar, and a ring outside the region is cut off there (WCAG 2.4.7).
+   A code block is dark in both themes, so it takes the ring for dark ground. */
+:is(.ds-scroll-box, .ds-table-scroll):focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: -2px; }
+:where(.ds-page) pre:focus-visible { outline: 2px solid var(--ds-focus-ring-on-dark); outline-offset: -2px; }
 .ds-scroll-box > :first-child { margin-block-start: 0; }
 .ds-scroll-box > :last-child { margin-block-end: 0; }
 .ds-scroll-box :is(h2, h3, h4) { font-size: 1rem; }
@@ -1638,6 +1642,7 @@ button:not(.is-failed) > svg.ds-copy-failed,
 
 /* A table wider than its container scrolls inside this wrapper; the page never scrolls sideways. */
 .ds-table-scroll { position: relative; overflow-x: auto; }   /* positioned, so hidden text inside the table cannot widen the page */
+/* Its focus ring is with the scrolling box's: one rule for every scrolling region. */
 /* A hint that introduces a table, such as what its status column means, sits
    4px above it, as every hint sits 4px from what it describes. */
 .ds-hint + :is(.ds-table, .ds-table-scroll) { margin-block-start: var(--ds-space-1); }
@@ -2225,7 +2230,10 @@ html.js .ds-paper-cite-code:not(.is-open) code { display: block; max-height: 3.2
    A few short label and value pairs, each label beside its value: a <dl>,
    one <div> per pair. Inside an accordion a plain <dl> already lays out
    pairs (progressive-disclosure.html). */
-.ds-data-list { margin: 0; font-size: 0.8125rem; color: var(--ds-text-muted); }
+/* The margin reset has no specificity, so the spacing rule of whatever holds
+   the list decides the gap above it: in a paper, the paper's own gap. */
+:where(.ds-data-list) { margin: 0; }
+.ds-data-list { font-size: 0.8125rem; color: var(--ds-text-muted); }
 .ds-data-list > div { display: flex; gap: var(--ds-space-2); }
 .ds-data-list > div + div { margin-top: 2px; }
 .ds-data-list dt { flex: none; font-weight: 600; color: var(--ds-text); }
@@ -3015,23 +3023,32 @@ html:has(.ds-modal[open]) {
   --ds-note-tint: var(--ds-tint-warm);
   --ds-note-line: var(--ds-border);
   --ds-note-mark: var(--ds-text-muted);
-  position: relative;
-  margin: 2.5rem 0 var(--ds-space-4);
+  --ds-note-radius: 8px;
+  /* Laid out as a table, so that the label can be its caption. A caption sits
+     above the box and outside its border, is as tall as its text needs, and is
+     never wider than the box: a long label wraps on a narrow screen. */
+  display: table;
+  table-layout: fixed;   /* the box keeps its width; wide content wraps or scrolls inside it */
+  width: 100%;
+  margin: var(--ds-space-4) 0;
   padding: var(--ds-space-4) var(--ds-space-6);
   background: var(--ds-note-tint);
   border: 1px solid var(--ds-note-line);
-  border-radius: 0 8px 8px 8px;   /* square where the tab lands */
+  border-radius: 0 var(--ds-note-radius) var(--ds-note-radius) var(--ds-note-radius);   /* square where the tab lands */
   font-family: var(--ds-font-sans);
   font-size: 0.875rem;
   line-height: 1.65;
   color: var(--ds-text);
 }
 .ds-note-label {
-  position: absolute;
-  bottom: 100%;
-  inset-inline-start: -1px;
-  margin: 0;
-  padding: 0.42em 1em;
+  --ds-note-label-pad: 0.42em;
+  display: table-caption;
+  position: relative;   /* ::after hangs from the tab */
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;   /* a long word in the label must not widen the box */
+  margin: 0 0 -1px;   /* the tab covers the box's top border beneath it */
+  padding: var(--ds-note-label-pad) 1em;
   background: var(--ds-note-mark);
   color: var(--ds-note-mark-fg);
   border-radius: 6px 6px 0 0;
@@ -3040,14 +3057,34 @@ html:has(.ds-modal[open]) {
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  white-space: nowrap;
+  /* Forced colors mode removes the tab's fill, and this line is then what
+     draws the tab. Everywhere else it is transparent. */
+  outline: 1px solid transparent;
+  outline-offset: -1px;
 }
-/* The label is out of flow, so the first block after it starts the box. */
+/* A label that wraps is as wide as the box, so the tab lands on the box's
+   top right corner too, and that corner is square like the left one. This
+   piece squares it. It hangs from the tab's bottom right corner, and it has
+   no height while the label is on one line: under a short tab the box's
+   corner stays round. */
+.ds-note-label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: var(--ds-note-radius);
+  /* The tab's height less its padding and a line and a half of text is below
+     zero for one line and above it for two. Times 999, it is either nothing
+     or the corner's full height. */
+  height: clamp(0px, (100% - 2 * var(--ds-note-label-pad) - 1.5lh) * 999, var(--ds-note-radius) - 1px);
+  background: var(--ds-note-tint);
+  border-right: 1px solid var(--ds-note-line);
+}
+/* The label is a caption, outside the box, so the first block after it starts the box. */
 .ds-note > .ds-note-label + * { margin-top: 0; }
 .ds-note > :last-child { margin-bottom: 0; }
-/* Its margin is for running text, where the tab needs room above the box.
-   Placed directly in the page container, between sections, a note takes the
-   container's gap like a section does. */
+/* Its margin is for running text. Placed directly in the page container,
+   between sections, a note takes the container's gap like a section does. */
 .ds-container > .ds-note { margin-block: 0; }
 .ds-note ul { padding-inline-start: 1.15rem; }
 /* A ruled-off warning at the foot of a note: the mistake this rule keeps
