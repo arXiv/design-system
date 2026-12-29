@@ -206,6 +206,12 @@ test("banner: the shared announcement, a landmark with its link and the default 
   await expect(page.locator(".ds-site-header-logo")).toBeFocused();  // not the page's top
 });
 
+test("banner: icon none leaves out the glyph, and only the glyph", async ({ page }) => {
+  expect(await bannerWith(page, serve({ ...SHARED, icon: "none" }))).toBe("Shared news");
+  await expect(banner(page).locator(".ds-announcement-glyph")).toHaveCount(0);
+  await expect(banner(page).locator("a.ds-announcement-link")).toHaveText("Read more");
+});
+
 test("banner: a second link joins the first as one unit, under the text when it wraps, centred", async ({ page }) => {
   await page.route(FEED, serve({ ...SHARED, links: [{ text: "Status updates", url: "https://status.example.org/" },
                                                   { text: "Read more on our blog", url: "https://blog.example.org/post" }],

@@ -44,7 +44,7 @@ PUBLISHED = [
 CACHE_CONTROL = {"": "public, max-age=60, must-revalidate", "json": "public, max-age=300"}
 
 ANNOUNCEMENTS = "templates/assets/json/announcements.json"
-ANNOUNCEMENT_KEYS = ("id", "text", "links", "start", "end")
+ANNOUNCEMENT_KEYS = ("id", "text", "icon", "links", "start", "end")
 # DESIGN-POLICIES (Banner): one link or two.
 MAX_LINKS = 2
 # The ISO 8601 forms every browser's Date.parse reads, with the offset (never local time).
@@ -64,6 +64,8 @@ def check_announcements(data: object) -> list[str]:
         at = f"entry {i} ({a.get('id')!r})"
         problems += [f"{at}: unknown key {k!r}" for k in a if k not in ANNOUNCEMENT_KEYS]
         problems += [f"{at}: {k} is required" for k in ("id", "text", "start", "end") if not a.get(k)]
+        if "icon" in a and a["icon"] != "none":
+            problems.append(f"{at}: icon is \"none\", or left out for the smileybones")
         links = a.get("links", [])
         if "links" in a and (not isinstance(links, list) or not 1 <= len(links) <= MAX_LINKS):
             problems.append(f"{at}: links is a list of one or two links")
