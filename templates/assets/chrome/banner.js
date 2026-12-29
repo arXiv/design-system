@@ -92,8 +92,10 @@
     mount.setAttribute("aria-label", "Announcement");
     mount.innerHTML =
       // The glyph starts the text, so it wraps with the first line instead of taking a row.
-      '<span class="ds-announcement-text"><img class="ds-announcement-glyph" src="' + base +
-        'logos/smileybones.svg" alt=""></span>' +
+      // "icon": "none" leaves it out, a recorded exception to DESIGN-POLICIES (Banner), which
+      // gives the band an icon: a smile does not suit a security notice.
+      '<span class="ds-announcement-text">' + (a.icon === "none" ? "" :
+        '<img class="ds-announcement-glyph" src="' + base + 'logos/smileybones.svg" alt="">') + '</span>' +
       '<span class="ds-announcement-links"></span>' +
       '<button type="button" class="ds-close">' +
         '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +

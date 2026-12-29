@@ -27,11 +27,13 @@ class TestAnnouncements(unittest.TestCase):
             self.assertEqual(u.check_announcements(data), [])
         self.assertEqual(problems(GOOD), [])  # the link is optional
         self.assertEqual(problems(LINK2), [])
+        self.assertEqual(problems(dict(GOOD, icon="none")), [])
 
     def test_each_rule(self):
         older = dict(GOOD, id="older", start="2026-07-01T00:00Z", end="2026-07-02T00:00Z")
         cases = [
-            ("unknown key 'icon'", dict(GOOD, icon="wrench")),
+            ("unknown key 'color'", dict(GOOD, color="black")),
+            ("icon is \"none\"", dict(GOOD, icon="wrench")),
             ("id is required", dict(GOOD, id="")),
             ("start is required", {k: v for k, v in GOOD.items() if k != "start"}),
             ("not an object of strings", dict(GOOD, text=["a"])),

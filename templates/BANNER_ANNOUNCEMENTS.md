@@ -42,6 +42,7 @@ To change an announcement or end it early, edit or delete its entry the same way
 | `id` | required | Names the entry for dismissal (below). |
 | `text` | required | One short sentence, plain text (markup shows as typed). |
 | `start`, `end` | required | ISO 8601 with the offset (`-04:00`, `Z`); shown from `start` to `end`. |
+| `icon` | optional | `"none"` leaves out the smileybones, for a message a smile does not suit, such as a security notice. |
 | `links` | optional | One link, or two, each `{ "text": …, "url": … }`; `url` is an absolute `https://` URL, any host. |
 
 - **Order:** newest first, so add a new entry at the top. When entries overlap, the latest
